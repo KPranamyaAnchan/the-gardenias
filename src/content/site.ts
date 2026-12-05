@@ -62,7 +62,8 @@ export type Stay =
       image: ImageSlot;
     };
 
-// TODO: photos (4:3 landscape), descriptions, sleeps/bedrooms and nightly prices for each stay
+// TODO: photos (4:3 landscape), descriptions, sleeps/bedrooms and nightly prices for each stay.
+// Listing details below are the design's sample copy, matched to the real stay names.
 export const stays: Stay[] = [
   {
     kind: "feature",
@@ -77,45 +78,45 @@ export const stays: Stay[] = [
   },
   {
     kind: "listing",
-    name: "Rosewood",
+    name: "Magnolia Farmstay",
+    type: "Farmstay",
+    description:
+      "A calm, light-filled house for small families, with a shaded courtyard and a reading nook.",
+    sleeps: "Sleeps 4",
+    bedrooms: "2 bedrooms",
+    price: "₹9,500",
+    image: { src: "/images/magnolia-farmstay.jpg", alt: "Magnolia Farmstay" },
+  },
+  {
+    kind: "listing",
+    name: "Rosewood Villa",
     type: "Villa",
     description:
       "A private villa with a walled garden and sunlit rooms, ten minutes from the Golden Temple.",
     sleeps: "Sleeps 6",
     bedrooms: "3 bedrooms",
     price: "₹14,500",
-    image: { src: "/images/rosewood.jpg", alt: "Rosewood" },
+    image: { src: "/images/rosewood-villa.jpg", alt: "Rosewood Villa" },
   },
   {
     kind: "listing",
-    name: "Lavender",
-    type: "House",
-    description:
-      "A calm, light-filled house for small families, with a shaded courtyard and a reading nook.",
-    sleeps: "Sleeps 4",
-    bedrooms: "2 bedrooms",
-    price: "₹9,500",
-    image: { src: "/images/lavender.jpg", alt: "Lavender" },
-  },
-  {
-    kind: "listing",
-    name: "Tulip",
-    type: "Suite",
-    description: "A quiet suite for two, with a private terrace overlooking the garden.",
-    sleeps: "Sleeps 2",
-    bedrooms: "1 bedroom",
-    price: "₹6,500",
-    image: { src: "/images/tulip.jpg", alt: "Tulip" },
-  },
-  {
-    kind: "listing",
-    name: "Lilly",
+    name: "Tulip Cottage",
     type: "Cottage",
     description: "A cosy garden cottage with an open kitchen and a swing under the neem tree.",
     sleeps: "Sleeps 4",
     bedrooms: "2 bedrooms",
     price: "₹8,000",
-    image: { src: "/images/lilly.jpg", alt: "Lilly" },
+    image: { src: "/images/tulip-cottage.jpg", alt: "Tulip Cottage" },
+  },
+  {
+    kind: "listing",
+    name: "Lilly Apartment",
+    type: "Apartment",
+    description: "A quiet suite for two, with a private terrace overlooking the garden.",
+    sleeps: "Sleeps 2",
+    bedrooms: "1 bedroom",
+    price: "₹6,500",
+    image: { src: "/images/lilly-apartment.jpg", alt: "Lilly Apartment" },
   },
 ];
 
@@ -156,7 +157,7 @@ export const reviews = [
 
 export const footer = {
   tagline: "Boutique villas and short stays in Amritsar, Punjab.",
-  stays: ["Magnolia", "Rosewood", "Lavender", "Tulip", "Lilly"],
+  stays: stays.map((s) => s.name),
   address: ["Amritsar, Punjab"],
   copyright: "© 2026 The Gardenias, Amritsar",
 };
