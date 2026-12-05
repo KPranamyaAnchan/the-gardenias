@@ -27,7 +27,8 @@ export function StaysSlider({ children }: { children: ReactNode }) {
           ))}
         </div>
       </div>
-      <div className="mt-8 flex items-center gap-5">
+      {/* Right-aligned; the negative margin puts the arrow tip (not its 48px hit area) on the photo edge. */}
+      <div className="mt-8 -mr-[17px] flex items-center justify-end gap-5">
         <button type="button" className={arrow} aria-label="Previous" onClick={() => go(-1)}>
           <ArrowIcon direction="prev" />
         </button>

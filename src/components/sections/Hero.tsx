@@ -13,8 +13,7 @@ export function Hero() {
       <Photo
         src={images.hero.src}
         alt={images.hero.alt}
-        label="REPLACE · Hero photo · 2400×1600 · villa garden, golden hour"
-        className="ph-hero absolute inset-0 bg-gd-deep"
+        className="absolute inset-0 bg-gd-deep"
         preload
       />
       <div className="wrap relative z-[2] flex flex-col items-center gap-6 pb-[72px] text-center desk:pb-[110px]">

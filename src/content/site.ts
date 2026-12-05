@@ -1,16 +1,16 @@
 /**
  * All homepage copy and contact details live here.
  * Text is reproduced exactly as in the Claude Design export.
- * Items marked REPLACE in the design still need real content.
+ * Placeholder values (marked TODO) still need real content.
  */
 
-// REPLACE: WhatsApp number and phone number (digits only, with country code)
 export const contact = {
-  whatsappNumber: "910000000000",
-  phoneHref: "+910000000000",
-  phoneDisplay: "+91 00000 00000",
-  email: "hello@thegardenias.in",
-  instagram: "@thegardenias",
+  whatsappNumber: "917347039229", // digits only, with country code
+  phoneHref: "+917347039229",
+  phoneDisplay: "+91 73470 39229",
+  email: "hello@thegardenias.com",
+  instagram: "@thegardenias.asr",
+  instagramUrl: "https://www.instagram.com/thegardenias.asr/",
 };
 
 export const whatsappHref = `https://wa.me/${contact.whatsappNumber}`;
@@ -25,23 +25,23 @@ export const navLinks = [
 
 /**
  * Photos: put files in /public/images and reference them as "/images/<file>".
- * A slot whose file is missing falls back to the design's striped placeholder.
+ * A slot whose file is missing shows the design's plain striped placeholder.
  */
 export const images = {
   hero: { src: "/images/hero.jpg", alt: "The Gardenias villa and lawn at dusk" },
   showcase: [
-    { label: "REPLACE · Showcase 1 · full width · 21:9", wide: true },
-    { label: "REPLACE · Showcase 2 · 4:3" },
-    { label: "REPLACE · Showcase 3 · 4:3" },
+    { src: "/images/showcase-1.webp", alt: "Villa with rose mural, private pool and lawn at dusk", wide: true }, // full width, 21:9 landscape
+    { src: "/images/showcase-2.webp", alt: "Garden lawn with picnic table and seating" }, // 4:3
+    { src: "/images/showcase-3.webp", alt: "Bedroom with garden view" }, // 4:3
   ],
   occasions: [
-    { label: "REPLACE · Occasion 1 · family gathering" },
-    { label: "REPLACE · Occasion 2 · wedding stay" },
-    { label: "REPLACE · Occasion 3 · couple / pilgrimage" },
+    { src: "/images/occasion-1.jpg", alt: "Family gathering" }, // 4:5 portrait
+    { src: "/images/occasion-2.jpg", alt: "Wedding stay" }, // 4:5 portrait
+    { src: "/images/occasion-3.jpg", alt: "Couple / pilgrimage" }, // 4:5 portrait
   ],
 };
 
-export type ImageSlot = { src?: string; alt?: string; label?: string };
+export type ImageSlot = { src: string; alt: string };
 
 export type Stay =
   | {
@@ -62,7 +62,7 @@ export type Stay =
       image: ImageSlot;
     };
 
-// REPLACE: photos, descriptions, sleeps/bedrooms and nightly prices for each stay
+// TODO: photos (4:3 landscape), descriptions, sleeps/bedrooms and nightly prices for each stay
 export const stays: Stay[] = [
   {
     kind: "feature",
@@ -71,9 +71,8 @@ export const stays: Stay[] = [
       "A single-residence boutique villa, designed for those who know the value of stillness. Every surface, every hour, every arrangement has been considered with one intention: to let you rest deeply.",
     location: "Off Airport Road · Amritsar",
     image: {
-      src: "/images/lavender-house.jpg",
+      src: "/images/lavender-house.png",
       alt: "Lavender House private terrace with garden seating",
-      label: "REPLACE · Magnolia photo · 4:3",
     },
   },
   {
@@ -85,7 +84,7 @@ export const stays: Stay[] = [
     sleeps: "Sleeps 6",
     bedrooms: "3 bedrooms",
     price: "₹14,500",
-    image: { label: "REPLACE · Rosewood photo · 4:3" },
+    image: { src: "/images/rosewood.jpg", alt: "Rosewood" },
   },
   {
     kind: "listing",
@@ -96,7 +95,7 @@ export const stays: Stay[] = [
     sleeps: "Sleeps 4",
     bedrooms: "2 bedrooms",
     price: "₹9,500",
-    image: { label: "REPLACE · Lavender photo · 4:3" },
+    image: { src: "/images/lavender.jpg", alt: "Lavender" },
   },
   {
     kind: "listing",
@@ -106,7 +105,7 @@ export const stays: Stay[] = [
     sleeps: "Sleeps 2",
     bedrooms: "1 bedroom",
     price: "₹6,500",
-    image: { label: "REPLACE · Tulip photo · 4:3" },
+    image: { src: "/images/tulip.jpg", alt: "Tulip" },
   },
   {
     kind: "listing",
@@ -116,7 +115,7 @@ export const stays: Stay[] = [
     sleeps: "Sleeps 4",
     bedrooms: "2 bedrooms",
     price: "₹8,000",
-    image: { label: "REPLACE · Lilly photo · 4:3" },
+    image: { src: "/images/lilly.jpg", alt: "Lilly" },
   },
 ];
 
@@ -133,7 +132,7 @@ export const whyItems: { icon: WhyIcon; title: string; text: string }[] = [
   },
 ];
 
-// REPLACE: real guest reviews + names
+// TODO: real guest reviews + names
 export const reviews = [
   {
     quote:
@@ -158,7 +157,6 @@ export const reviews = [
 export const footer = {
   tagline: "Boutique villas and short stays in Amritsar, Punjab.",
   stays: ["Magnolia", "Rosewood", "Lavender", "Tulip", "Lilly"],
-  // REPLACE: full address
-  address: ["Street address", "Amritsar, Punjab 143001"],
+  address: ["Amritsar, Punjab"],
   copyright: "© 2026 The Gardenias, Amritsar",
 };

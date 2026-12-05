@@ -1,9 +1,10 @@
 import { contact, footer } from "@/content/site";
 import { Logo } from "@/components/ui/Logo";
-import { ReplaceTag } from "@/components/ui/Typography";
 
 const heading = "mb-3 text-[11px] tracking-[.24em] uppercase font-normal text-gd-bg";
 const list = "flex flex-col gap-1.5 text-[15px]";
+// Footer links keep the footer text colour.
+const link = "text-inherit transition-colors duration-300 hover:text-gd-bg";
 
 export function Footer() {
   return (
@@ -28,19 +29,25 @@ export function Footer() {
               {footer.address.map((line) => (
                 <li key={line}>{line}</li>
               ))}
-              <li>
-                <ReplaceTag onDark />
-              </li>
             </ul>
           </div>
           <div>
             <h4 className={heading}>Contact</h4>
             <ul className={list}>
-              <li>{contact.phoneDisplay}</li>
-              <li>{contact.email}</li>
-              <li>{contact.instagram}</li>
               <li>
-                <ReplaceTag onDark />
+                <a href={`tel:${contact.phoneHref}`} className={link}>
+                  {contact.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${contact.email}`} className={link}>
+                  {contact.email}
+                </a>
+              </li>
+              <li>
+                <a href={contact.instagramUrl} target="_blank" rel="noopener noreferrer" className={link}>
+                  {contact.instagram}
+                </a>
               </li>
             </ul>
           </div>

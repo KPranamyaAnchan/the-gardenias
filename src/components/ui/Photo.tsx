@@ -8,8 +8,6 @@ type Props = {
   /** Path inside /public, e.g. "/images/hero.jpg". */
   src?: string;
   alt?: string;
-  /** Placeholder caption shown until a real photo is supplied. */
-  label?: string;
   className?: string;
   style?: CSSProperties;
   sizes?: string;
@@ -24,10 +22,10 @@ function hasPublicFile(src?: string): src is string {
 
 /**
  * Image slot from the design. Renders the photo when its file exists in
- * /public, otherwise the striped "REPLACE" placeholder from the export.
+ * /public, otherwise the plain striped placeholder from the export.
  * Server component: it checks the file system during the build.
  */
-export function Photo({ src, alt = "", label, className = "", style, sizes = "100vw", preload }: Props) {
+export function Photo({ src, alt = "", className = "", style, sizes = "100vw", preload }: Props) {
   if (hasPublicFile(src)) {
     return (
       <div className={`ph ${className}`} style={style}>
@@ -42,5 +40,5 @@ export function Photo({ src, alt = "", label, className = "", style, sizes = "10
       </div>
     );
   }
-  return <div className={`ph ${className}`} style={style} data-replace={label} />;
+  return <div className={`ph ${className}`} style={style} />;
 }

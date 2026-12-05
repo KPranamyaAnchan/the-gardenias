@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { reviews } from "@/content/site";
-import { Eyebrow, ReplaceTag } from "@/components/ui/Typography";
+import { Eyebrow } from "@/components/ui/Typography";
 
 const ROTATE_MS = 7000;
 
@@ -70,7 +70,7 @@ export function Reviews() {
                     {r.name}
                   </span>
                   <span className="text-[12px] tracking-[.22em] uppercase text-gd-tint">
-                    {r.place} <ReplaceTag onDark />
+                    {r.place}
                   </span>
                 </cite>
               </figure>

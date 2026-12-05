@@ -11,10 +11,14 @@ function StayText({ stay }: { stay: Stay }) {
 
   if (stay.kind === "feature") {
     return (
-      <div className="flex flex-col gap-[18px]">
+      // Description sits level with the top of the photo; name and location
+      // are pushed to the bottom (auto gap) on desktop.
+      <div className="flex h-full flex-col gap-[18px]">
         <p className={body}>{stay.description}</p>
-        <h3 className={name}>{stay.name}</h3>
-        <div className="text-[12px] tracking-[.22em] uppercase text-gd-deep">{stay.location}</div>
+        <div className="flex flex-col gap-[18px] desk:mt-auto">
+          <h3 className={name}>{stay.name}</h3>
+          <div className="text-[12px] tracking-[.22em] uppercase text-gd-deep">{stay.location}</div>
+        </div>
       </div>
     );
   }
@@ -52,13 +56,14 @@ export function Stays() {
           {stays.map((stay) => (
             <article
               key={stay.name}
-              className="grid grid-cols-1 gap-7 desk:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] desk:items-center desk:gap-[72px]"
+              className={`grid grid-cols-1 gap-7 desk:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] desk:gap-[72px] ${
+                stay.kind === "feature" ? "desk:items-stretch" : "desk:items-center"
+              }`}
             >
               <StayText stay={stay} />
               <Photo
                 src={stay.image.src}
                 alt={stay.image.alt}
-                label={stay.image.label}
                 sizes="(min-width: 1000px) 640px, 100vw"
                 className="aspect-[4/3] bg-gd-tint"
               />

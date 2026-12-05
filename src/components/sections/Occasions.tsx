@@ -21,8 +21,9 @@ export function Occasions() {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {images.occasions.map((slot, i) => (
             <Photo
-              key={slot.label}
-              label={slot.label}
+              key={slot.src}
+              src={slot.src}
+              alt={slot.alt}
               sizes="(min-width: 640px) 33vw, 100vw"
               className="fade aspect-[4/5]"
               style={gridDelay(i)}

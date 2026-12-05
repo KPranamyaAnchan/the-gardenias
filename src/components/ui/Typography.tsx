@@ -25,19 +25,6 @@ export function Eyebrow({ children, tone = "deep", fade = false, style }: Eyebro
   );
 }
 
-/** Monospace "REPLACE" marker for copy still to be supplied. */
-export function ReplaceTag({ onDark = false }: { onDark?: boolean }) {
-  return (
-    <span
-      className={`inline-block font-code text-[10px] tracking-[.04em] px-1.5 py-0.5 align-middle ${
-        onDark ? "bg-[rgba(250,243,239,.12)] text-gd-sand" : "bg-gd-sand text-gd-deep"
-      }`}
-    >
-      REPLACE
-    </span>
-  );
-}
-
 /** The single caramel hairline used as a divider. */
 export function Hairline({ className = "" }: { className?: string }) {
   return <span className={`block w-14 h-px bg-gd-caramel ${className}`} />;
