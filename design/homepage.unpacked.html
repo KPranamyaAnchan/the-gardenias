@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Gardenias · Boutique Villas &amp; Stays, Amritsar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<style>/* cyrillic */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("90b1e63f-f3d1-4ba8-b3a9-3bf152e5b21f") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("ba109099-2d84-48a1-9d9f-e43d0a48f4f9") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("050723f5-dd02-42fe-83e5-68a145305adf") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("90b1e63f-f3d1-4ba8-b3a9-3bf152e5b21f") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("ba109099-2d84-48a1-9d9f-e43d0a48f4f9") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("050723f5-dd02-42fe-83e5-68a145305adf") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+/* ===== Brand tokens (from Gardenias Colour Scheme) ===== */
+:root {
+  /* Colours — Gardenias finalized palette */
+  --gd-bg: #FAF3EF;        /* Bg — page background */
+  --gd-sand: #F6EFE5;      /* Sand — alt section background */
+  --gd-tint: #E8D3CB;      /* Tint — hairlines, soft fills */
+  --gd-caramel: #C8A98A;   /* Caramel — lines, accents */
+  --gd-accent: #C9A497;    /* Accent */
+  --gd-deep: #7A5248;      /* Deep — secondary text */
+  --gd-espresso: #684B3B;  /* Espresso — logo, headings, buttons */
+  --gd-text: #3E2A25;      /* Text — body copy, dark grounds */
+  /* Fonts */
+  --gd-font-display: 'Zinova', serif;
+  --gd-font-body: 'Jost', sans-serif;
+}
+@font-face { font-family: 'Zinova'; src: url("1493ddee-669d-4003-9d67-ff65b5c0d6fd") format('opentype'); font-weight: 100 900; font-style: normal; font-display: swap; }
+h1, h2, h3, blockquote, .quote-mark, .price, .mobile-menu li { font-synthesis: none; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--gd-bg); color: var(--gd-text); font-family: var(--gd-font-body); font-weight: 300; font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: var(--gd-deep); text-decoration: none; }
+a:hover { color: var(--gd-espresso); }
+button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+h1, h2, h3 { font-family: var(--gd-font-display); font-weight: 300; color: var(--gd-espresso); line-height: 1.1; text-wrap: balance; }
+p { text-wrap: pretty; }
+
+.wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.eyebrow { font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--gd-deep); font-weight: 400; }
+.section { padding: 80px 0; }
+.section-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+.section-head h2 { font-size: clamp(34px, 6vw, 52px); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 28px; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; font-weight: 400; transition: background .3s, color .3s, border-color .3s; }
+.btn-solid { background: var(--gd-espresso); color: var(--gd-bg); border: 1px solid var(--gd-espresso); }
+.btn-solid:hover { background: var(--gd-text); border-color: var(--gd-text); }
+.btn-ghost { border: 1px solid currentColor; }
+.btn-ghost:hover { background: var(--gd-bg); color: var(--gd-espresso); border-color: var(--gd-bg); }
+.btn-outline { border: 1px solid var(--gd-espresso); color: var(--gd-espresso); }
+.btn-outline:hover { background: var(--gd-espresso); color: var(--gd-bg); }
+.btn svg { width: 18px; height: 18px; }
+
+/* Placeholder images — REPLACE */
+.ph { position: relative; background: var(--gd-sand) repeating-linear-gradient(135deg, transparent 0 14px, rgba(62,42,37,.045) 14px 15px); overflow: hidden; }
+.ph::after { content: attr(data-replace); position: absolute; left: 12px; bottom: 12px; right: 12px; font-family: ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: .04em; color: var(--gd-deep); line-height: 1.4; }
+.replace-tag { display: inline-block; font-family: ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: .04em; color: var(--gd-deep); background: var(--gd-sand); padding: 2px 6px; vertical-align: middle; }
+
+/* Fade-in */
+.fade { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
+.fade.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .fade { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+/* ===== Navbar ===== */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .4s, border-color .4s; border-bottom: 1px solid transparent; color: var(--gd-bg); }
+.nav.scrolled { background: var(--gd-bg); border-color: var(--gd-tint); color: var(--gd-text); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.logo { display: block; width: 112px; aspect-ratio: 512 / 175; background: currentColor; -webkit-mask: url("cb25767e-5a45-47bd-a7ea-3eb56b6dc50e") center / contain no-repeat; mask: url("cb25767e-5a45-47bd-a7ea-3eb56b6dc50e") center / contain no-repeat; }
+.nav.scrolled .logo { color: var(--gd-espresso); }
+.nav-links { display: none; gap: 36px; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; font-weight: 400; }
+.nav-links span { cursor: pointer; transition: color .3s; }
+.nav-links span:hover { color: var(--gd-caramel); }
+.nav-cta { display: none; }
+.nav .btn-ghost:hover { background: var(--gd-espresso); color: var(--gd-bg); border-color: var(--gd-espresso); }
+.menu-btn { width: 44px; height: 44px; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 6px; }
+.menu-btn i { display: block; height: 1px; width: 24px; background: currentColor; transition: transform .3s, opacity .3s; }
+.menu-btn i:last-child { width: 16px; }
+.nav.open .menu-btn i:first-child { transform: translateY(3.5px) rotate(45deg); }
+.nav.open .menu-btn i:last-child { width: 24px; transform: translateY(-3.5px) rotate(-45deg); }
+.mobile-menu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease; background: var(--gd-bg); color: var(--gd-text); }
+.mobile-menu > div { overflow: hidden; }
+.mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 4px; padding: 8px 20px 28px; }
+.mobile-menu li { font-family: var(--gd-font-display); font-size: 28px; color: var(--gd-espresso); padding: 6px 0; border-bottom: 1px solid var(--gd-tint); }
+.nav.open { background: var(--gd-bg); color: var(--gd-text); }
+.nav.open .logo { color: var(--gd-espresso); }
+.nav.open .mobile-menu { grid-template-rows: 1fr; }
+
+/* ===== Hero ===== */
+.hero { position: relative; min-height: 100vh; min-height: 100svh; padding-top: 120px; display: flex; align-items: flex-end; color: var(--gd-bg); }
+.hero .ph { position: absolute; inset: 0; background-color: var(--gd-deep); }
+.hero .ph::after { color: var(--gd-sand); top: 84px; bottom: auto; left: auto; max-width: 60%; text-align: right; z-index: 2; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(62,42,37,.78) 0%, rgba(62,42,37,.25) 55%, rgba(62,42,37,.35) 100%); }
+.hero { align-items: center; }
+.hero-content { position: relative; z-index: 2; padding-bottom: 72px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; }
+.hero .eyebrow { color: var(--gd-sand); }
+.hero h1 { color: var(--gd-bg); font-size: clamp(34px, 7vw, 68px); }
+.hero h1 em { font-style: italic; }
+.hero p { max-width: 44ch; font-size: 17px; color: var(--gd-sand); }
+.hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+.hero .btn-solid:hover { background: var(--gd-bg); color: var(--gd-espresso); border-color: var(--gd-bg); }
+
+/* ===== Intro ===== */
+.intro { text-align: center; padding: 96px 0 88px; }
+.intro .wrap { display: flex; flex-direction: column; align-items: center; gap: 22px; max-width: 760px; }
+.intro h2 { font-size: clamp(30px, 5.4vw, 46px); font-style: italic; }
+.intro p { color: var(--gd-deep); font-size: 17px; max-width: 56ch; }
+/* ===== Showcase ===== */
+.showcase { padding: 0 0 80px; }
+.showcase-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.showcase-grid .ph { aspect-ratio: 4 / 5; }
+.showcase-grid .ph.wide { aspect-ratio: 16 / 9; }
+.hairline { width: 56px; height: 1px; background: var(--gd-caramel); } /* the single gold line */
+
+/* ===== Stays ===== */
+.stays { background: var(--gd-sand); }
+/* Sliders (stays + reviews) */
+.slider { overflow: hidden; }
+.track { display: flex; transition: transform .8s cubic-bezier(.65,0,.35,1); }
+.track > * { flex: 0 0 100%; min-width: 0; }
+.slider-nav { display: flex; align-items: center; gap: 20px; margin-top: 32px; }
+.arrow { width: 48px; height: 48px; border: 0; display: flex; align-items: center; justify-content: center; transition: background .3s, color .3s; }
+.arrow:hover { color: var(--gd-caramel); }
+.arrow svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.2; }
+.counter { font-size: 12px; letter-spacing: .2em; color: var(--gd-deep); min-width: 64px; }
+
+.stay { display: grid; grid-template-columns: 1fr; gap: 28px; }
+.stay .ph { aspect-ratio: 4 / 3; background-color: var(--gd-tint); }
+.stay-text { display: flex; flex-direction: column; gap: 18px; }
+.stay-text p { color: var(--gd-deep); font-size: 16px; max-width: 42ch; }
+.stay h3 { font-size: clamp(42px, 8vw, 64px); }
+.stay-meta { display: flex; gap: 18px; font-size: 13px; color: var(--gd-deep); }
+.price { font-family: var(--gd-font-display); font-size: 30px; color: var(--gd-text); line-height: 1; }
+.location { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--gd-deep); }
+.price small { font-family: var(--gd-font-body); font-size: 12px; color: var(--gd-deep); margin-left: 4px; }
+.stay .btn { align-self: flex-start; }
+
+/* ===== Why ===== */
+.why-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 20px; }
+.why-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+.why-item svg { width: 36px; height: 36px; stroke: var(--gd-espresso); fill: none; stroke-width: 1; }
+.why-item h3 { font-size: 22px; }
+.why-item p { font-size: 14px; color: var(--gd-deep); max-width: 26ch; }
+
+/* ===== Occasions ===== */
+.occasions { padding-top: 0; }
+.occ-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; margin-bottom: 40px; }
+.occ-head h2 { font-size: clamp(34px, 6vw, 52px); max-width: 18ch; }
+.occ-head p { color: var(--gd-deep); max-width: 48ch; }
+.occ-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.occ-grid .ph { aspect-ratio: 4 / 5; }
+
+/* ===== Gallery strip ===== */
+.gallery { padding: 0 0 80px; }
+.gallery-strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 20px; scrollbar-width: none; }
+.gallery-strip::-webkit-scrollbar { display: none; }
+.gallery-strip .ph { flex: 0 0 72%; aspect-ratio: 3 / 4; scroll-snap-align: start; }
+.gallery-strip .ph:nth-child(even) { aspect-ratio: 4 / 5; align-self: flex-end; }
+
+/* ===== Reviews ===== */
+.reviews { background: var(--gd-espresso); color: var(--gd-bg); }
+.reviews .eyebrow { color: var(--gd-tint); }
+.reviews h2 { color: var(--gd-bg); font-size: clamp(36px, 6vw, 56px); }
+.rv { display: grid; grid-template-columns: 1fr; gap: 48px; }
+.rv-head { display: flex; flex-direction: column; gap: 14px; }
+.rv-stage { position: relative; display: grid; }
+.rv-mark { font-family: var(--gd-font-display); font-size: clamp(96px, 16vw, 180px); line-height: .6; color: var(--gd-caramel); height: .45em; }
+.rv-quotes { display: grid; }
+.review { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 36px; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .9s ease, transform .9s ease, visibility 0s .9s; }
+.review.on { opacity: 1; visibility: visible; transform: none; transition: opacity .9s ease .2s, transform .9s ease .2s, visibility 0s; }
+.review blockquote { font-family: var(--gd-font-display); font-size: clamp(26px, 4.2vw, 44px); font-weight: 300; line-height: 1.3; color: var(--gd-bg); max-width: 26ch; text-wrap: pretty; }
+.review cite { font-style: normal; display: flex; flex-direction: column; gap: 6px; padding-top: 20px; position: relative; max-width: 280px; }
+.r-name { font-family: var(--gd-font-display); font-size: clamp(24px, 3vw, 30px); color: var(--gd-bg); line-height: 1.1; }
+.r-place { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--gd-tint); }
+.reviews .replace-tag { background: rgba(250,243,239,.12); color: var(--gd-sand); }
+.review cite::before, .review cite::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--gd-caramel); }
+.review cite::after { background: var(--gd-bg); transform: scaleX(0); transform-origin: left; }
+.review.on cite::after { animation: rvfill 7s linear forwards; }
+.rv.paused .review.on cite::after { animation-play-state: paused; }
+@keyframes rvfill { to { transform: scaleX(1); } }
+@media (min-width: 1000px) {
+  .rv { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 80px; }
+  .rv-head { justify-content: space-between; }
+}
+
+/* ===== CTA band ===== */
+.cta { text-align: center; padding: 96px 0; }
+.cta .wrap { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.cta h2 { font-size: clamp(36px, 7vw, 60px); max-width: 16ch; }
+.cta p { color: var(--gd-deep); max-width: 46ch; }
+.cta-btns { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 320px; margin-top: 12px; }
+
+/* ===== Footer ===== */
+.footer { background: var(--gd-espresso); color: var(--gd-sand); padding: 64px 0 28px; }
+.footer-grid { display: grid; grid-template-columns: 1fr; gap: 36px; }
+.footer .logo { color: var(--gd-bg); width: 160px; }
+.footer h4 { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; font-weight: 400; color: var(--gd-bg); margin-bottom: 12px; }
+.footer ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.footer p { font-size: 15px; max-width: 32ch; margin-top: 10px; }
+.footer .replace-tag { background: rgba(250,243,239,.12); color: var(--gd-sand); }
+.footer-bottom { margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(246,239,229,.2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; letter-spacing: .08em; color: var(--gd-sand); }
+
+/* ===== Floating WhatsApp ===== */
+.wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 56px; height: 56px; border-radius: 50%; background: var(--gd-espresso); color: var(--gd-bg); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(62,42,37,.25); transition: transform .3s, background .3s; }
+.wa-float:hover { transform: translateY(-2px); background: var(--gd-text); }
+.wa-float svg { width: 26px; height: 26px; }
+
+/* ===== Tablet ===== */
+@media (min-width: 640px) {
+  .wrap { padding: 0 32px; }
+  .occ-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gallery-strip { padding: 0 32px; }
+  .gallery-strip .ph { flex-basis: 40%; }
+  .gallery { padding-top: 32px; }
+  .showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .showcase-grid .ph.wide { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
+  .showcase-grid .ph { aspect-ratio: 4 / 3; }
+  .cta-btns { flex-direction: row; max-width: none; justify-content: center; }
+  .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+}
+/* ===== Desktop ===== */
+@media (min-width: 1000px) {
+  .section { padding: 120px 0; }
+  .nav-inner { height: 80px; }
+  .nav-links, .nav-cta { display: flex; }
+  .menu-btn, .mobile-menu { display: none; }
+  .hero-content { padding-bottom: 110px; }
+  .logo { width: 132px; }
+  .stay { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: center; }
+  .review-wrap { gap: 24px 64px; }  .section-head { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+  .why-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gallery { padding-bottom: 120px; }
+  .gallery-strip { overflow: visible; padding: 0 32px; max-width: 1400px; margin: 0 auto; }
+  .gallery-strip .ph { flex: 1 1 0; }
+  .cta { padding: 140px 0; }
+  .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  .wa-float { right: 28px; bottom: 28px; width: 60px; height: 60px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <div class="logo" role="img" aria-label="The Gardenias"></div>
+    <nav class="nav-links">
+      <span>Home</span>
+      <span>Stays</span>
+      <span>About</span>
+      <span>Gallery</span>
+      <span>Contact</span>
+    </nav>
+    <button class="menu-btn" type="button" aria-label="Menu" id="menuBtn"><i></i><i></i></button>
+  </div>
+  <div class="mobile-menu">
+    <div>
+      <ul>
+        <li>Home</li>
+        <li>Stays</li>
+        <li>About</li>
+        <li>Gallery</li>
+        <li>Contact</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <!-- REPLACE: hero photo, landscape, min 2400px wide (garden / villa exterior at golden hour) -->
+  <div class="ph" data-replace="REPLACE · Hero photo · 2400×1600 · villa garden, golden hour"></div>
+  <div class="wrap hero-content">
+    <span class="eyebrow fade">Boutique villas · Amritsar</span>
+    <!-- REPLACE: hero words if needed -->
+    <h1 class="fade" data-comment-anchor="a53f6b4c02-h1">Stay · Unwind · Belong</h1>
+    <p class="fade">Private villas and short stays in a quiet corner of Amritsar, ten minutes from the Golden Temple.</p>
+    <div class="hero-btns fade">
+      <button class="btn btn-solid" type="button">View our stays</button>
+      <button class="btn btn-ghost" type="button">Enquire on WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRAND INTRO ============ -->
+<section class="intro">
+  <div class="wrap">
+    <span class="eyebrow fade">Welcome</span>
+    <!-- REPLACE: brand intro copy -->
+    <h2 class="fade">A slower Amritsar, kept for you</h2>
+    <p class="fade">The Gardenias is a small family of homes, each with its own garden, its own character and its own flower. Come for the Golden Temple and the food; stay for the birdsong, the long breakfasts and the quiet.</p>
+    <span class="hairline fade"></span>
+  </div>
+</section>
+
+<!-- ============ SHOWCASE ============ -->
+<section class="showcase">
+  <div class="wrap">
+    <!-- REPLACE: 1 full-width photo + 2 photos below -->
+    <div class="showcase-grid">
+      <div class="ph wide fade" data-replace="REPLACE · Showcase 1 · full width · 21:9"></div>
+      <div class="ph fade" data-replace="REPLACE · Showcase 2 · 4:3"></div>
+      <div class="ph fade" data-replace="REPLACE · Showcase 3 · 4:3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUR STAYS ============ -->
+<section class="section stays" id="stays">
+  <div class="wrap">
+    <div class="section-head">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span class="eyebrow fade">Our stays</span>
+        <h2 class="fade" data-comment-anchor="e7bf590fd4-h2">Homes in Bloom</h2>
+      </div>
+    </div>
+    <!-- REPLACE: photos, descriptions, sleeps/bedrooms and nightly prices for each stay -->
+    <div class="fade" data-slider="">
+      <div class="slider"><div class="track">
+        <article class="stay">
+          <div class="stay-text">
+            <p data-comment-anchor="91b50d2f98-p">A single-residence boutique villa, designed for those who know the value of stillness. Every surface, every hour, every arrangement has been considered with one intention: to let you rest deeply.</p>
+            <h3 data-comment-anchor="8ea9a84c82-h3">Lavender House</h3>
+            <div class="location" data-comment-anchor="9ed283e8bd-div">Off Airport Road · Amritsar</div>
+          </div>
+          <div class="ph" data-replace="REPLACE · Magnolia photo · 4:3"></div>
+        </article>
+        <article class="stay">
+          <div class="stay-text">
+            <span class="eyebrow">Villa</span>
+            <h3>Rosewood</h3>
+            <p>A private villa with a walled garden and sunlit rooms, ten minutes from the Golden Temple.</p>
+            <div class="stay-meta"><span>Sleeps 6</span><span>3 bedrooms</span></div>
+            <div class="price">₹14,500<small>/ night</small></div>
+            <button class="btn btn-outline" type="button">View Rosewood</button>
+          </div>
+          <div class="ph" data-replace="REPLACE · Rosewood photo · 4:3"></div>
+        </article>
+        <article class="stay">
+          <div class="stay-text">
+            <span class="eyebrow">House</span>
+            <h3>Lavender</h3>
+            <p>A calm, light-filled house for small families, with a shaded courtyard and a reading nook.</p>
+            <div class="stay-meta"><span>Sleeps 4</span><span>2 bedrooms</span></div>
+            <div class="price">₹9,500<small>/ night</small></div>
+            <button class="btn btn-outline" type="button">View Lavender</button>
+          </div>
+          <div class="ph" data-replace="REPLACE · Lavender photo · 4:3"></div>
+        </article>
+        <article class="stay">
+          <div class="stay-text">
+            <span class="eyebrow">Suite</span>
+            <h3>Tulip</h3>
+            <p>A quiet suite for two, with a private terrace overlooking the garden.</p>
+            <div class="stay-meta"><span>Sleeps 2</span><span>1 bedroom</span></div>
+            <div class="price">₹6,500<small>/ night</small></div>
+            <button class="btn btn-outline" type="button">View Tulip</button>
+          </div>
+          <div class="ph" data-replace="REPLACE · Tulip photo · 4:3"></div>
+        </article>
+        <article class="stay">
+          <div class="stay-text">
+            <span class="eyebrow">Cottage</span>
+            <h3>Lilly</h3>
+            <p>A cosy garden cottage with an open kitchen and a swing under the neem tree.</p>
+            <div class="stay-meta"><span>Sleeps 4</span><span>2 bedrooms</span></div>
+            <div class="price">₹8,000<small>/ night</small></div>
+            <button class="btn btn-outline" type="button">View Lilly</button>
+          </div>
+          <div class="ph" data-replace="REPLACE · Lilly photo · 4:3"></div>
+        </article>
+      </div></div>
+      <div class="slider-nav">
+        <button class="arrow" type="button" data-prev="" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"></path></svg></button>
+        <button class="arrow" type="button" data-next="" aria-label="Next" data-comment-anchor="b77be64977-button"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY STAY WITH US ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head" style="align-items:center;text-align:center;justify-content:center">
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:center">
+        <span class="eyebrow fade">Why stay with us</span>
+        <h2 class="fade">Small, private, looked after</h2>
+      </div>
+    </div>
+    <div class="why-grid">
+      <div class="why-item fade">
+        <svg viewBox="0 0 36 36"><path d="M6 32V16L18 6l12 10v16"></path><path d="M14 32v-9h8v9"></path></svg>
+        <h3>Whole homes</h3>
+        <p>The entire villa is yours. No shared halls, no strangers.</p>
+      </div>
+      <div class="why-item fade">
+        <svg viewBox="0 0 36 36"><circle cx="18" cy="15" r="6"></circle><path d="M18 31s-10-8.5-10-16a10 10 0 0 1 20 0c0 7.5-10 16-10 16z"></path></svg>
+        <h3>10 min to the Temple</h3>
+        <p>Close to the Golden Temple, far from the noise.</p>
+      </div>
+      <div class="why-item fade">
+        <svg viewBox="0 0 36 36"><path d="M18 30c0-8 0-12 0-16"></path><path d="M18 14c-6 0-9-4-9-9 5 0 9 3 9 9z"></path><path d="M18 20c5 0 8-3 8-8-4 0-8 3-8 8z"></path><path d="M8 30h20"></path></svg>
+        <h3>Private gardens</h3>
+        <p>Every home opens onto its own green, quiet space.</p>
+      </div>
+      <div class="why-item fade">
+        <svg viewBox="0 0 36 36"><path d="M7 14h18v6a9 9 0 0 1-18 0z"></path><path d="M25 16h2a3 3 0 0 1 0 6h-2.5"></path><path d="M12 6v4M16 5v5M20 6v4"></path></svg>
+        <h3>Home-cooked breakfast</h3>
+        <p>Punjabi breakfasts made fresh by our caretakers each morning.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OCCASIONS ============ -->
+<section class="section occasions">
+  <div class="wrap">
+    <div class="occ-head">
+      <span class="eyebrow fade">Made for</span>
+      <!-- REPLACE: occasions copy -->
+      <h2 class="fade">Family gatherings, wedding stays &amp; quiet pilgrimages</h2>
+      <p class="fade">Whole homes for the people you travel with, whether that’s a wedding party of twenty or just the two of you.</p>
+    </div>
+    <!-- REPLACE: 3 occasion photos (no captions) -->
+    <div class="occ-grid" data-comment-anchor="cc7e9eb23a-div">
+      <div class="ph fade" data-replace="REPLACE · Occasion 1 · family gathering"></div>
+      <div class="ph fade" data-replace="REPLACE · Occasion 2 · wedding stay"></div>
+      <div class="ph fade" data-replace="REPLACE · Occasion 3 · couple / pilgrimage"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ REVIEWS ============ -->
+<section class="section reviews">
+  <div class="wrap rv" data-reviews="">
+    <div class="rv-head">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <span class="eyebrow fade">Guest notes</span>
+        <h2 class="fade">Kind words</h2>
+      </div>
+    </div>
+    <div class="rv-stage fade">
+      <span class="rv-mark" aria-hidden="true">“</span>
+      <!-- REPLACE: real guest reviews + names -->
+      <div class="rv-quotes">
+        <figure class="review on">
+          <blockquote>We came for two nights and stayed five. The garden at Rosewood is the calmest place we found in Amritsar.</blockquote>
+          <cite data-comment-anchor="1c06ed9865-cite"><span class="r-name">Ananya &amp; Rohit</span><span class="r-place">Delhi <span class="replace-tag">REPLACE</span></span></cite>
+        </figure>
+        <figure class="review">
+          <blockquote>Spotless, beautifully kept, and the breakfasts alone are worth the trip. Perfect for our family of eight.</blockquote>
+          <cite data-comment-anchor="75d3da4763-cite"><span class="r-name">The Sandhu family</span><span class="r-place">Toronto <span class="replace-tag">REPLACE</span></span></cite>
+        </figure>
+        <figure class="review">
+          <blockquote>Close enough to the Golden Temple for an early visit, quiet enough to actually rest afterwards.</blockquote>
+          <cite><span class="r-name">Meera K.</span><span class="r-place">Mumbai <span class="replace-tag">REPLACE</span></span></cite>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BAND ============ -->
+<section class="cta">
+  <div class="wrap">
+    <span class="eyebrow fade">Plan your stay</span>
+    <h2 class="fade">Tell us your dates. We’ll find your flower.</h2>
+    <!-- REPLACE: WhatsApp number and phone number -->
+    <div class="cta-btns fade">
+      <button class="btn btn-solid" type="button">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"></path></svg>
+        WhatsApp us
+      </button>
+      <button class="btn btn-outline" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"></path></svg>
+        Call +91 00000 00000
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" role="img" aria-label="The Gardenias"></div>
+        <p>Boutique villas and short stays in Amritsar, Punjab.</p>
+      </div>
+      <div>
+        <h4>Stays</h4>
+        <ul><li>Magnolia</li><li>Rosewood</li><li>Lavender</li><li>Tulip</li><li>Lilly</li></ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <!-- REPLACE: full address -->
+        <ul><li>Street address</li><li>Amritsar, Punjab 143001</li><li><span class="replace-tag">REPLACE</span></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <!-- REPLACE: phone, email, Instagram handle -->
+        <ul><li>+91 00000 00000</li><li>hello@thegardenias.in</li><li>@thegardenias</li><li><span class="replace-tag">REPLACE</span></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 The Gardenias, Amritsar</span>
+      <span>Privacy · Terms</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING WHATSAPP ============ -->
+<!-- REPLACE: attach WhatsApp number -->
+<button class="wa-float" type="button" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"></path></svg>
+</button>
+
+<script>
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  document.getElementById('menuBtn').addEventListener('click', () => nav.classList.toggle('open'));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade').forEach((el, i) => {
+    el.style.transitionDelay = (el.closest('.hero') ? i * 120 : 0) + 'ms';
+    io.observe(el);
+  });
+  document.querySelectorAll('[data-reviews]').forEach((rv) => {
+    const qs = rv.querySelectorAll('.review');
+    let i = 0, t;
+    const show = (n) => { i = n; qs.forEach((q, k) => q.classList.toggle('on', k === i)); clearTimeout(t); t = setTimeout(tick, 7000); };
+    const tick = () => { if (rv.classList.contains('paused')) { t = setTimeout(tick, 500); return; } show((i + 1) % qs.length); };
+    rv.addEventListener('mouseenter', () => rv.classList.add('paused'));
+    rv.addEventListener('mouseleave', () => rv.classList.remove('paused'));
+    show(0);
+  });
+  document.querySelectorAll('[data-slider]').forEach((s) => {
+    const track = s.querySelector('.track'), n = track.children.length, c = s.querySelector('[data-counter]');
+    let i = 0;
+    const go = (d) => { i = (i + d + n) % n; track.style.transform = 'translateX(' + (-100 * i) + '%)'; if (c) c.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0'); };
+    const p = s.querySelector('[data-prev]'), nx = s.querySelector('[data-next]');
+    if (p) p.addEventListener('click', () => go(-1));
+    if (nx) nx.addEventListener('click', () => go(1));
+  });
+  document.querySelectorAll('.why-grid .fade, .gallery-strip .fade, .showcase-grid .fade, .occ-grid .fade')
+    .forEach((el) => { el.style.transitionDelay = ([...el.parentNode.children].indexOf(el) % 3) * 100 + 'ms'; });
+</script>
+
+
+</body></html>
