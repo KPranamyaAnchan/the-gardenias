@@ -1,4 +1,5 @@
 import { contact, footer } from "@/content/site";
+import { InstagramIcon } from "@/components/ui/Icons";
 import { Logo } from "@/components/ui/Logo";
 
 const heading = "mb-3 text-[11px] tracking-[.24em] uppercase font-normal text-gd-bg";
@@ -45,8 +46,14 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href={contact.instagramUrl} target="_blank" rel="noopener noreferrer" className={link}>
-                  {contact.instagram}
+                <a
+                  href={contact.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Instagram ${contact.instagram}`}
+                  className={`${link} inline-flex pt-1`}
+                >
+                  <InstagramIcon className="size-[22px]" />
                 </a>
               </li>
             </ul>

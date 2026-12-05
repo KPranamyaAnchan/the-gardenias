@@ -28,7 +28,7 @@ export const navLinks = [
  * A slot whose file is missing shows the design's plain striped placeholder.
  */
 export const images = {
-  hero: { src: "/images/hero.jpg", alt: "The Gardenias villa and lawn at dusk" },
+  hero: { src: "/images/hero.webp", alt: "The Gardenias villa and lawn at dusk" },
   showcase: [
     { src: "/images/showcase-1.webp", alt: "Villa with rose mural, private pool and lawn at dusk", wide: true }, // full width, 21:9 landscape
     { src: "/images/showcase-2.webp", alt: "Garden lawn with picnic table and seating" }, // 4:3

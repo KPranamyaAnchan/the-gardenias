@@ -3,8 +3,15 @@
 import { Children, useState, type ReactNode } from "react";
 import { ArrowIcon } from "@/components/ui/Icons";
 
-const arrow =
-  "flex size-12 items-center justify-center transition-[background-color,color] duration-300 hover:text-gd-caramel";
+/**
+ * Arrow clicking is switched off for now: the arrows are shown but do nothing.
+ * Set to true to turn the slider back on.
+ */
+const NAVIGATION_ENABLED = false;
+
+const arrow = `flex size-12 items-center justify-center transition-[background-color,color] duration-300 ${
+  NAVIGATION_ENABLED ? "hover:text-gd-caramel" : "cursor-default"
+}`;
 
 /** One-slide-at-a-time carousel with looping prev/next arrows. */
 export function StaysSlider({ children }: { children: ReactNode }) {
@@ -29,10 +36,10 @@ export function StaysSlider({ children }: { children: ReactNode }) {
       </div>
       {/* Right-aligned; the negative margin puts the arrow tip (not its 48px hit area) on the photo edge. */}
       <div className="mt-8 -mr-[17px] flex items-center justify-end gap-5">
-        <button type="button" className={arrow} aria-label="Previous" onClick={() => go(-1)}>
+        <button type="button" className={arrow} aria-label="Previous" disabled={!NAVIGATION_ENABLED} onClick={() => go(-1)}>
           <ArrowIcon direction="prev" />
         </button>
-        <button type="button" className={arrow} aria-label="Next" onClick={() => go(1)}>
+        <button type="button" className={arrow} aria-label="Next" disabled={!NAVIGATION_ENABLED} onClick={() => go(1)}>
           <ArrowIcon direction="next" />
         </button>
       </div>
