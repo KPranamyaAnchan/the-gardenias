@@ -5,7 +5,7 @@ import { Eyebrow } from "@/components/ui/Typography";
 
 export function CtaBand() {
   return (
-    <section className="py-24 text-center desk:py-[140px]">
+    <section className="py-20 text-center desk:py-28">
       <div className="wrap flex flex-col items-center gap-5">
         <Eyebrow fade>Plan your stay</Eyebrow>
         <h2 className="fade max-w-[16ch] text-[clamp(36px,7vw,60px)]">

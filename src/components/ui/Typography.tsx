@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 
 const eyebrowTones = {
-  deep: "text-gd-deep",
+  dark: "text-gd-espresso",
   sand: "text-gd-sand",
   tint: "text-gd-tint",
 } as const;
@@ -14,7 +14,7 @@ type EyebrowProps = {
 };
 
 /** Small uppercase label above headings. */
-export function Eyebrow({ children, tone = "deep", fade = false, style }: EyebrowProps) {
+export function Eyebrow({ children, tone = "dark", fade = false, style }: EyebrowProps) {
   return (
     <span
       className={`text-[11px] tracking-[.28em] uppercase font-normal ${eyebrowTones[tone]} ${fade ? "fade" : ""}`}

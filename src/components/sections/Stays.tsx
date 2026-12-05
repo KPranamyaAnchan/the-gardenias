@@ -7,7 +7,7 @@ import { StaysSlider } from "./StaysSlider";
 
 function StayText({ stay }: { stay: Stay }) {
   const name = "text-[clamp(42px,8vw,64px)]";
-  const body = "max-w-[42ch] text-[16px] text-gd-deep";
+  const body = "max-w-[42ch] text-[16px] text-gd-espresso";
 
   if (stay.kind === "feature") {
     return (
@@ -17,7 +17,7 @@ function StayText({ stay }: { stay: Stay }) {
         <p className={body}>{stay.description}</p>
         <div className="flex flex-col gap-[18px] desk:mt-auto">
           <h3 className={name}>{stay.name}</h3>
-          <div className="text-[12px] tracking-[.22em] uppercase text-gd-deep">{stay.location}</div>
+          <div className="text-[12px] tracking-[.22em] uppercase text-gd-espresso">{stay.location}</div>
         </div>
       </div>
     );
@@ -28,13 +28,13 @@ function StayText({ stay }: { stay: Stay }) {
       <Eyebrow>{stay.type}</Eyebrow>
       <h3 className={name}>{stay.name}</h3>
       <p className={body}>{stay.description}</p>
-      <div className="flex gap-[18px] text-[13px] text-gd-deep">
+      <div className="flex gap-[18px] text-[13px] text-gd-espresso">
         <span>{stay.sleeps}</span>
         <span>{stay.bedrooms}</span>
       </div>
       <div className="font-display text-[30px] leading-none text-gd-text [font-synthesis:none]">
         {stay.price}
-        <small className="ml-1 font-body text-[12px] text-gd-deep">/ night</small>
+        <small className="ml-1 font-body text-[12px] text-gd-espresso">/ night</small>
       </div>
       <Button href="#contact" variant="outline" className="self-start">
         View {stay.name}

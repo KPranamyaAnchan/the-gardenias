@@ -74,11 +74,11 @@
     -webkit-font-smoothing: antialiased;
   }
   a {
-    color: var(--color-gd-deep);
+    color: var(--color-gd-espresso);
     text-decoration: none;
   }
   a:hover {
-    color: var(--color-gd-espresso);
+    color: var(--color-gd-text);
   }
   button {
     cursor: pointer;

@@ -35,9 +35,9 @@ export const images = {
     { src: "/images/showcase-3.webp", alt: "Bedroom with garden view" }, // 4:3
   ],
   occasions: [
-    { src: "/images/occasion-1.jpg", alt: "Family gathering" }, // 4:5 portrait
-    { src: "/images/occasion-2.jpg", alt: "Wedding stay" }, // 4:5 portrait
-    { src: "/images/occasion-3.jpg", alt: "Couple / pilgrimage" }, // 4:5 portrait
+    { src: "/images/occasion-1.png", alt: "Villa courtyard with garden seating" }, // 4:5 portrait
+    { src: "/images/occasion-2.png", alt: "Floral wedding arch in the garden" }, // 4:5 portrait
+    { src: "/images/occasion-3.webp", alt: "Lit villa walkway at dusk" }, // 4:5 portrait
   ],
 };
 

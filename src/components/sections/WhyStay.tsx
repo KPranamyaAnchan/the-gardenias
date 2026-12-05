@@ -21,7 +21,7 @@ export function WhyStay() {
             >
               <WhyIconSvg name={item.icon} />
               <h3 className="text-[22px]">{item.title}</h3>
-              <p className="max-w-[26ch] text-[14px] text-gd-deep">{item.text}</p>
+              <p className="max-w-[26ch] text-[14px] text-gd-espresso">{item.text}</p>
             </div>
           ))}
         </div>

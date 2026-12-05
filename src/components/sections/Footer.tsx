@@ -9,7 +9,7 @@ const link = "text-inherit transition-colors duration-300 hover:text-gd-bg";
 
 export function Footer() {
   return (
-    <footer id="contact" className="bg-gd-espresso pt-16 pb-7 text-gd-sand">
+    <footer id="contact" className="bg-gd-espresso pt-14 pb-7 text-gd-sand">
       <div className="wrap">
         <div className="grid grid-cols-1 gap-9 sm:grid-cols-[1.4fr_1fr_1fr] desk:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>
@@ -59,7 +59,7 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="mt-12 flex flex-wrap justify-between gap-2 border-t border-[rgba(246,239,229,.2)] pt-5 text-[12px] tracking-[.08em] text-gd-sand">
+        <div className="mt-10 flex flex-wrap justify-between gap-2 border-t border-[rgba(246,239,229,.2)] pt-5 text-[12px] tracking-[.08em] text-gd-sand">
           <span>{footer.copyright}</span>
           <span>Privacy · Terms</span>
         </div>

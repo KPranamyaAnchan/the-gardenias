@@ -11,7 +11,7 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={`py-20 desk:py-[120px] ${className}`}>
+    <section id={id} className={`py-16 desk:py-24 ${className}`}>
       {children}
     </section>
   );
@@ -21,7 +21,7 @@ export function Section({
 export function SectionHead({ centered = false, children }: { centered?: boolean; children: ReactNode }) {
   return (
     <div
-      className={`mb-10 flex flex-col gap-3 desk:flex-row ${
+      className={`mb-8 flex flex-col gap-3 desk:flex-row ${
         centered ? "items-center justify-center text-center" : "desk:items-end desk:justify-between"
       }`}
     >

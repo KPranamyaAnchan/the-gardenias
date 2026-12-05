@@ -8,12 +8,12 @@ export function Occasions() {
   return (
     <Section className="pt-0">
       <div className="wrap">
-        <div className="mb-10 flex flex-col items-center gap-4 text-center">
+        <div className="mb-8 flex flex-col items-center gap-4 text-center">
           <Eyebrow fade>Made for</Eyebrow>
           <h2 className={`fade max-w-[18ch] ${sectionTitle}`}>
             Family gatherings, wedding stays &amp; quiet pilgrimages
           </h2>
-          <p className="fade max-w-[48ch] text-gd-deep">
+          <p className="fade max-w-[48ch] text-gd-espresso">
             Whole homes for the people you travel with, whether that’s a wedding party of twenty or just the two
             of you.
           </p>
