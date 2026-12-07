@@ -16,7 +16,7 @@ function hasLogo(src: string) {
 /** "Also find us on": the booking platforms that list The Gardenias. */
 export function BookingPlatforms() {
   return (
-    <section className="bg-gd-sand py-[42px] desk:py-15">
+    <section className="py-[42px] desk:py-15">
       <div className="wrap flex flex-col items-center gap-8 text-center">
         <Eyebrow fade>Also find us on</Eyebrow>
         <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 desk:gap-x-16">
