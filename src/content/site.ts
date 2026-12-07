@@ -53,7 +53,6 @@ export const occasionVideos = [
   { src: "/videos/occasion-3.mp4", label: "The Gardenias, video 3" },
   { src: "/videos/occasion-4.mp4", label: "The Gardenias, video 4" },
   { src: "/videos/occasion-5.mp4", label: "The Gardenias, video 5" },
-  { src: "/videos/occasion-6.mp4", label: "The Gardenias, video 6" },
 ];
 
 export type ImageSlot = { src: string; alt: string };
