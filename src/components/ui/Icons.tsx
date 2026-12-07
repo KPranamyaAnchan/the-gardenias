@@ -1,4 +1,3 @@
-import type { WhyIcon } from "@/content/site";
 
 export function WhatsAppIcon({ className = "" }: { className?: string }) {
   return (
@@ -24,48 +23,6 @@ export function ArrowIcon({ direction }: { direction: "prev" | "next" }) {
       aria-hidden="true"
     >
       <path d={direction === "prev" ? "M20 12H4M10 6l-6 6 6 6" : "M4 12h16M14 6l6 6-6 6"} />
-    </svg>
-  );
-}
-
-const whyPaths: Record<WhyIcon, React.ReactNode> = {
-  home: (
-    <>
-      <path d="M6 32V16L18 6l12 10v16" />
-      <path d="M14 32v-9h8v9" />
-    </>
-  ),
-  pin: (
-    <>
-      <circle cx="18" cy="15" r="6" />
-      <path d="M18 31s-10-8.5-10-16a10 10 0 0 1 20 0c0 7.5-10 16-10 16z" />
-    </>
-  ),
-  leaf: (
-    <>
-      <path d="M18 30c0-8 0-12 0-16" />
-      <path d="M18 14c-6 0-9-4-9-9 5 0 9 3 9 9z" />
-      <path d="M18 20c5 0 8-3 8-8-4 0-8 3-8 8z" />
-      <path d="M8 30h20" />
-    </>
-  ),
-  cup: (
-    <>
-      <path d="M7 14h18v6a9 9 0 0 1-18 0z" />
-      <path d="M25 16h2a3 3 0 0 1 0 6h-2.5" />
-      <path d="M12 6v4M16 5v5M20 6v4" />
-    </>
-  ),
-};
-
-export function WhyIconSvg({ name }: { name: WhyIcon }) {
-  return (
-    <svg
-      viewBox="0 0 36 36"
-      className="size-9 stroke-gd-espresso fill-none [stroke-width:1]"
-      aria-hidden="true"
-    >
-      {whyPaths[name]}
     </svg>
   );
 }

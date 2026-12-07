@@ -10,6 +10,7 @@ import { Showcase } from "@/components/sections/Showcase";
 import { Stays } from "@/components/sections/Stays";
 import { WhatsAppFloat } from "@/components/sections/WhatsAppFloat";
 import { WhyStay } from "@/components/sections/WhyStay";
+import { BookingPlatforms } from "@/components/sections/BookingPlatforms";
 
 export default function HomePage() {
   return (
@@ -23,6 +24,7 @@ export default function HomePage() {
         <WhyStay />
         <Occasions />
         <Reviews />
+        <BookingPlatforms />
         <CtaBand />
       </main>
       <Footer />

@@ -3,7 +3,7 @@ import { InstagramIcon } from "@/components/ui/Icons";
 import { Logo } from "@/components/ui/Logo";
 
 const heading = "mb-3 text-[11px] tracking-[.24em] uppercase font-normal text-gd-bg";
-const list = "flex flex-col gap-1.5 text-[15px]";
+const list = "flex flex-col gap-1.5 text-[16px]";
 // Footer links keep the footer text colour.
 const link = "text-inherit transition-colors duration-300 hover:text-gd-bg";
 
@@ -14,7 +14,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-9 sm:grid-cols-[1.4fr_1fr_1fr] desk:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>
             <Logo className="w-40 text-gd-bg" />
-            <p className="mt-2.5 max-w-[32ch] text-[15px]">{footer.tagline}</p>
+            <p className="mt-2.5 max-w-[32ch] text-[16px]">{footer.tagline}</p>
           </div>
           <div>
             <h4 className={heading}>Stays</h4>

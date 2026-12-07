@@ -16,7 +16,7 @@ function StayText({ stay }: { stay: Stay }) {
         <h3 className="text-[clamp(36px,6.5vw,54px)]">{stay.name}</h3>
         <div className="text-[12px] tracking-[.22em] uppercase text-gd-espresso">{stay.location}</div>
       </div>
-      <p className="max-w-[42ch] text-[16px] text-gd-espresso desk:mt-auto desk:mb-10">{stay.description}</p>
+      <p className="max-w-[42ch] text-[18px] text-gd-espresso desk:mt-auto desk:mb-10">{stay.description}</p>
     </div>
   );
 }

@@ -97,18 +97,42 @@ export const stays: Stay[] = [
   },
 ];
 
-export type WhyIcon = "home" | "pin" | "leaf" | "cup";
-
-export const whyItems: { icon: WhyIcon; title: string; text: string }[] = [
-  { icon: "home", title: "Whole homes", text: "The entire villa is yours. No shared halls, no strangers." },
-  { icon: "pin", title: "10 min to the Temple", text: "Close to the Golden Temple, far from the noise." },
-  { icon: "leaf", title: "Private gardens", text: "Every home opens onto its own green, quiet space." },
+/**
+ * "Why stay with us" cards. Photos go in /public/images as why-1..4.webp;
+ * until they exist the slots show the striped placeholder.
+ * Order sets the layout: 1 tall card (left), 2 wide card (top right),
+ * 3 and 4 small cards (bottom right).
+ */
+// TODO: photos for each card from the client
+export const whyItems: { title: string; text: string; image: ImageSlot }[] = [
   {
-    icon: "cup",
+    title: "Whole homes",
+    text: "The entire villa is yours. No shared halls, no strangers.",
+    image: { src: "/images/why-1.webp", alt: "A private villa at The Gardenias" },
+  },
+  {
+    title: "Private gardens",
+    text: "Every home opens onto its own green, quiet space.",
+    image: { src: "/images/why-2.webp", alt: "A private garden" },
+  },
+  {
+    title: "10 min to the Temple",
+    text: "Close to the Golden Temple, far from the noise.",
+    image: { src: "/images/why-3.webp", alt: "The Golden Temple, Amritsar" },
+  },
+  {
     title: "Home-cooked breakfast",
     text: "Punjabi breakfasts made fresh by our caretakers each morning.",
+    image: { src: "/images/why-4.webp", alt: "Home-cooked Punjabi breakfast" },
   },
 ];
+
+/**
+ * Booking platforms where guests can find us. Add url when known;
+ * an entry without one shows as plain text.
+ */
+// TODO: full list + listing links from the client
+export const bookingPlatforms: { name: string; url?: string }[] = [{ name: "Booking.com" }];
 
 // TODO: real guest reviews + names
 export const reviews = [
