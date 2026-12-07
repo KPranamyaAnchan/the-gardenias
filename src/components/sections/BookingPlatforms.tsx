@@ -35,7 +35,7 @@ export function BookingPlatforms() {
                     href={p.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`${tile} transition-opacity hover:opacity-70`}
+                    className={`${tile} [transition:opacity_.9s_ease,transform_.9s_ease,scale_.35s_ease] hover:scale-110 focus-visible:scale-110`}
                     style={gridDelay(i)}
                   >
                     {content}

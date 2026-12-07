@@ -209,13 +209,12 @@ export const whyItems: { title: string; text: string; image: ImageSlot }[] = [
  * (SVG or PNG, any size: shown 32px tall); until a file exists the name
  * shows as text. Add url when known; without one the tile is not a link.
  */
-// TODO: logo files + listing links from the client
 export const bookingPlatforms: { name: string; logo: string; url?: string }[] = [
-  { name: "Booking.com", logo: "/logos/booking.svg" },
-  { name: "Goibibo", logo: "/logos/goibibo.svg" },
-  { name: "MakeMyTrip", logo: "/logos/makemytrip.svg" },
-  { name: "Agoda", logo: "/logos/agoda.svg" },
-  { name: "Mindtrip", logo: "/logos/mindtrip.svg" },
+  { name: "Booking.com", logo: "/logos/booking.svg", url: "https://www.booking.com/Share-L2XJoW" },
+  { name: "Goibibo", logo: "/logos/goibibo.svg", url: "https://www.goibibo.com/hotels/the-lavender-house-by-gardenias-hotel-in-amritsar-202602111324107477/" },
+  { name: "MakeMyTrip", logo: "/logos/makemytrip.svg", url: "https://www.makemytrip.com/hotels/rosewood_by_the_gardenias-details-amritsar.html" },
+  { name: "Agoda", logo: "/logos/agoda.svg", url: "https://www.agoda.com/the-gardenias-x-magnolia-farmstay/hotel/amritsar-in.html?cid=1844104&ds=XJsxZ7OucJqNIpW4" },
+  { name: "Mindtrip", logo: "/logos/mindtrip.svg", url: "https://mindtrip.ai/hotel/amritsar-punjab/gardenias-x-rosewood-villa/ho-7ANn6h92?adults=1" },
 ];
 
 // TODO: real guest reviews + names
