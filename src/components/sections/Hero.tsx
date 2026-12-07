@@ -16,8 +16,8 @@ export function Hero() {
         className="absolute inset-0 bg-gd-deep"
         preload
       />
-      {/* Even brown tint over the whole photo so the text reads clearly */}
-      <div aria-hidden="true" className="absolute inset-0 z-[1] bg-gd-espresso/35" />
+      {/* Even dark brown tint over the whole photo so the text reads clearly */}
+      <div aria-hidden="true" className="absolute inset-0 z-[1] bg-gd-text/50" />
       <div className="wrap relative z-[2] flex flex-col items-center gap-6 pb-[72px] text-center desk:pb-[110px]">
         <Eyebrow tone="sand" fade style={heroDelay(0)}>
           Boutique villas · Amritsar
