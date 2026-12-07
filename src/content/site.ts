@@ -130,11 +130,18 @@ export const whyItems: { title: string; text: string; image: ImageSlot }[] = [
 ];
 
 /**
- * Booking platforms where guests can find us. Add url when known;
- * an entry without one shows as plain text.
+ * Booking platforms where guests can find us. Logos go in /public/logos
+ * (SVG or PNG, any size: shown 32px tall); until a file exists the name
+ * shows as text. Add url when known; without one the tile is not a link.
  */
-// TODO: full list + listing links from the client
-export const bookingPlatforms: { name: string; url?: string }[] = [{ name: "Booking.com" }];
+// TODO: logo files + listing links from the client
+export const bookingPlatforms: { name: string; logo: string; url?: string }[] = [
+  { name: "Booking.com", logo: "/logos/booking.svg" },
+  { name: "Goibibo", logo: "/logos/goibibo.svg" },
+  { name: "MakeMyTrip", logo: "/logos/makemytrip.svg" },
+  { name: "Agoda", logo: "/logos/agoda.svg" },
+  { name: "Mindtrip", logo: "/logos/mindtrip.svg" },
+];
 
 // TODO: real guest reviews + names
 export const reviews = [
