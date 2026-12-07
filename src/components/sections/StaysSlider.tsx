@@ -21,7 +21,7 @@ export function StaysSlider({ children }: { children: ReactNode }) {
   const go = (d: number) => setIndex((i) => (i + d + n) % n);
 
   return (
-    <div className="fade">
+    <div className="fade relative">
       <div className="overflow-hidden">
         <div
           className="flex transition-transform duration-800 ease-slide [&>*]:min-w-0 [&>*]:shrink-0 [&>*]:grow-0 [&>*]:basis-full"
@@ -34,8 +34,13 @@ export function StaysSlider({ children }: { children: ReactNode }) {
           ))}
         </div>
       </div>
-      {/* Right-aligned; the negative margin puts the arrow tip (not its 48px hit area) on the photo edge. */}
-      <div className="mt-6 -mr-[17px] flex items-center justify-end gap-5">
+      {/*
+        Mobile: under the photo, right-aligned. Desktop: bottom of the text
+        column, under the description. The negative offsets line up the arrow
+        glyphs (not their 48px hit areas) with the text edge and photo bottom.
+        Kept outside the sliding track so they stay put between slides.
+      */}
+      <div className="mt-6 -mr-[17px] flex items-center justify-end gap-5 desk:absolute desk:-bottom-[20px] desk:-left-[18px] desk:mt-0 desk:mr-0 desk:justify-start">
         <button type="button" className={arrow} aria-label="Previous" disabled={!NAVIGATION_ENABLED} onClick={() => go(-1)}>
           <ArrowIcon direction="prev" />
         </button>

@@ -5,18 +5,18 @@ import { Section, SectionHead } from "@/components/ui/Section";
 import { StaysSlider } from "./StaysSlider";
 
 /**
- * Same layout for every stay: name and location near the top of the photo,
- * description pushed down (auto gap) near its bottom. Vertical padding on
- * desktop insets both from the photo edges so the column reads as centred.
+ * Same layout for every stay: name and location level with the top of the
+ * photo; description pushed down (auto gap) to sit 40px above its bottom,
+ * leaving room for the slider arrows below it on desktop.
  */
 function StayText({ stay }: { stay: Stay }) {
   return (
-    <div className="flex h-full flex-col gap-[18px] desk:py-10">
+    <div className="flex h-full flex-col gap-[18px]">
       <div className="flex flex-col gap-[18px]">
-        <h3 className="text-[clamp(42px,8vw,64px)]">{stay.name}</h3>
+        <h3 className="text-[clamp(36px,6.5vw,54px)]">{stay.name}</h3>
         <div className="text-[12px] tracking-[.22em] uppercase text-gd-espresso">{stay.location}</div>
       </div>
-      <p className="max-w-[42ch] text-[16px] text-gd-espresso desk:mt-auto">{stay.description}</p>
+      <p className="max-w-[42ch] text-[16px] text-gd-espresso desk:mt-auto desk:mb-10">{stay.description}</p>
     </div>
   );
 }
