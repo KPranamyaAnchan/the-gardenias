@@ -25,7 +25,7 @@ export function Stays() {
   return (
     <Section id="stays" className="bg-gd-sand">
       <div className="wrap">
-        <SectionHead>
+        <SectionHead tight>
           <Eyebrow fade>Our stays</Eyebrow>
         </SectionHead>
 

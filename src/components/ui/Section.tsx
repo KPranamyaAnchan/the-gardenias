@@ -17,11 +17,22 @@ export function Section({
   );
 }
 
-/** Eyebrow + heading block. Stacks on mobile; on desktop sits in a row, bottom-aligned. */
-export function SectionHead({ centered = false, children }: { centered?: boolean; children: ReactNode }) {
+/**
+ * Eyebrow + heading block. Stacks on mobile; on desktop sits in a row, bottom-aligned.
+ * `tight` halves the space below it (32px -> 16px).
+ */
+export function SectionHead({
+  centered = false,
+  tight = false,
+  children,
+}: {
+  centered?: boolean;
+  tight?: boolean;
+  children: ReactNode;
+}) {
   return (
     <div
-      className={`mb-8 flex flex-col gap-3 desk:flex-row ${
+      className={`${tight ? "mb-4" : "mb-8"} flex flex-col gap-3 desk:flex-row ${
         centered ? "items-center justify-center text-center" : "desk:items-end desk:justify-between"
       }`}
     >
