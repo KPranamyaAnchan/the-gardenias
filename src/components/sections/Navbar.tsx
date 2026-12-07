@@ -1,13 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { navLinks, stays } from "@/content/site";
+import { allStaysHref, navLinks, stayHref, stays } from "@/content/site";
+import { withBasePath } from "@/lib/basePath";
 
-/** Stays dropdown entries: every stay, then "All properties". All point at the stays section for now. */
-const stayMenu = [...stays.map((st) => ({ label: st.name, href: "#stays" })), { label: "All properties", href: "#stays" }];
+/** Stays dropdown entries: every stay (its card on the All stays page), then "All properties". */
+const stayMenu = [
+  ...stays.map((st) => ({ label: st.name, href: stayHref(st.slug) })),
+  { label: "All properties", href: allStaysHref },
+];
+
+/** Root-relative links get the deployment prefix; in-page "#..." links stay as they are. */
+const href = (h: string) => (h.startsWith("/") ? withBasePath(h) : h);
 import { Logo } from "@/components/ui/Logo";
 
-export function Navbar() {
+/** `solid`: always use the light bar (pages without a dark hero). */
+export function Navbar({ solid: alwaysSolid = false }: { solid?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -18,16 +26,16 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const solid = scrolled || open;
+  const solid = alwaysSolid || scrolled || open;
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-400 ${
         solid ? "bg-gd-bg text-gd-text" : "text-gd-bg"
-      } ${scrolled ? "border-gd-tint" : "border-transparent"}`}
+      } ${scrolled || alwaysSolid ? "border-gd-tint" : "border-transparent"}`}
     >
       <div className="wrap flex items-center justify-between h-[68px] desk:h-20">
-        <a href="#home" aria-label="The Gardenias — home" className="text-inherit hover:text-inherit">
+        <a href={href("/#home")} aria-label="The Gardenias — home" className="text-inherit hover:text-inherit">
           <Logo className={`w-28 desk:w-[132px] ${solid ? "text-gd-espresso" : ""}`} />
         </a>
 
@@ -36,7 +44,7 @@ export function Navbar() {
             l.label === "Stays" ? (
               <div key={l.label} className="group relative">
                 <a
-                  href={l.href}
+                  href={href(l.href)}
                   aria-haspopup="true"
                   className="inline-flex items-center gap-1.5 text-inherit transition-colors duration-300 hover:text-gd-caramel group-focus-within:text-gd-caramel group-hover:text-gd-caramel"
                 >
@@ -50,7 +58,7 @@ export function Navbar() {
                     {stayMenu.map((m, i) => (
                       <li key={m.label} className={i === stayMenu.length - 1 ? "mt-1 border-t border-gd-tint pt-1" : ""}>
                         <a
-                          href={m.href}
+                          href={href(m.href)}
                           className={`block px-5 py-2.5 text-gd-text transition-colors hover:bg-gd-sand hover:text-gd-text ${
                             i === stayMenu.length - 1 ? "text-[11px] tracking-[.24em] uppercase" : ""
                           }`}
@@ -65,7 +73,7 @@ export function Navbar() {
             ) : (
               <a
                 key={l.label}
-                href={l.href}
+                href={href(l.href)}
                 className="text-inherit transition-colors duration-300 hover:text-gd-caramel"
               >
                 {l.label}
@@ -109,7 +117,7 @@ export function Navbar() {
                 className="font-display text-[28px] text-gd-espresso py-1.5 border-b border-gd-tint [font-synthesis:none]"
               >
                 <a
-                  href={l.href}
+                  href={href(l.href)}
                   tabIndex={open ? 0 : -1}
                   onClick={() => setOpen(false)}
                   className="block text-inherit hover:text-inherit"
@@ -121,7 +129,7 @@ export function Navbar() {
                     {stayMenu.map((m) => (
                       <li key={m.label}>
                         <a
-                          href={m.href}
+                          href={href(m.href)}
                           tabIndex={open ? 0 : -1}
                           onClick={() => setOpen(false)}
                           className="block py-1 text-inherit hover:text-gd-text"

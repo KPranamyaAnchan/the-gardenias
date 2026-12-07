@@ -17,7 +17,7 @@ type Props = {
 };
 
 /** True when the file exists in /public at build time (static export). */
-function hasPublicFile(src?: string): src is string {
+export function hasPublicFile(src?: string): src is string {
   if (!src) return false;
   return fs.existsSync(path.join(process.cwd(), "public", src));
 }

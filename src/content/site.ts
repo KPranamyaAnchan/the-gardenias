@@ -15,13 +15,20 @@ export const contact = {
 
 export const whatsappHref = `https://wa.me/${contact.whatsappNumber}`;
 
+/**
+ * Site links are written from the site root ("/", "/stays/", "/#about") so they work
+ * from every page; withBasePath() adds the deployment prefix when rendering.
+ */
 export const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Stays", href: "#stays" },
-  { label: "About", href: "#about" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/#home" },
+  { label: "Stays", href: "/stays/" },
+  { label: "About", href: "/#about" },
+  { label: "Gallery", href: "/#gallery" },
+  { label: "Contact", href: "#contact" }, // footer, present on every page
 ] as const;
+
+export const allStaysHref = "/stays/";
+export const stayHref = (slug: string) => `/stays/#${slug}`;
 
 /**
  * Photos: put files in /public/images and reference them as "/images/<file>".
@@ -52,17 +59,46 @@ export const occasionVideos = [
 export type ImageSlot = { src: string; alt: string };
 
 export type Stay = {
+  /** Used in the All stays page URL hash, e.g. /stays/#lavender-house */
+  slug: string;
   name: string;
+  /** Homepage slider line under the name. */
   location: string;
   description: string;
+  /** Homepage slider photo (4:3). */
   image: ImageSlot;
+  /* --- All stays page --- */
+  type: "Villa" | "Farmstay" | "Cottage" | "Apartment";
+  area: string;
+  sleeps: number;
+  bedrooms: number;
+  baths: number;
+  /** Price per night in rupees. */
+  price: number;
+  /** Map pin position (approximate). */
+  lat: number;
+  lng: number;
+  /** Card photos (4:3, up to 3). Missing files show the striped placeholder. */
+  photos: string[];
 };
 
 // TODO: real locations, descriptions and 4:3 photos for every stay except Lavender House.
+// TODO: areas, sleeps/bedrooms/baths, prices and map positions are SAMPLE values from the
+// All stays design brief; replace with real details before launch.
 // Descriptions for the other four are the design's sample copy.
 export const stays: Stay[] = [
   {
     name: "Lavender House",
+    slug: "lavender-house",
+    type: "Villa",
+    area: "Off Airport Road",
+    sleeps: 8,
+    bedrooms: 4,
+    baths: 4,
+    price: 22000,
+    lat: 31.6705,
+    lng: 74.829,
+    photos: ["/images/lavender-house.png", "/images/stays/lavender-house-2.webp", "/images/stays/lavender-house-3.webp"],
     location: "Off Airport Road · Amritsar",
     description:
       "A single-residence boutique villa, designed for those who know the value of stillness. Every surface, every hour, every arrangement has been considered with one intention: to let you rest deeply.",
@@ -73,6 +109,16 @@ export const stays: Stay[] = [
   },
   {
     name: "Magnolia Farmstay",
+    slug: "magnolia-farmstay",
+    type: "Farmstay",
+    area: "Ajnala Road",
+    sleeps: 10,
+    bedrooms: 5,
+    baths: 4,
+    price: 18000,
+    lat: 31.693,
+    lng: 74.815,
+    photos: ["/images/stays/magnolia-farmstay-1.webp", "/images/stays/magnolia-farmstay-2.webp", "/images/stays/magnolia-farmstay-3.webp"],
     location: "Amritsar",
     description:
       "A calm, light-filled house for small families, with a shaded courtyard and a reading nook.",
@@ -80,6 +126,16 @@ export const stays: Stay[] = [
   },
   {
     name: "Rosewood Villa",
+    slug: "rosewood-villa",
+    type: "Villa",
+    area: "Ranjit Avenue",
+    sleeps: 6,
+    bedrooms: 3,
+    baths: 3,
+    price: 14500,
+    lat: 31.656,
+    lng: 74.864,
+    photos: ["/images/stays/rosewood-villa-1.webp", "/images/stays/rosewood-villa-2.webp", "/images/stays/rosewood-villa-3.webp"],
     location: "Amritsar",
     description:
       "A private villa with a walled garden and sunlit rooms, ten minutes from the Golden Temple.",
@@ -87,12 +143,32 @@ export const stays: Stay[] = [
   },
   {
     name: "Tulip Cottage",
+    slug: "tulip-cottage",
+    type: "Cottage",
+    area: "Lawrence Road",
+    sleeps: 2,
+    bedrooms: 1,
+    baths: 1,
+    price: 6500,
+    lat: 31.637,
+    lng: 74.878,
+    photos: ["/images/stays/tulip-cottage-1.webp", "/images/stays/tulip-cottage-2.webp", "/images/stays/tulip-cottage-3.webp"],
     location: "Amritsar",
     description: "A cosy garden cottage with an open kitchen and a swing under the neem tree.",
     image: { src: "/images/tulip-cottage.jpg", alt: "Tulip Cottage" },
   },
   {
     name: "Lilly Apartment",
+    slug: "lilly-apartment",
+    type: "Apartment",
+    area: "Majitha Road",
+    sleeps: 4,
+    bedrooms: 2,
+    baths: 2,
+    price: 8000,
+    lat: 31.66,
+    lng: 74.893,
+    photos: ["/images/stays/lilly-apartment-1.webp", "/images/stays/lilly-apartment-2.webp", "/images/stays/lilly-apartment-3.webp"],
     location: "Amritsar",
     description: "A quiet suite for two, with a private terrace overlooking the garden.",
     image: { src: "/images/lilly-apartment.jpg", alt: "Lilly Apartment" },
@@ -165,9 +241,11 @@ export const reviews = [
   },
 ];
 
+/** Golden Temple position, shown as a landmark on the All stays map. */
+export const goldenTemple = { lat: 31.62, lng: 74.8765 };
+
 export const footer = {
   tagline: "Boutique villas and short stays in Amritsar, Punjab.",
-  stays: stays.map((s) => s.name),
   address: ["Amritsar, Punjab"],
   copyright: "© 2026 The Gardenias, Amritsar",
 };
