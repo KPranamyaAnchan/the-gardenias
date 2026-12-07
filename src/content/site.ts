@@ -34,88 +34,65 @@ export const images = {
     { src: "/images/showcase-2.webp", alt: "Garden lawn with picnic table and seating" }, // 4:3
     { src: "/images/showcase-3.webp", alt: "Bedroom with garden view" }, // 4:3
   ],
-  occasions: [
-    { src: "/images/occasion-1.png", alt: "Villa courtyard with garden seating" }, // 4:5 portrait
-    { src: "/images/occasion-2.png", alt: "Floral wedding arch in the garden" }, // 4:5 portrait
-    { src: "/images/occasion-3.webp", alt: "Lit villa walkway at dusk" }, // 4:5 portrait
-  ],
 };
+
+/**
+ * "Made for" section videos: put files in /public/videos (MP4, portrait 4:5,
+ * short loops, ideally under ~5 MB each). Missing files show the placeholder.
+ */
+// TODO: videos to come from the client
+export const occasionVideos = [
+  { src: "/videos/occasion-1.mp4", label: "Family gathering" },
+  { src: "/videos/occasion-2.mp4", label: "Wedding stay" },
+  { src: "/videos/occasion-3.mp4", label: "Couple / pilgrimage" },
+];
 
 export type ImageSlot = { src: string; alt: string };
 
-export type Stay =
-  | {
-      kind: "feature";
-      name: string;
-      description: string;
-      location: string;
-      image: ImageSlot;
-    }
-  | {
-      kind: "listing";
-      name: string;
-      type: string;
-      description: string;
-      sleeps: string;
-      bedrooms: string;
-      price: string;
-      image: ImageSlot;
-    };
+export type Stay = {
+  name: string;
+  location: string;
+  description: string;
+  image: ImageSlot;
+};
 
-// TODO: photos (4:3 landscape), descriptions, sleeps/bedrooms and nightly prices for each stay.
-// Listing details below are the design's sample copy, matched to the real stay names.
+// TODO: real locations, descriptions and 4:3 photos for every stay except Lavender House.
+// Descriptions for the other four are the design's sample copy.
 export const stays: Stay[] = [
   {
-    kind: "feature",
     name: "Lavender House",
+    location: "Off Airport Road · Amritsar",
     description:
       "A single-residence boutique villa, designed for those who know the value of stillness. Every surface, every hour, every arrangement has been considered with one intention: to let you rest deeply.",
-    location: "Off Airport Road · Amritsar",
     image: {
       src: "/images/lavender-house.png",
       alt: "Lavender House private terrace with garden seating",
     },
   },
   {
-    kind: "listing",
     name: "Magnolia Farmstay",
-    type: "Farmstay",
+    location: "Amritsar",
     description:
       "A calm, light-filled house for small families, with a shaded courtyard and a reading nook.",
-    sleeps: "Sleeps 4",
-    bedrooms: "2 bedrooms",
-    price: "₹9,500",
     image: { src: "/images/magnolia-farmstay.jpg", alt: "Magnolia Farmstay" },
   },
   {
-    kind: "listing",
     name: "Rosewood Villa",
-    type: "Villa",
+    location: "Amritsar",
     description:
       "A private villa with a walled garden and sunlit rooms, ten minutes from the Golden Temple.",
-    sleeps: "Sleeps 6",
-    bedrooms: "3 bedrooms",
-    price: "₹14,500",
     image: { src: "/images/rosewood-villa.jpg", alt: "Rosewood Villa" },
   },
   {
-    kind: "listing",
     name: "Tulip Cottage",
-    type: "Cottage",
+    location: "Amritsar",
     description: "A cosy garden cottage with an open kitchen and a swing under the neem tree.",
-    sleeps: "Sleeps 4",
-    bedrooms: "2 bedrooms",
-    price: "₹8,000",
     image: { src: "/images/tulip-cottage.jpg", alt: "Tulip Cottage" },
   },
   {
-    kind: "listing",
     name: "Lilly Apartment",
-    type: "Apartment",
+    location: "Amritsar",
     description: "A quiet suite for two, with a private terrace overlooking the garden.",
-    sleeps: "Sleeps 2",
-    bedrooms: "1 bedroom",
-    price: "₹6,500",
     image: { src: "/images/lilly-apartment.jpg", alt: "Lilly Apartment" },
   },
 ];
