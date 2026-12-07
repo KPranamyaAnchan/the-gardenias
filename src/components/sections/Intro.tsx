@@ -2,7 +2,7 @@ import { Eyebrow, Hairline } from "@/components/ui/Typography";
 
 export function Intro() {
   return (
-    <section id="about" className="pt-20 pb-[72px] text-center scroll-mt-20">
+    <section id="about" className="pt-15 pb-[54px] text-center scroll-mt-20">
       <div className="wrap flex max-w-[760px] flex-col items-center gap-[22px]">
         <Eyebrow fade>Welcome</Eyebrow>
         <h2 className="fade italic text-[clamp(30px,5.4vw,46px)]">A slower Amritsar, kept for you</h2>

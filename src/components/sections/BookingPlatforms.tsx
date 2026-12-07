@@ -6,7 +6,7 @@ import { withBasePath } from "@/lib/basePath";
 import { gridDelay } from "@/lib/stagger";
 
 const tile =
-  "fade flex h-[80px] min-w-[180px] items-center justify-center rounded-[16px] border border-gd-tint bg-gd-bg px-8 font-display text-[24px] text-gd-text";
+  "fade flex h-12 items-center justify-center font-display text-[24px] text-gd-text";
 
 /** True when the logo file exists in /public at build time. */
 function hasLogo(src: string) {
@@ -16,15 +16,15 @@ function hasLogo(src: string) {
 /** "Also find us on": the booking platforms that list The Gardenias. */
 export function BookingPlatforms() {
   return (
-    <section className="bg-gd-sand py-14 desk:py-20">
+    <section className="bg-gd-sand py-[42px] desk:py-15">
       <div className="wrap flex flex-col items-center gap-8 text-center">
         <Eyebrow fade>Also find us on</Eyebrow>
-        <ul className="flex flex-wrap justify-center gap-4">
+        <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 desk:gap-x-16">
           {bookingPlatforms.map((p, i) => {
             const content = hasLogo(p.logo) ? (
               // Plain <img>: logos are small static files, often SVG.
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={withBasePath(p.logo)} alt={p.name} className="h-8 w-auto max-w-[140px] object-contain" />
+              <img src={withBasePath(p.logo)} alt={p.name} className="h-8 w-auto max-w-[150px] object-contain" />
             ) : (
               p.name
             );
@@ -35,7 +35,7 @@ export function BookingPlatforms() {
                     href={p.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`${tile} transition-colors hover:border-gd-caramel hover:text-gd-text`}
+                    className={`${tile} transition-opacity hover:opacity-70`}
                     style={gridDelay(i)}
                   >
                     {content}

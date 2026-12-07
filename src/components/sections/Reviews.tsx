@@ -31,7 +31,7 @@ export function Reviews() {
   }, [active]);
 
   return (
-    <section className="bg-gd-espresso py-16 text-gd-bg desk:py-24">
+    <section className="bg-gd-espresso py-12 text-gd-bg desk:py-[72px]">
       <div
         className={`wrap grid grid-cols-1 gap-12 desk:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] desk:gap-20 ${
           paused ? "paused" : ""

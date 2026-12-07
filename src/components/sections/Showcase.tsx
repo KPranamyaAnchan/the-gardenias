@@ -4,7 +4,7 @@ import { gridDelay } from "@/lib/stagger";
 
 export function Showcase() {
   return (
-    <section id="gallery" className="pb-16 scroll-mt-20">
+    <section id="gallery" className="pb-12 scroll-mt-20">
       <div className="wrap">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {images.showcase.map((slot, i) => (

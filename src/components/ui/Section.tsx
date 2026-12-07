@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Standard section rhythm from the design: 80px vertical padding, 120px on desktop. */
+/** Standard section rhythm from the design: 48px vertical padding, 72px on desktop. */
 export function Section({
   id,
   className = "",
@@ -11,7 +11,7 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={`py-16 desk:py-24 ${className}`}>
+    <section id={id} className={`py-12 desk:py-[72px] ${className}`}>
       {children}
     </section>
   );

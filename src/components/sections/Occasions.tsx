@@ -14,14 +14,15 @@ export function Occasions() {
             Family gatherings, wedding stays &amp; quiet pilgrimages
           </h2>
         </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {/* One row of reels that scrolls sideways (swipe, trackpad or shift + wheel) */}
+        <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-3 [scrollbar-color:var(--color-gd-tint)_transparent] [scrollbar-width:thin]">
           {occasionVideos.map((v, i) => (
             <Video
               key={v.src}
               src={v.src}
               label={v.label}
-              className="fade aspect-[9/16]"
-              style={gridDelay(i % 3)}
+              className="fade aspect-[9/16] w-[46vw] max-w-[220px] shrink-0 snap-start sm:w-[220px]"
+              style={gridDelay(i)}
             />
           ))}
         </div>
