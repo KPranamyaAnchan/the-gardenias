@@ -26,7 +26,9 @@ export function Stays() {
     <Section id="stays" className="bg-gd-sand">
       <div className="wrap">
         <SectionHead>
-          <Eyebrow fade>Our stays</Eyebrow>
+          <Eyebrow size="lg" fade>
+            Our stays
+          </Eyebrow>
         </SectionHead>
 
         <StaysSlider>
