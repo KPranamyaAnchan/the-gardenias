@@ -152,10 +152,10 @@ export const stays: Stay[] = [
     price: 6500,
     lat: 31.637,
     lng: 74.878,
-    photos: ["/images/stays/tulip-cottage-1.webp", "/images/stays/tulip-cottage-2.webp", "/images/stays/tulip-cottage-3.webp"],
+    photos: ["/images/tulip-cottage.webp", "/images/stays/tulip-cottage-2.webp", "/images/stays/tulip-cottage-3.webp"],
     location: "Amritsar",
     description: "A cosy garden cottage with an open kitchen and a swing under the neem tree.",
-    image: { src: "/images/tulip-cottage.jpg", alt: "Tulip Cottage" },
+    image: { src: "/images/tulip-cottage.webp", alt: "Tulip Cottage at dusk, with its veranda and lawn" },
   },
   {
     name: "Lilly Apartment",
@@ -176,7 +176,7 @@ export const stays: Stay[] = [
 ];
 
 /**
- * "Why stay with us" cards. Photos go in /public/images as why-1..4.webp;
+ * "Why stay with us" cards. Photos go in /public/images as why-1..4 (webp, png or jpg);
  * until they exist the slots show the striped placeholder.
  * Order sets the layout: 1 tall card (left), 2 wide card (top right),
  * 3 and 4 small cards (bottom right).
@@ -191,17 +191,17 @@ export const whyItems: { title: string; text: string; image: ImageSlot }[] = [
   {
     title: "Private gardens",
     text: "Every home opens onto its own green, quiet space.",
-    image: { src: "/images/why-2.webp", alt: "A private garden" },
+    image: { src: "/images/why-2.png", alt: "Garden lawn with seating at dusk" },
   },
   {
     title: "10 min to the Temple",
     text: "Close to the Golden Temple, far from the noise.",
-    image: { src: "/images/why-3.webp", alt: "The Golden Temple, Amritsar" },
+    image: { src: "/images/why-3.png", alt: "The Golden Temple, Amritsar" },
   },
   {
     title: "Home-cooked breakfast",
     text: "Punjabi breakfasts made fresh by our caretakers each morning.",
-    image: { src: "/images/why-4.webp", alt: "Home-cooked Punjabi breakfast" },
+    image: { src: "/images/why-4.png", alt: "Kitchen in one of the homes" },
   },
 ];
 
