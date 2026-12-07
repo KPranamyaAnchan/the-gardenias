@@ -47,6 +47,7 @@
   --color-gd-deep: #7a5248; /* secondary text */
   --color-gd-espresso: #684b3b; /* logo, headings, buttons */
   --color-gd-text: #3e2a25; /* body copy, dark grounds */
+  --color-gd-muted: #684b3b; /* secondary text (eyebrows, descriptions) */
 
   --font-display: "HONERA", serif;
   --font-body: "Jost", sans-serif;
@@ -58,6 +59,22 @@
 
   /* The export relies on the browser default timing function. */
   --default-transition-timing-function: ease;
+}
+
+/*
+ * Theme 2 (preview at /theme-2/): Ivory, Linen, Umber, Gardenia Wine, Champagne.
+ * Built when NEXT_PUBLIC_THEME=theme-2, which sets data-theme on <html>.
+ */
+:root[data-theme="theme-2"] {
+  --color-gd-bg: #faf6ef; /* Ivory: background */
+  --color-gd-sand: #efe7da; /* Linen: sections, cards */
+  --color-gd-tint: #e2d6c3; /* soft hairlines and fills between Linen and Champagne */
+  --color-gd-caramel: #b8925a; /* Champagne: hairlines, accents */
+  --color-gd-accent: #b8925a;
+  --color-gd-deep: #4a0f1c; /* Gardenia Wine */
+  --color-gd-espresso: #4a0f1c; /* Gardenia Wine: headings, logo, buttons, footer */
+  --color-gd-text: #3a2e2b; /* Umber: body text */
+  --color-gd-muted: #5a4b46; /* Umber, softened: secondary text */
 }
 
 /* ===== Base ===== */

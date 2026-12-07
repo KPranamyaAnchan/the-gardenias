@@ -117,7 +117,7 @@ export function Navbar() {
                   {l.label}
                 </a>
                 {l.label === "Stays" && (
-                  <ul className="flex flex-col gap-1 pt-1 pb-2 pl-4 font-body text-[16px] text-gd-espresso">
+                  <ul className="flex flex-col gap-1 pt-1 pb-2 pl-4 font-body text-[16px] text-gd-muted">
                     {stayMenu.map((m) => (
                       <li key={m.label}>
                         <a

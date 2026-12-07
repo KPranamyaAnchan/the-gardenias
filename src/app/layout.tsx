@@ -14,7 +14,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    // NEXT_PUBLIC_THEME picks an alternative colour scheme at build time (see globals.css).
+    <html lang="en" data-theme={process.env.NEXT_PUBLIC_THEME || undefined}>
       <body>{children}</body>
     </html>
   );

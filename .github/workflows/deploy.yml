@@ -30,8 +30,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Colour-scheme preview at /the-gardenias/theme-2/ (same content, theme-2 palette)
+      - name: Build theme-2 preview
+        run: npm run build && mv out out-theme-2
+        env:
+          NEXT_PUBLIC_BASE_PATH: /the-gardenias/theme-2
+          NEXT_PUBLIC_THEME: theme-2
+
       - name: Build static site
-        run: npm run build
+        run: npm run build && mv out-theme-2 out/theme-2
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 
 const eyebrowTones = {
-  dark: "text-gd-espresso",
+  dark: "text-gd-muted",
   sand: "text-gd-sand",
   tint: "text-gd-tint",
 } as const;
