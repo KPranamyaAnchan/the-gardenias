@@ -47,7 +47,6 @@ export function AllStays({
     const types = FILTERS[filter].types as readonly string[] | null;
     return items.map((s) => !types || types.includes(s.type));
   }, [filter, items]);
-  const count = visible.filter(Boolean).length;
 
   // Arriving from a link like /stays/#rosewood-villa: highlight that stay.
   useEffect(() => {
@@ -79,9 +78,6 @@ export function AllStays({
               {f.label}
             </button>
           ))}
-          <span className="ml-auto text-[11px] tracking-[.22em] uppercase text-gd-muted">
-            {plural(count, "stay")}
-          </span>
         </div>
 
         <div className="grid grid-cols-1 gap-x-6 gap-y-11 sm:grid-cols-2">
@@ -200,18 +196,18 @@ function StayCard({
         )}
       </div>
 
-      <div className="flex flex-col gap-1.5">
+      <div className="flex flex-col gap-1">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <h2 className="text-[26px] whitespace-nowrap">{stay.name}</h2>
-          <span className="font-display text-[19px] whitespace-nowrap text-gd-text">
+          <h2 className="text-[21px] whitespace-nowrap">{stay.name}</h2>
+          <span className="font-display text-[16px] whitespace-nowrap text-gd-text">
             {formatPrice(stay.price)}
-            <small className="font-body text-[12px] text-gd-muted"> / night</small>
+            <small className="font-body text-[11px] text-gd-muted"> / night</small>
           </span>
         </div>
         <div className="text-[11px] tracking-[.22em] uppercase font-normal text-gd-muted">
           {stay.area} · Amritsar
         </div>
-        <div className="text-[15px] text-gd-muted">
+        <div className="text-[14px] text-gd-muted">
           Sleeps {stay.sleeps} · {plural(stay.bedrooms, "bedroom")} · {plural(stay.baths, "bath")}
         </div>
         <span className="relative mt-2.5 block h-px bg-gd-tint">

@@ -186,7 +186,7 @@ export const whyItems: { title: string; text: string; image: ImageSlot }[] = [
   {
     title: "Whole homes",
     text: "The entire villa is yours. No shared halls, no strangers.",
-    image: { src: "/images/why-1.webp", alt: "A private villa at The Gardenias" },
+    image: { src: "/images/why-1.jpg", alt: "Breakfast table on the lawn in front of a private villa" },
   },
   {
     title: "Private gardens",

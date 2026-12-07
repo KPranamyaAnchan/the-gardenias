@@ -54,7 +54,7 @@ export default function StaysPage() {
           <div className="flex flex-col gap-3.5">
             <Eyebrow fade>Stays · Amritsar</Eyebrow>
             <h1 className="fade text-[clamp(34px,5.5vw,56px)]">All properties</h1>
-            <p className="fade max-w-[46ch] text-[18px] text-gd-muted">
+            <p className="fade max-w-[46ch] text-[16px] text-gd-muted">
               Five private homes across Amritsar, each with its own garden. Hover a home to find it on
               the map.
             </p>
