@@ -8,7 +8,7 @@ export function CtaBand() {
     <section className="py-15 text-center desk:py-21">
       <div className="wrap flex flex-col items-center gap-5">
         <Eyebrow fade>Plan your stay</Eyebrow>
-        <h2 className="fade max-w-[16ch] text-[clamp(36px,7vw,60px)]">
+        <h2 className="fade max-w-[16ch] text-[clamp(30px,5.5vw,48px)]">
           Tell us your dates. We’ll find your flower.
         </h2>
         <div className="fade mt-3 flex w-full max-w-[320px] flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">

@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { navLinks } from "@/content/site";
+import { navLinks, stays } from "@/content/site";
+
+/** Stays dropdown entries: every stay, then "All properties". All point at the stays section for now. */
+const stayMenu = [...stays.map((st) => ({ label: st.name, href: "#stays" })), { label: "All properties", href: "#stays" }];
 import { Logo } from "@/components/ui/Logo";
 
 export function Navbar() {
@@ -29,15 +32,46 @@ export function Navbar() {
         </a>
 
         <nav className="hidden desk:flex gap-9 text-[11px] tracking-[.24em] uppercase font-normal">
-          {navLinks.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              className="text-inherit transition-colors duration-300 hover:text-gd-caramel"
-            >
-              {l.label}
-            </a>
-          ))}
+          {navLinks.map((l) =>
+            l.label === "Stays" ? (
+              <div key={l.label} className="group relative">
+                <a
+                  href={l.href}
+                  aria-haspopup="true"
+                  className="inline-flex items-center gap-1.5 text-inherit transition-colors duration-300 hover:text-gd-caramel group-focus-within:text-gd-caramel group-hover:text-gd-caramel"
+                >
+                  {l.label}
+                  <svg viewBox="0 0 10 6" className="w-2 transition-transform duration-300 group-hover:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+                    <path d="m1 1 4 4 4-4" />
+                  </svg>
+                </a>
+                <div className="invisible absolute top-full left-1/2 -translate-x-1/2 pt-4 opacity-0 transition-[opacity,visibility] duration-300 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <ul className="min-w-[220px] rounded-[12px] border border-gd-tint bg-gd-bg py-2 text-[14px] tracking-normal normal-case text-gd-text shadow-[0_12px_32px_rgba(62,42,37,.12)]">
+                    {stayMenu.map((m, i) => (
+                      <li key={m.label} className={i === stayMenu.length - 1 ? "mt-1 border-t border-gd-tint pt-1" : ""}>
+                        <a
+                          href={m.href}
+                          className={`block px-5 py-2.5 text-gd-text transition-colors hover:bg-gd-sand hover:text-gd-text ${
+                            i === stayMenu.length - 1 ? "text-[11px] tracking-[.24em] uppercase" : ""
+                          }`}
+                        >
+                          {m.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ) : (
+              <a
+                key={l.label}
+                href={l.href}
+                className="text-inherit transition-colors duration-300 hover:text-gd-caramel"
+              >
+                {l.label}
+              </a>
+            ),
+          )}
         </nav>
 
         <button
@@ -82,6 +116,22 @@ export function Navbar() {
                 >
                   {l.label}
                 </a>
+                {l.label === "Stays" && (
+                  <ul className="flex flex-col gap-1 pt-1 pb-2 pl-4 font-body text-[16px] text-gd-espresso">
+                    {stayMenu.map((m) => (
+                      <li key={m.label}>
+                        <a
+                          href={m.href}
+                          tabIndex={open ? 0 : -1}
+                          onClick={() => setOpen(false)}
+                          className="block py-1 text-inherit hover:text-gd-text"
+                        >
+                          {m.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
