@@ -20,8 +20,8 @@ export function Occasions() {
               key={v.src}
               src={v.src}
               label={v.label}
-              className="fade aspect-[4/5]"
-              style={gridDelay(i)}
+              className="fade aspect-[9/16]"
+              style={gridDelay(i % 3)}
             />
           ))}
         </div>

@@ -37,14 +37,16 @@ export const images = {
 };
 
 /**
- * "Made for" section videos: put files in /public/videos (MP4, portrait 4:5,
+ * "Made for" section videos: put files in /public/videos (MP4, portrait 9:16 reels,
  * short loops, ideally under ~5 MB each). Missing files show the placeholder.
  */
-// TODO: videos to come from the client
 export const occasionVideos = [
-  { src: "/videos/occasion-1.mp4", label: "Family gathering" },
-  { src: "/videos/occasion-2.mp4", label: "Wedding stay" },
-  { src: "/videos/occasion-3.mp4", label: "Couple / pilgrimage" },
+  { src: "/videos/occasion-1.mp4", label: "The Gardenias, video 1" },
+  { src: "/videos/occasion-2.mp4", label: "The Gardenias, video 2" },
+  { src: "/videos/occasion-3.mp4", label: "The Gardenias, video 3" },
+  { src: "/videos/occasion-4.mp4", label: "The Gardenias, video 4" },
+  { src: "/videos/occasion-5.mp4", label: "The Gardenias, video 5" },
+  { src: "/videos/occasion-6.mp4", label: "The Gardenias, video 6" },
 ];
 
 export type ImageSlot = { src: string; alt: string };
