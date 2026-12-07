@@ -5,13 +5,13 @@ import { Section, SectionHead } from "@/components/ui/Section";
 import { StaysSlider } from "./StaysSlider";
 
 /**
- * Same layout for every stay: name and location 40px below the top of the
+ * Same layout for every stay: name and location 20px below the top of the
  * photo (desktop); description pushed down (auto gap) to sit 40px above its
  * bottom, leaving room for the slider arrows below it.
  */
 function StayText({ stay }: { stay: Stay }) {
   return (
-    <div className="flex h-full flex-col gap-[18px] desk:pt-10">
+    <div className="flex h-full flex-col gap-[18px] desk:pt-5">
       <div className="flex flex-col gap-[18px]">
         <h3 className="text-[clamp(36px,6.5vw,54px)]">{stay.name}</h3>
         <div className="text-[12px] tracking-[.22em] uppercase text-gd-espresso">{stay.location}</div>
