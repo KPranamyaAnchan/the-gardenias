@@ -1,11 +1,29 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-/** Looping inline video with a small mute / unmute toggle in the corner. Starts muted (needed for autoplay). */
+/**
+ * Looping inline video with a small mute / unmute toggle in the corner. Starts muted (needed for autoplay).
+ * Loads and plays only while on screen, and pauses when scrolled away, so a page full of reels
+ * does not download every video up front.
+ */
 export function VideoPlayer({ src, label }: { src: string; label: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
+
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) void v.play().catch(() => {});
+        else v.pause();
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
 
   const toggle = () => {
     const v = video.current;
@@ -38,11 +56,10 @@ export function VideoPlayer({ src, label }: { src: string; label: string }) {
         src={src}
         aria-label={label}
         className="absolute inset-0 size-full object-cover"
-        autoPlay
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
       />
       <button
         type="button"

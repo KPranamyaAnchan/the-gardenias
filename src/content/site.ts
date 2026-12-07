@@ -48,11 +48,29 @@ export const images = {
  * short loops, ideally under ~5 MB each). Missing files show the placeholder.
  */
 export const occasionVideos = [
+  { src: "/videos/occasion-haldi.mp4", label: "Haldi celebration" },
   { src: "/videos/occasion-1.mp4", label: "The Gardenias, video 1" },
   { src: "/videos/occasion-2.mp4", label: "The Gardenias, video 2" },
   { src: "/videos/occasion-3.mp4", label: "The Gardenias, video 3" },
   { src: "/videos/occasion-4.mp4", label: "The Gardenias, video 4" },
   { src: "/videos/occasion-5.mp4", label: "The Gardenias, video 5" },
+  { src: "/videos/occasion-6.mp4", label: "Private pool villa in Amritsar" },
+  { src: "/videos/occasion-7.mp4", label: "Hosting functions at The Magnolias" },
+  { src: "/videos/occasion-8.mp4", label: "Morning yoga at The Gardenias" },
+  { src: "/videos/occasion-9.mp4", label: "Evenings at the villa" },
+  { src: "/videos/occasion-10.mp4", label: "Poolside birthday celebration" },
+  { src: "/videos/occasion-11.mp4", label: "Birthday at the villa" },
+  { src: "/videos/occasion-12.mp4", label: "A private escape" },
+];
+
+/** Guest Stories: testimonial reels (9:16, with sound; visitors unmute with the speaker button). */
+export const testimonialVideos = [
+  { src: "/videos/testimonial-1.mp4", label: "Guest story 1" },
+  { src: "/videos/testimonial-2.mp4", label: "Guest story 2: Magnolia Farms" },
+  { src: "/videos/testimonial-3.mp4", label: "Guest story 3: Magnolia Farms" },
+  { src: "/videos/testimonial-4.mp4", label: "Guest story 4" },
+  { src: "/videos/testimonial-5.mp4", label: "Guest story 5" },
+  { src: "/videos/testimonial-6.mp4", label: "Guest story 6: Magnolia" },
 ];
 
 export type ImageSlot = { src: string; alt: string };

@@ -1,8 +1,7 @@
 import { occasionVideos } from "@/content/site";
 import { Eyebrow } from "@/components/ui/Typography";
-import { Video } from "@/components/ui/Video";
 import { Section, sectionTitle } from "@/components/ui/Section";
-import { gridDelay } from "@/lib/stagger";
+import { VideoRow } from "@/components/ui/VideoRow";
 
 export function Occasions() {
   return (
@@ -14,18 +13,7 @@ export function Occasions() {
             Family gatherings, wedding stays &amp; quiet pilgrimages
           </h2>
         </div>
-        {/* One row of reels that scrolls sideways (swipe, trackpad or shift + wheel) */}
-        <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {occasionVideos.map((v, i) => (
-            <Video
-              key={v.src}
-              src={v.src}
-              label={v.label}
-              className="fade aspect-[9/16] w-[46vw] max-w-[220px] shrink-0 snap-start rounded-[14px] sm:w-[220px]"
-              style={gridDelay(i)}
-            />
-          ))}
-        </div>
+        <VideoRow videos={occasionVideos} />
       </div>
     </Section>
   );
