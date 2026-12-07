@@ -8,16 +8,17 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen min-h-svh items-center pt-[120px] text-gd-bg before:absolute before:inset-0 before:z-[1] before:bg-[linear-gradient(to_top,rgba(0,0,0,.78)_0%,rgba(0,0,0,.25)_55%,rgba(0,0,0,.35)_100%)] before:content-['']"
+      className="relative flex min-h-screen min-h-svh items-center pt-[120px] text-gd-bg before:absolute before:inset-0 before:z-[1] before:bg-[linear-gradient(to_top,rgba(0,0,0,.6)_0%,rgba(0,0,0,.15)_55%,rgba(0,0,0,.25)_100%)] before:content-['']"
     >
       <Photo
         src={images.hero.src}
         alt={images.hero.alt}
-        className="absolute inset-0 bg-gd-deep"
+        className="hero-zoom absolute inset-0 bg-gd-deep"
+        hoverZoom={false}
         preload
       />
       {/* Even black tint over the whole photo so the text reads clearly */}
-      <div aria-hidden="true" className="absolute inset-0 z-[1] bg-black/45" />
+      <div aria-hidden="true" className="absolute inset-0 z-[1] bg-black/30" />
       <div className="wrap relative z-[2] flex flex-col items-center gap-6 pb-[72px] text-center desk:pb-[110px]">
         <Eyebrow tone="sand" fade style={heroDelay(0)}>
           Boutique villas · Amritsar

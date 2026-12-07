@@ -12,6 +12,8 @@ type Props = {
   style?: CSSProperties;
   sizes?: string;
   preload?: boolean;
+  /** Gently expand the photo on hover (default on). */
+  hoverZoom?: boolean;
 };
 
 /** True when the file exists in /public at build time (static export). */
@@ -25,10 +27,10 @@ function hasPublicFile(src?: string): src is string {
  * /public, otherwise the plain striped placeholder from the export.
  * Server component: it checks the file system during the build.
  */
-export function Photo({ src, alt = "", className = "", style, sizes = "100vw", preload }: Props) {
+export function Photo({ src, alt = "", className = "", style, sizes = "100vw", preload, hoverZoom = true }: Props) {
   if (hasPublicFile(src)) {
     return (
-      <div className={`ph ${className}`} style={style}>
+      <div className={`ph ${hoverZoom ? "zoom" : ""} ${className}`} style={style}>
         <Image
           src={withBasePath(src)}
           alt={alt}

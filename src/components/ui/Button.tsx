@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 type Variant = "solid" | "solid-on-dark" | "outline" | "ghost";
 
 const base =
-  "inline-flex items-center justify-center gap-2.5 min-h-12 px-7 text-[12px] tracking-[.22em] uppercase font-normal transition-[background-color,color,border-color] duration-300 [&_svg]:size-[18px]";
+  "inline-flex items-center justify-center gap-2.5 min-h-12 px-7 text-[12px] tracking-[.22em] uppercase font-normal transition-[background-color,color,border-color,translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(0,0,0,.12)] [&_svg]:size-[18px]";
 
 const variants: Record<Variant, string> = {
   solid:

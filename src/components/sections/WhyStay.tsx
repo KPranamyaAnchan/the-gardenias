@@ -8,7 +8,7 @@ type Item = (typeof whyItems)[number];
 
 /** Soft rounded card with a pale gradient, as in the reference layout. */
 const card =
-  "fade flex rounded-[22px] bg-linear-to-br from-[#fffaf7] to-gd-sand p-2 shadow-[0_1px_0_rgba(104,75,59,.04)]";
+  "fade flex rounded-[22px] bg-linear-to-br from-[#fffaf7] to-gd-sand p-2 shadow-[0_1px_0_rgba(104,75,59,.04)] [transition:opacity_.9s_ease,transform_.9s_ease,translate_.5s_ease,box-shadow_.5s_ease] hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(104,75,59,.12)]";
 
 function CardText({ item, className = "" }: { item: Item; className?: string }) {
   return (

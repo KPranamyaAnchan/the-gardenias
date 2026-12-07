@@ -21,7 +21,7 @@ type Props = {
 export function Video({ src, label, className = "", style }: Props) {
   const exists = fs.existsSync(path.join(process.cwd(), "public", src));
   return (
-    <div className={`ph ${className}`} style={style}>
+    <div className={`ph zoom ${className}`} style={style}>
       {exists && <VideoPlayer src={withBasePath(src)} label={label} />}
     </div>
   );

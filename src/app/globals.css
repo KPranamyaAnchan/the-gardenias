@@ -157,6 +157,53 @@
     }
   }
 
+  /* Photos and videos settle from a slight zoom as their block fades in */
+  .fade .ph > img,
+  .fade.ph > img {
+    transform: scale(1.12);
+    transition:
+      transform 1.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+      scale 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .fade.in .ph > img,
+  .fade.in.ph > img {
+    transform: none;
+  }
+
+  /* Hover: photos and videos gently expand inside their frame (uses `scale`, separate from the reveal transform) */
+  .zoom > img,
+  .zoom > video {
+    transition:
+      transform 1.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+      scale 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .zoom:hover > img,
+  .zoom:hover > video {
+    scale: 1.07;
+  }
+
+  /* Hero photo: slow settle on page load */
+  .hero-zoom > img {
+    animation: heroZoom 2.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade .ph > img,
+    .fade.ph > img,
+    .zoom > img,
+    .zoom > video {
+      transform: none;
+      transition: none;
+    }
+    .zoom:hover > img,
+    .zoom:hover > video {
+      scale: none;
+    }
+    .hero-zoom > img {
+      animation: none;
+    }
+  }
+
   /* Reviews crossfade + progress line */
   .review {
     grid-area: 1 / 1;
@@ -200,6 +247,14 @@
   }
 }
 
+@keyframes heroZoom {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: none;
+  }
+}
 @keyframes rvfill {
   to {
     transform: scaleX(1);
