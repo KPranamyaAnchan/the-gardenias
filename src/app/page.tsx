@@ -1,4 +1,5 @@
 import { FadeController } from "@/components/FadeController";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Footer } from "@/components/sections/Footer";
 import { Hero } from "@/components/sections/Hero";
@@ -30,6 +31,7 @@ export default function HomePage() {
       <Footer />
       <WhatsAppFloat />
       <FadeController />
+      <ScrollProgress />
     </>
   );
 }
