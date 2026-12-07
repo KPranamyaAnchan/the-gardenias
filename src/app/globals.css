@@ -66,7 +66,7 @@
  * Built when NEXT_PUBLIC_THEME=theme-2, which sets data-theme on <html>.
  */
 :root[data-theme="theme-2"] {
-  --color-gd-bg: #faf6ef; /* Ivory: background */
+  --color-gd-bg: #fdfbf8; /* Ivory, lightened to near white: background */
   --color-gd-sand: #efe7da; /* Linen: sections, cards */
   --color-gd-tint: #e2d6c3; /* soft hairlines and fills between Linen and Champagne */
   --color-gd-caramel: #b8925a; /* Champagne: hairlines, accents */
