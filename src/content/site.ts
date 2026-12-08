@@ -152,11 +152,11 @@ export const stays: Stay[] = [
     price: 14500,
     lat: 31.656,
     lng: 74.864,
-    photos: ["/images/stays/rosewood-villa-1.webp", "/images/stays/rosewood-villa-2.webp", "/images/stays/rosewood-villa-3.webp"],
+    photos: ["/images/rosewood-villa.jpg", "/images/stays/rosewood-villa-2.jpg", "/images/stays/rosewood-villa-3.jpg"],
     location: "Palm Grove · Amritsar",
     description:
       "Four beautiful bedrooms, a tastefully styled living room, a private garden and pool, in-house music and a snooker table. From leisurely mornings to vibrant evenings by the pool, every stay feels like a premium escape.",
-    image: { src: "/images/rosewood-villa.jpg", alt: "Rosewood Villa" },
+    image: { src: "/images/rosewood-villa.jpg", alt: "Rosewood Villa with its rose mural, pool and garden seating" },
   },
   {
     name: "Tulip Cottage",
@@ -186,11 +186,11 @@ export const stays: Stay[] = [
     price: 8000,
     lat: 31.66,
     lng: 74.893,
-    photos: ["/images/stays/lilly-apartment-1.webp", "/images/stays/lilly-apartment-2.webp", "/images/stays/lilly-apartment-3.webp"],
+    photos: ["/images/lilly-apartment.jpg", "/images/stays/lilly-apartment-2.jpg", "/images/stays/lilly-apartment-3.jpg"],
     location: "Dream City · Amritsar",
     description:
       "The comfort you've been dreaming of, in the heart of Dream City. Warm lighting, soft linen and a kitchen that feels like home: a serviced apartment for families and groups who want their stay to feel unhurried.",
-    image: { src: "/images/lilly-apartment.jpg", alt: "Lilly Apartment" },
+    image: { src: "/images/lilly-apartment.jpg", alt: "Lilly Apartment living room with a gold chandelier" },
   },
 ];
 
