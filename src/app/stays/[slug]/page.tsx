@@ -17,6 +17,7 @@ import { PinsMap } from "@/components/ui/PinsMap";
 import { Section, SectionHead, sectionTitle } from "@/components/ui/Section";
 import { Eyebrow, Hairline } from "@/components/ui/Typography";
 import { defaultAmenities, landmarks, stayPolicies } from "@/content/pages";
+import { stayGalleries } from "@/content/stayPhotos";
 import { allStaysHref, bookingPlatforms, contact, goldenTemple, reviews, stayHref, stays } from "@/content/site";
 import { withBasePath } from "@/lib/basePath";
 import { stayPin } from "@/lib/mapPins";
@@ -56,9 +57,14 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
   const stay = stays.find((s) => s.slug === slug);
   if (!stay) notFound();
 
-  const photos = [...new Set([...stay.photos, stay.image.src])]
-    .filter((p) => hasPublicFile(p))
-    .map((p, i) => ({ src: withBasePath(p), alt: p === stay.image.src ? stay.image.alt : `${stay.name}, photo ${i + 1}`, cap: stay.name }));
+  const own = (stayGalleries[stay.slug] ?? []).filter((p) => hasPublicFile(p.src));
+  const photos = (
+    own.length
+      ? own
+      : [...new Set([...stay.photos, stay.image.src])]
+          .filter((p) => hasPublicFile(p))
+          .map((p, i) => ({ src: p, alt: p === stay.image.src ? stay.image.alt : `${stay.name}, photo ${i + 1}` }))
+  ).map((p) => ({ src: withBasePath(p.src), alt: p.alt, cap: stay.name }));
   const heroSrc = photos.length ? stay.photos.find((p) => hasPublicFile(p))! : stay.image.src;
   const amenities = stay.highlights ?? defaultAmenities;
   const amenityItems = amenities.map((label, i) => {

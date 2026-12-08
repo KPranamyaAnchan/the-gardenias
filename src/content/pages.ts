@@ -8,6 +8,7 @@
  * homes. Confirm or correct them before launch.
  */
 import type { ImageSlot } from "./site";
+import { stayGalleries } from "./stayPhotos";
 
 /* ---------------- About ---------------- */
 
@@ -130,7 +131,7 @@ export const galleryCategories = ["Exteriors", "Interiors", "Gardens", "Food", "
 export type GalleryCategory = (typeof galleryCategories)[number];
 
 /** `stay` is a stay slug, or empty for photos not tied to one home. */
-export const galleryPhotos: { src: string; alt: string; cat: GalleryCategory; stay?: string }[] = [
+const curatedPhotos: { src: string; alt: string; cat: GalleryCategory; stay?: string }[] = [
   { src: "/images/stays/lavender-house-entrance.jpg", alt: "Lavender House entrance lit up at dusk", cat: "Exteriors", stay: "lavender-house" },
   { src: "/images/rosewood-villa.jpg", alt: "Rosewood Villa with its rose mural, pool and garden seating", cat: "Exteriors", stay: "rosewood-villa" },
   { src: "/images/stays/magnolia-farmstay-2.jpg", alt: "Indoor pool at Magnolia Farmstay", cat: "Interiors", stay: "magnolia-farmstay" },
@@ -153,6 +154,20 @@ export const galleryPhotos: { src: string; alt: string; cat: GalleryCategory; st
   { src: "/images/why-4.png", alt: "Kitchen in one of the homes", cat: "Interiors" },
   { src: "/images/showcase-3.webp", alt: "Bedroom with garden view", cat: "Interiors" },
   { src: "/images/stays/lilly-apartment-3.jpg", alt: "Bathroom at Lilly Apartment", cat: "Interiors", stay: "lilly-apartment" },
+];
+
+/** Every stay photo, taken in turns from each home so the grid stays mixed. */
+const stayPhotoMix = (() => {
+  const lists = Object.entries(stayGalleries).map(([stay, list]) => list.map((p) => ({ ...p, stay })));
+  const out: { src: string; alt: string; cat: GalleryCategory; stay: string }[] = [];
+  for (let i = 0; lists.some((l) => i < l.length); i++) lists.forEach((l) => l[i] && out.push(l[i]));
+  return out;
+})();
+
+/** Gallery page: the curated set first, then every stay photo not already in it. */
+export const galleryPhotos = [
+  ...curatedPhotos,
+  ...stayPhotoMix.filter((p) => !curatedPhotos.some((c) => c.alt === p.alt)),
 ];
 
 /* ---------------- Stay pages ---------------- */
