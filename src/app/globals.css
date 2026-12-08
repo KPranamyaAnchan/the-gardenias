@@ -498,3 +498,53 @@
     transform: scale(0.97);
   }
 }
+
+/* ===== Stay page: "What's included" showcase ===== */
+.am-img {
+  opacity: 0;
+  scale: 1.08;
+  transition:
+    opacity 0.9s ease,
+    scale 5s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 1.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.am-img.is-on {
+  opacity: 1;
+  scale: 1;
+}
+.am-num {
+  animation: amNumOut 0.4s ease both;
+}
+.am-num.is-on {
+  animation: amNumIn 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@keyframes amNumIn {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes amNumOut {
+  from {
+    transform: translateY(-60%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .am-img {
+    transition: opacity 0.3s ease;
+    scale: 1;
+  }
+  .am-num,
+  .am-num.is-on {
+    animation: none;
+  }
+}

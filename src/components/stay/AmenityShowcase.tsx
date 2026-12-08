@@ -44,9 +44,7 @@ export function AmenityShowcase({ items }: { items: Item[] }) {
             aria-hidden={src !== items[active].image}
             fill
             sizes="(min-width: 1000px) 640px, 100vw"
-            className={`object-cover transition-opacity duration-700 ease-out motion-reduce:transition-none ${
-              src === items[active].image ? "opacity-100" : "opacity-0"
-            }`}
+            className={`am-img object-cover ${src === items[active].image ? "is-on" : ""}`}
           />
         ))}
       </div>
@@ -55,7 +53,7 @@ export function AmenityShowcase({ items }: { items: Item[] }) {
         {items.map((it, i) => {
           const on = i === active;
           return (
-            <li key={it.label} className="fade relative border-b border-gd-tint">
+            <li key={it.label} className="fade relative border-b border-gd-tint" style={{ transitionDelay: `${i * 50}ms` }}>
               <button
                 type="button"
                 onMouseEnter={() => {
@@ -70,8 +68,15 @@ export function AmenityShowcase({ items }: { items: Item[] }) {
                 aria-current={on}
                 className="flex w-full cursor-pointer items-center gap-4 py-2 text-left"
               >
-                <span className={`w-5 flex-none text-[10px] tracking-[.18em] transition-colors duration-300 ${on ? "text-gd-caramel" : "text-gd-muted/60"}`}>
-                  {String(i + 1).padStart(2, "0")}
+                <span className="relative block h-[15px] w-6 flex-none overflow-hidden" aria-hidden="true">
+                  <span
+                    key={on ? `on-${active}` : "off"}
+                    className={`am-num absolute inset-0 block leading-[15px] tracking-[.18em] ${
+                      on ? "is-on text-[12px] text-gd-caramel" : "text-[10px] text-gd-muted/60"
+                    }`}
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                 </span>
                 <span
                   className={`font-display leading-[1.3] transition-all duration-300 ${
