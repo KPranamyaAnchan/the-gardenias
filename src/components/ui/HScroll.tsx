@@ -34,7 +34,7 @@ export function HScroll({ head, children }: { head: ReactNode; children: ReactNo
         className="flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain px-5 scroll-px-5 [scrollbar-width:none] sm:px-8 sm:scroll-px-8 desk:pl-[max(32px,calc((100vw-1200px)/2+32px))] desk:scroll-pl-[max(32px,calc((100vw-1200px)/2+32px))] [&::-webkit-scrollbar]:hidden"
       >
         {Children.toArray(children).map((c, i) => (
-          <div key={i} className="flex shrink-0 basis-[78%] snap-start flex-col gap-3.5 sm:basis-[44%] desk:basis-[30%]">
+          <div key={i} className="flex shrink-0 basis-[62%] snap-start flex-col gap-3 sm:basis-[36%] desk:basis-[22%]">
             {c}
           </div>
         ))}

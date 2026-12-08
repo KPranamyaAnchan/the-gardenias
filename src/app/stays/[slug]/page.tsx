@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FadeController } from "@/components/FadeController";
 import { ScrollProgress } from "@/components/ScrollProgress";
+import { BookingPlatforms } from "@/components/sections/BookingPlatforms";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Footer } from "@/components/sections/Footer";
 import { Navbar } from "@/components/sections/Navbar";
@@ -15,7 +16,7 @@ import { PinsMap } from "@/components/ui/PinsMap";
 import { Section, SectionHead, sectionTitle } from "@/components/ui/Section";
 import { Eyebrow, Hairline } from "@/components/ui/Typography";
 import { defaultAmenities, landmarks, stayPolicies } from "@/content/pages";
-import { allStaysHref, contact, goldenTemple, reviews, stayHref, stays } from "@/content/site";
+import { allStaysHref, bookingPlatforms, contact, goldenTemple, reviews, stayHref, stays } from "@/content/site";
 import { withBasePath } from "@/lib/basePath";
 import { stayPin } from "@/lib/mapPins";
 import { gridDelay, heroDelay } from "@/lib/stagger";
@@ -62,6 +63,11 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
   // The lead line already shows the tagline; skip it if the description opens with it.
   const body = stay.description.startsWith(stay.tagline) ? stay.description.slice(stay.tagline.length).trim() : stay.description;
   const review = reviews.find((r) => r.place.toLowerCase().startsWith(stay.name.split(" ")[0].toLowerCase()));
+  // This stay's own listings, with each platform's logo.
+  const listings = (stay.listings ?? []).flatMap((l) => {
+    const p = bookingPlatforms.find((b) => b.name === l.platform);
+    return p ? [{ name: p.name, logo: p.logo, url: l.url }] : [];
+  });
   const others = stays.filter((s) => s.slug !== stay.slug).slice(0, 3);
   const stats = [
     { label: "Sleeps", value: `${stay.sleeps} guests` },
@@ -246,6 +252,8 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
             </div>
           </div>
         </Section>
+
+        {listings.length > 0 && <BookingPlatforms title={`Book ${stay.name} on`} platforms={listings} />}
 
         <CtaBand />
       </main>

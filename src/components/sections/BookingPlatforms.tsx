@@ -13,14 +13,25 @@ function hasLogo(src: string) {
   return fs.existsSync(path.join(process.cwd(), "public", src));
 }
 
-/** "Also find us on": the booking platforms that list The Gardenias. */
-export function BookingPlatforms() {
+/**
+ * Row of booking-platform logos, each linking to its listing.
+ * Homepage: every platform ("Also find us on"). Stay pages pass that stay's own listings.
+ */
+export function BookingPlatforms({
+  title = "Also find us on",
+  platforms = bookingPlatforms,
+  className = "",
+}: {
+  title?: string;
+  platforms?: { name: string; logo: string; url?: string }[];
+  className?: string;
+}) {
   return (
-    <section className="py-[42px] desk:py-15">
+    <section className={`py-[42px] desk:py-15 ${className}`}>
       <div className="wrap flex flex-col items-center gap-8 text-center">
-        <Eyebrow fade>Also find us on</Eyebrow>
+        <Eyebrow fade>{title}</Eyebrow>
         <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 desk:gap-x-16">
-          {bookingPlatforms.map((p, i) => {
+          {platforms.map((p, i) => {
             const content = hasLogo(p.logo) ? (
               // Plain <img>: logos are small static files, often SVG.
               // eslint-disable-next-line @next/next/no-img-element

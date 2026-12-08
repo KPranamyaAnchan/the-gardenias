@@ -165,8 +165,8 @@ export default function AboutPage() {
           >
             {about.around.map((pl, i) => (
               <Fragment key={pl.title}>
-              <Photo src={pl.image.src} alt={pl.image.alt} sizes="(min-width: 1000px) 360px, 78vw" className="fade aspect-[3/4]" style={gridDelay(i)} />
-              <h3 className="text-[20px]">
+              <Photo src={pl.image.src} alt={pl.image.alt} sizes="(min-width: 1000px) 270px, 62vw" className="fade aspect-[4/5]" style={gridDelay(i)} />
+              <h3 className="text-[18px]">
                 {pl.title}
               </h3>
               <p className="-mt-2 max-w-[34ch] text-[15px] text-gd-muted">

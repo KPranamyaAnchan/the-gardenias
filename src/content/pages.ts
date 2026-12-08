@@ -58,8 +58,7 @@ export const about = {
       time: "1:00 pm",
       title: "The old city",
       text: "Kulchas on Hall Bazaar, the Partition Museum, Jallianwala Bagh. We’ll plan the route.",
-      // TODO: a photo of the old city (Hall Bazaar, Jallianwala Bagh); the Golden Temple stands in for now.
-      image: { src: "/images/why-3.png", alt: "The Golden Temple, Amritsar" },
+      image: { src: "/images/around/hall-bazaar.webp", alt: "Hall Bazaar in the old city, Amritsar" },
     },
     {
       time: "6:00 pm",
@@ -86,14 +85,13 @@ export const about = {
       { title: "Made by hand", text: "Phulkari textiles, brassware and furniture from Punjabi craftspeople." },
     ],
   },
-  // TODO: photos of each place (3:4) in /public/images/around/
   around: [
-    { title: "Golden Temple", text: "Harmandir Sahib, best at dawn and after dark.", image: { src: "/images/why-3.png", alt: "The Golden Temple" } },
-    { title: "Jallianwala Bagh", text: "The memorial garden, a short walk from the temple.", image: { src: "/images/around/jallianwala-bagh.jpg", alt: "Jallianwala Bagh" } },
-    { title: "Partition Museum", text: "The story of 1947, told through its people.", image: { src: "/images/around/partition-museum.jpg", alt: "Partition Museum" } },
-    { title: "Wagah Border", text: "The evening ceremony, an hour from the city.", image: { src: "/images/around/wagah-border.jpg", alt: "Wagah Border ceremony" } },
-    { title: "Gobindgarh Fort", text: "Ramparts, light shows and Punjabi food stalls.", image: { src: "/images/around/gobindgarh-fort.jpg", alt: "Gobindgarh Fort" } },
-    { title: "Hall Bazaar", text: "Kulchas, lassi and the old city at its busiest.", image: { src: "/images/around/hall-bazaar.jpg", alt: "Hall Bazaar" } },
+    { title: "Golden Temple", text: "Harmandir Sahib, best at dawn and after dark.", image: { src: "/images/around/golden-temple.webp", alt: "The Golden Temple across the sarovar" } },
+    { title: "Jallianwala Bagh", text: "The memorial garden, a short walk from the temple.", image: { src: "/images/around/jallianwala-bagh.webp", alt: "Jallianwala Bagh" } },
+    { title: "Partition Museum", text: "The story of 1947, told through its people.", image: { src: "/images/around/partition-museum.webp", alt: "Partition Museum" } },
+    { title: "Wagah Border", text: "The evening ceremony, an hour from the city.", image: { src: "/images/around/wagah-border.webp", alt: "Wagah Border ceremony" } },
+    { title: "Gobindgarh Fort", text: "Ramparts, light shows and Punjabi food stalls.", image: { src: "/images/around/gobindgarh-fort.webp", alt: "Gobindgarh Fort" } },
+    { title: "Hall Bazaar", text: "Kulchas, lassi and the old city at its busiest.", image: { src: "/images/around/hall-bazaar.webp", alt: "Hall Bazaar" } },
   ],
 };
 

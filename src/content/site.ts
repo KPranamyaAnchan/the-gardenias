@@ -85,6 +85,8 @@ export type Stay = {
   description: string;
   /** One-line lead on the stay's own page. */
   tagline: string;
+  /** This stay's listings, shown as logos at the end of its page. 'platform' matches a bookingPlatforms name. */
+  listings?: { platform: string; url: string }[];
   /** "What's included" on the stay's own page; defaultAmenities when left out. */
   highlights?: string[];
   /** Homepage slider photo (4:3). */
@@ -112,6 +114,9 @@ export const stays: Stay[] = [
   {
     name: "Lavender House",
     slug: "lavender-house",
+    listings: [
+      { platform: "Goibibo", url: "https://www.goibibo.com/hotels/the-lavender-house-by-gardenias-hotel-in-amritsar-202602111324107477/" },
+    ],
     tagline: "A single-residence boutique villa, designed for those who know the value of stillness.",
     type: "Villa",
     area: "Off Airport Road",
@@ -133,6 +138,10 @@ export const stays: Stay[] = [
   {
     name: "Magnolia Farmstay",
     slug: "magnolia-farmstay",
+    listings: [
+      { platform: "Booking.com", url: "https://www.booking.com/Share-31jjvv" },
+      { platform: "Agoda", url: "https://www.agoda.com/the-gardenias-x-magnolia-farmstay/hotel/amritsar-in.html?cid=1844104&ds=XJsxZ7OucJqNIpW4" },
+    ],
     tagline: "Luxury and tranquillity, together in perfect harmony.",
     highlights: [
       "Huge lush lawn",
@@ -162,6 +171,11 @@ export const stays: Stay[] = [
   {
     name: "Rosewood Villa",
     slug: "rosewood-villa",
+    listings: [
+      { platform: "Booking.com", url: "https://www.booking.com/Share-T1oVAI" },
+      { platform: "MakeMyTrip", url: "https://www.makemytrip.com/hotels/rosewood_by_the_gardenias-details-amritsar.html" },
+      { platform: "Mindtrip", url: "https://mindtrip.ai/hotel/amritsar-punjab/gardenias-x-rosewood-villa/ho-7ANn6h92?adults=1" },
+    ],
     tagline: "A premium escape, where indulgence meets recreation.",
     highlights: [
       "Four beautiful bedrooms",
