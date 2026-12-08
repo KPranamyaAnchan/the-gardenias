@@ -1,4 +1,4 @@
-import { allStaysHref, contact, footer, stayHref, stays } from "@/content/site";
+import { allStaysHref, contact, footer, navLinks, stayHref, stays } from "@/content/site";
 import { withBasePath } from "@/lib/basePath";
 import { InstagramIcon } from "@/components/ui/Icons";
 import { Logo } from "@/components/ui/Logo";
@@ -12,8 +12,8 @@ export function Footer() {
   return (
     <footer id="contact" className="bg-gd-espresso pt-[42px] pb-[21px] text-gd-sand">
       <div className="wrap">
-        <div className="grid grid-cols-1 gap-9 sm:grid-cols-[1.4fr_1fr_1fr] desk:grid-cols-[2fr_1fr_1fr_1fr]">
-          <div>
+        <div className="grid grid-cols-2 gap-9 sm:grid-cols-[1.4fr_1fr_1fr] desk:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
+          <div className="col-span-2 sm:col-span-1">
             <Logo className="w-40 text-gd-bg" />
             <p className="mt-2.5 max-w-[32ch] text-[16px]">{footer.tagline}</p>
           </div>
@@ -32,6 +32,20 @@ export function Footer() {
                   All properties
                 </a>
               </li>
+            </ul>
+          </div>
+          <div>
+            <h4 className={heading}>Explore</h4>
+            <ul className={list}>
+              {navLinks
+                .filter((l) => l.label !== "Stays")
+                .map((l) => (
+                  <li key={l.label}>
+                    <a href={withBasePath(l.href.replace(/#.*$/, ""))} className={link}>
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
             </ul>
           </div>
           <div>

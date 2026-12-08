@@ -79,7 +79,7 @@ export function StaysMap({ stays, visible, active, onHover, onPick, landmark, re
           ? `<div class="pop-ph"><img src="${esc(s.cover)}" alt=""></div>`
           : '<div class="pop-ph ph"></div>';
         mk.bindPopup(
-          `<a class="pop-card" href="#${esc(s.slug)}">${photo}<div class="pop-b"><span>${esc(s.type)} · ${esc(
+          `<a class="pop-card" href="${esc(s.slug)}/">${photo}<div class="pop-b"><span>${esc(s.type)} · ${esc(
             s.area,
           )}</span><b>${esc(s.name)}</b><em>${fmt(s.price)} / night · Sleeps ${s.sleeps}</em></div></a>`,
           { offset: [0, -40], autoPanPadding: [40, 40] },

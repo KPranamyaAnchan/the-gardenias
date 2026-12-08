@@ -22,13 +22,14 @@ export const whatsappHref = `https://wa.me/${contact.whatsappNumber}`;
 export const navLinks = [
   { label: "Home", href: "/#home" },
   { label: "Stays", href: "/stays/" },
-  { label: "About", href: "/#about" },
-  { label: "Gallery", href: "/#gallery" },
-  { label: "Contact", href: "#contact" }, // footer, present on every page
+  { label: "About", href: "/about/" },
+  { label: "Gallery", href: "/gallery/" },
+  { label: "Contact", href: "/contact/" },
 ] as const;
 
 export const allStaysHref = "/stays/";
-export const stayHref = (slug: string) => `/stays/#${slug}`;
+/** Each stay's own page. */
+export const stayHref = (slug: string) => `/stays/${slug}/`;
 
 /**
  * Photos: put files in /public/images and reference them as "/images/<file>".
@@ -82,6 +83,10 @@ export type Stay = {
   /** Homepage slider line under the name. */
   location: string;
   description: string;
+  /** One-line lead on the stay's own page. */
+  tagline: string;
+  /** "What's included" on the stay's own page; defaultAmenities when left out. */
+  highlights?: string[];
   /** Homepage slider photo (4:3). */
   image: ImageSlot;
   /* --- All stays page --- */
@@ -107,6 +112,7 @@ export const stays: Stay[] = [
   {
     name: "Lavender House",
     slug: "lavender-house",
+    tagline: "A single-residence boutique villa, designed for those who know the value of stillness.",
     type: "Villa",
     area: "Off Airport Road",
     sleeps: 8,
@@ -127,6 +133,18 @@ export const stays: Stay[] = [
   {
     name: "Magnolia Farmstay",
     slug: "magnolia-farmstay",
+    tagline: "Luxury and tranquillity, together in perfect harmony.",
+    highlights: [
+      "Huge lush lawn",
+      "Indoor swimming pool",
+      "Relaxing jacuzzi",
+      "Pool table",
+      "Elegant living room",
+      "Fully equipped kitchen",
+      "Two deluxe bedrooms",
+      "Private balconies",
+      "Whole-home privacy",
+    ],
     type: "Farmstay",
     area: "Fatehgarh Churian Road",
     sleeps: 6,
@@ -144,6 +162,18 @@ export const stays: Stay[] = [
   {
     name: "Rosewood Villa",
     slug: "rosewood-villa",
+    tagline: "A premium escape, where indulgence meets recreation.",
+    highlights: [
+      "Four beautiful bedrooms",
+      "Tastefully styled living room",
+      "Modern, fully equipped kitchen",
+      "Private garden",
+      "Swimming pool",
+      "In-house music system",
+      "Snooker table",
+      "Whole-home privacy",
+      "Caretaker on site",
+    ],
     type: "Villa",
     area: "Palm Grove",
     sleeps: 8,
@@ -161,6 +191,7 @@ export const stays: Stay[] = [
   {
     name: "Tulip Cottage",
     slug: "tulip-cottage",
+    tagline: "A quiet space to call your own, and a perfect place for gentle sleep.",
     type: "Cottage",
     area: "Lawrence Road",
     sleeps: 2,
@@ -178,6 +209,7 @@ export const stays: Stay[] = [
   {
     name: "Lilly Apartment",
     slug: "lilly-apartment",
+    tagline: "The comfort you’ve been dreaming of, in the heart of Dream City.",
     type: "Apartment",
     area: "Dream City",
     sleeps: 4,

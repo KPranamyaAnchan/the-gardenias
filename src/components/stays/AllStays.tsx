@@ -161,7 +161,7 @@ function StayCard({
       id={stay.slug}
       onMouseEnter={enter}
       onMouseLeave={leave}
-      className={`group fade scroll-mt-28 flex-col gap-4 ${hidden ? "hidden" : "flex animate-[cardIn_.8s_cubic-bezier(.22,1,.36,1)_both]"}`}
+      className={`group fade relative scroll-mt-28 flex-col gap-4 ${hidden ? "hidden" : "flex animate-[cardIn_.8s_cubic-bezier(.22,1,.36,1)_both]"}`}
       style={{ transitionDelay: `${(index % 4) * 110}ms` }}
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-gd-sand">
@@ -198,7 +198,12 @@ function StayCard({
 
       <div className="flex flex-col gap-1">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <h2 className="text-[21px] whitespace-nowrap">{stay.name}</h2>
+          <h2 className="text-[21px] whitespace-nowrap">
+            {/* Stretched link: the whole card opens the stay page. */}
+            <a href={`${stay.slug}/`} className="text-inherit after:absolute after:inset-0 after:z-[3] hover:text-inherit">
+              {stay.name}
+            </a>
+          </h2>
           <span className="font-display text-[16px] whitespace-nowrap text-gd-text">
             {formatPrice(stay.price)}
             <small className="font-body text-[11px] text-gd-muted"> / night</small>
