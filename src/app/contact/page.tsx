@@ -110,7 +110,7 @@ export default function ContactPage() {
             </div>
           </div>
           <div className="fade h-[70vh] max-h-[720px] min-h-[420px] bg-gd-sand">
-            <PinsMap pins={stays.map(stayPin)} landmark={goldenTemple} />
+            <PinsMap pins={stays.map(stayPin)} landmark={goldenTemple} namesFirst />
           </div>
         </Section>
 

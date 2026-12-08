@@ -305,6 +305,30 @@
     opacity: 1;
     margin-right: 10px;
   }
+  /* Contact map: the name shows, the price slides out on hover */
+  .pin.pin-name span {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 15px;
+  }
+  .pin.pin-name b {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+  }
+  .pin.pin-name:hover {
+    background: var(--color-gd-espresso);
+    color: var(--color-gd-bg);
+    transform: translate(-50%, calc(-100% - 9px)) scale(1.08);
+  }
+  .pin.pin-name:hover b {
+    max-width: 180px;
+    opacity: 1;
+    margin-left: 10px;
+  }
+  .leaflet-marker-icon:has(.pin-name:hover) {
+    z-index: 1000 !important;
+  }
   .lm {
     position: absolute;
     transform: translate(-6px, -6px);

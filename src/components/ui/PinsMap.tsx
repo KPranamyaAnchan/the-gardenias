@@ -26,11 +26,14 @@ export function PinsMap({
   pins,
   landmark,
   zoom,
+  namesFirst = false,
 }: {
   pins: MapPin[];
   landmark: { lat: number; lng: number };
   /** Fixed zoom centred on the first pin (stay pages); otherwise fit every pin. */
   zoom?: number;
+  /** Show each stay's name on its pin and reveal the price on hover (default: price, name on hover). */
+  namesFirst?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
 
@@ -55,7 +58,9 @@ export function PinsMap({
         const mk = L.marker([p.lat, p.lng], {
           icon: L.divIcon({
             className: "pin-wrap",
-            html: `<div class="pin${zoom ? " on" : ""}"><b>${esc(p.name)}</b><span>${esc(p.label)}</span></div>`,
+            html: namesFirst
+              ? `<div class="pin pin-name"><span>${esc(p.name)}</span><b>${esc(p.label)}</b></div>`
+              : `<div class="pin${zoom ? " on" : ""}"><b>${esc(p.name)}</b><span>${esc(p.label)}</span></div>`,
             iconSize: undefined,
           }),
         }).addTo(map!);
