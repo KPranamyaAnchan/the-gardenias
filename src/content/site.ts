@@ -102,7 +102,7 @@ export type Stay = {
 // TODO: real locations, descriptions and 4:3 photos for every stay except Lavender House.
 // TODO: areas, sleeps/bedrooms/baths, prices and map positions are SAMPLE values from the
 // All stays design brief; replace with real details before launch.
-// Descriptions for the other four are the design's sample copy.
+// Descriptions, areas and bedroom counts come from the client's property cards.
 export const stays: Stay[] = [
   {
     name: "Lavender House",
@@ -128,34 +128,34 @@ export const stays: Stay[] = [
     name: "Magnolia Farmstay",
     slug: "magnolia-farmstay",
     type: "Farmstay",
-    area: "Ajnala Road",
-    sleeps: 10,
-    bedrooms: 5,
-    baths: 4,
+    area: "Fatehgarh Churian Road",
+    sleeps: 6,
+    bedrooms: 2,
+    baths: 2,
     price: 18000,
     lat: 31.693,
     lng: 74.815,
     photos: ["/images/stays/magnolia-farmstay-1.webp", "/images/stays/magnolia-farmstay-2.webp", "/images/stays/magnolia-farmstay-3.webp"],
-    location: "Amritsar",
+    location: "Fatehgarh Churian Road · Amritsar",
     description:
-      "A calm, light-filled house for small families, with a shaded courtyard and a reading nook.",
+      "A boutique villa where luxury meets tranquillity: a huge lush lawn, an indoor swimming pool and jacuzzi, a pool table, an elegant living room with a full kitchen, and two deluxe bedrooms with private balconies.",
     image: { src: "/images/magnolia-farmstay.jpg", alt: "Magnolia Farmstay" },
   },
   {
     name: "Rosewood Villa",
     slug: "rosewood-villa",
     type: "Villa",
-    area: "Ranjit Avenue",
-    sleeps: 6,
-    bedrooms: 3,
-    baths: 3,
+    area: "Palm Grove",
+    sleeps: 8,
+    bedrooms: 4,
+    baths: 4,
     price: 14500,
     lat: 31.656,
     lng: 74.864,
     photos: ["/images/stays/rosewood-villa-1.webp", "/images/stays/rosewood-villa-2.webp", "/images/stays/rosewood-villa-3.webp"],
-    location: "Amritsar",
+    location: "Palm Grove · Amritsar",
     description:
-      "A private villa with a walled garden and sunlit rooms, ten minutes from the Golden Temple.",
+      "Four beautiful bedrooms, a tastefully styled living room, a private garden and pool, in-house music and a snooker table. From leisurely mornings to vibrant evenings by the pool, every stay feels like a premium escape.",
     image: { src: "/images/rosewood-villa.jpg", alt: "Rosewood Villa" },
   },
   {
@@ -169,16 +169,17 @@ export const stays: Stay[] = [
     price: 6500,
     lat: 31.637,
     lng: 74.878,
-    photos: ["/images/tulip-cottage.webp", "/images/stays/tulip-cottage-2.webp", "/images/stays/tulip-cottage-3.webp"],
+    photos: ["/images/tulip-cottage.jpg", "/images/stays/tulip-cottage-2.jpg", "/images/stays/tulip-cottage-3.jpg"],
     location: "Amritsar",
-    description: "A cosy garden cottage with an open kitchen and a swing under the neem tree.",
-    image: { src: "/images/tulip-cottage.webp", alt: "Tulip Cottage at dusk, with its veranda and lawn" },
+    description:
+      "A whitewashed garden cottage with a pillared veranda, a wide lawn for slow breakfasts and a bright kitchen looking out on the palms. A quiet space to call your own, and a perfect place for gentle sleep.",
+    image: { src: "/images/tulip-cottage.jpg", alt: "Tulip Cottage veranda and lawn, with breakfast laid out on the garden seating" },
   },
   {
     name: "Lilly Apartment",
     slug: "lilly-apartment",
     type: "Apartment",
-    area: "Majitha Road",
+    area: "Dream City",
     sleeps: 4,
     bedrooms: 2,
     baths: 2,
@@ -186,8 +187,9 @@ export const stays: Stay[] = [
     lat: 31.66,
     lng: 74.893,
     photos: ["/images/stays/lilly-apartment-1.webp", "/images/stays/lilly-apartment-2.webp", "/images/stays/lilly-apartment-3.webp"],
-    location: "Amritsar",
-    description: "A quiet suite for two, with a private terrace overlooking the garden.",
+    location: "Dream City · Amritsar",
+    description:
+      "The comfort you've been dreaming of, in the heart of Dream City. Warm lighting, soft linen and a kitchen that feels like home: a serviced apartment for families and groups who want their stay to feel unhurried.",
     image: { src: "/images/lilly-apartment.jpg", alt: "Lilly Apartment" },
   },
 ];

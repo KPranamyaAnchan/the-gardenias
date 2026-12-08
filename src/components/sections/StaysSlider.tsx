@@ -4,10 +4,10 @@ import { Children, useState, type ReactNode } from "react";
 import { ArrowIcon } from "@/components/ui/Icons";
 
 /**
- * Arrow clicking is switched off for now: the arrows are shown but do nothing.
- * Set to true to turn the slider back on.
+ * Arrows move one stay at a time and loop around.
+ * Set to false to show the arrows without letting them do anything.
  */
-const NAVIGATION_ENABLED = false;
+const NAVIGATION_ENABLED = true;
 
 const arrow = `flex size-12 items-center justify-center transition-[background-color,color] duration-300 ${
   NAVIGATION_ENABLED ? "hover:text-gd-caramel" : "cursor-default"
