@@ -235,35 +235,35 @@ export const bookingPlatforms: { name: string; logo: string; url?: string }[] = 
   { name: "Mindtrip", logo: "/logos/mindtrip.svg", url: "https://mindtrip.ai/hotel/amritsar-punjab/gardenias-x-rosewood-villa/ho-7ANn6h92?adults=1" },
 ];
 
-/** Guest reviews (Google, Airbnb). Lightly tidied; negative remarks removed at the client’s request. */
+/** Guest reviews (Google, Airbnb), shortened to a similar length so the rotating quotes keep an even height. Negative remarks removed at the client’s request. */
 export const reviews = [
   {
     quote:
-      "We had booked it for two days. It was a lovely experience. The pool was clean and they changed the water for both the days. My baby had an amazing time.",
+      "We had booked it for two days and it was a lovely experience. The pool was clean and they changed the water for both days. My baby had an amazing time.",
     name: "Sakriti K.",
     place: "Family stay",
   },
   {
     quote:
-      "Had a wonderful stay at this farm in Amritsar. The place was exactly as described: peaceful, well-maintained, and perfect for a relaxing getaway. The staff and manager were very friendly and welcoming. Special thanks to Pintu, the caretaker, who was extremely responsive, polite, and always ready to help. All amenities, including kitchen essentials, were well provided, and the pool was clean and well maintained. Overall, it truly felt like a home away from home. Highly recommended!",
+      "Had a wonderful stay at this farm in Amritsar: peaceful, well-maintained and perfect for a relaxing getaway. Special thanks to Pintu, the caretaker, who was always ready to help. Truly a home away from home.",
     name: "Rahul",
     place: "Jammu",
   },
   {
     quote:
-      "We had a wonderful experience at Rosewood Villa Amritsar, a beautifully maintained luxury villa in Amritsar offering a perfect blend of comfort and elegance. Located at Paradise Green Lane, Palm Grove, it is ideal for a peaceful stay in Amritsar, couple friendly villa in Amritsar, and premium accommodation in Amritsar with excellent hospitality and a homely atmosphere.",
+      "We had a wonderful experience at Rosewood Villa, a beautifully maintained luxury villa with a perfect blend of comfort and elegance. Ideal for a peaceful stay, with excellent hospitality and a homely atmosphere.",
     name: "Arsh Deep",
     place: "Rosewood Villa",
   },
   {
     quote:
-      "Magnolia Farm was an amazing experience. The peaceful surroundings, combined with the fun of the pool and games, made it a perfect getaway. The BBQ and bonfire brought our group closer together, creating unforgettable memories.",
+      "Magnolia Farm was an amazing experience. The peaceful surroundings and the fun of the pool and games made it a perfect getaway. The BBQ and bonfire brought our group closer together.",
     name: "Babu Haseena",
     place: "Magnolia Farm",
   },
   {
     quote:
-      "The Magnolia Farm is ideal if you want a quiet and beautiful place to stay. The amenities are well-maintained, and the entire experience was unforgettable.",
+      "The Magnolia Farm is ideal if you want a quiet and beautiful place to stay. The amenities are well-maintained, and the entire experience was truly unforgettable for all of us.",
     name: "Shruti",
     place: "Magnolia Farm",
   },
