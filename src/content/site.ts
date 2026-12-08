@@ -89,6 +89,8 @@ export type Stay = {
   listings?: { platform: string; url: string }[];
   /** "What's included" on the stay's own page; defaultAmenities when left out. */
   highlights?: string[];
+  /** Photo cards at the top of "What's included" on the stay's own page (2 or 3). */
+  features?: { title: string; image: string }[];
   /** "Good to know" on the stay's own page; stayPolicies when left out. */
   policies?: { q: string; a: string }[];
   /** Homepage slider photo (4:3). */
@@ -141,6 +143,10 @@ export const stays: Stay[] = [
       { q: "ID at check-in", a: "Passport, Aadhaar or driving licence." },
       { q: "Cancellation", a: "Free cancellation until 24 hours before check-in." },
     ],
+    features: [
+      { title: "A private villa, all yours", image: "/images/stays/lavender-house-entrance.jpg" },
+      { title: "Lawns & terrace seating", image: "/images/lavender-house.png" },
+    ],
     type: "Villa",
     area: "Nangli",
     sleeps: 10,
@@ -189,6 +195,11 @@ export const stays: Stay[] = [
       },
       { q: "Breakfast", a: "A vegetarian breakfast is served daily, and can be packed to go." },
       { q: "Cancellation", a: "Terms depend on the room and dates. We’ll confirm them for your dates when you book." },
+    ],
+    features: [
+      { title: "A huge, lush lawn", image: "/images/magnolia-farmstay.jpg" },
+      { title: "Indoor pool & jacuzzi", image: "/images/stays/magnolia-farmstay-2.jpg" },
+      { title: "Deluxe bedrooms with balconies", image: "/images/stays/magnolia-farmstay-3.jpg" },
     ],
     type: "Farmstay",
     area: "Fatehgarh Churian Road",
@@ -239,6 +250,11 @@ export const stays: Stay[] = [
       },
       { q: "Cancellation", a: "Terms depend on your dates. We’ll confirm them when you book." },
     ],
+    features: [
+      { title: "Private garden & pool", image: "/images/rosewood-villa.jpg" },
+      { title: "Living room & snooker", image: "/images/stays/rosewood-villa-2.jpg" },
+      { title: "Four beautiful bedrooms", image: "/images/stays/rosewood-villa-3.jpg" },
+    ],
     type: "Villa",
     area: "Palm Grove",
     sleeps: 9,
@@ -257,6 +273,11 @@ export const stays: Stay[] = [
     name: "Tulip Cottage",
     slug: "tulip-cottage",
     tagline: "A quiet space to call your own, and a perfect place for gentle sleep.",
+    features: [
+      { title: "Veranda & lawn", image: "/images/tulip-cottage.jpg" },
+      { title: "A quiet bedroom", image: "/images/stays/tulip-cottage-2.jpg" },
+      { title: "A bright kitchen", image: "/images/stays/tulip-cottage-3.jpg" },
+    ],
     type: "Cottage",
     area: "Lawrence Road",
     sleeps: 2,
@@ -275,6 +296,11 @@ export const stays: Stay[] = [
     name: "Lilly Apartment",
     slug: "lilly-apartment",
     tagline: "The comfort you’ve been dreaming of, in the heart of Dream City.",
+    features: [
+      { title: "A warm living room", image: "/images/lilly-apartment.jpg" },
+      { title: "Soft, restful bedrooms", image: "/images/stays/lilly-apartment-2.jpg" },
+      { title: "Fresh, modern bathrooms", image: "/images/stays/lilly-apartment-3.jpg" },
+    ],
     type: "Apartment",
     area: "Dream City",
     sleeps: 4,
