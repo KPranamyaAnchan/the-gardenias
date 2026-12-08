@@ -2,21 +2,15 @@
 
 import { useState } from "react";
 
-/** Question list with a plus/minus toggle; the first item starts open. */
+/** Question list with a plus/minus toggle; one answer open at a time, the first to start. */
 export function Accordion({ items }: { items: { q: string; a: string }[] }) {
-  const [open, setOpen] = useState<Set<number>>(() => new Set([0]));
-  const toggle = (i: number) =>
-    setOpen((cur) => {
-      const next = new Set(cur);
-      if (next.has(i)) next.delete(i);
-      else next.add(i);
-      return next;
-    });
+  const [open, setOpen] = useState<number | null>(0);
+  const toggle = (i: number) => setOpen((cur) => (cur === i ? null : i));
 
   return (
     <div className="fade border-t border-gd-tint">
       {items.map((it, i) => {
-        const on = open.has(i);
+        const on = open === i;
         return (
           <div key={it.q} className="border-b border-gd-tint">
             <button
