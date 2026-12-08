@@ -135,11 +135,11 @@ export const stays: Stay[] = [
     price: 18000,
     lat: 31.693,
     lng: 74.815,
-    photos: ["/images/stays/magnolia-farmstay-1.webp", "/images/stays/magnolia-farmstay-2.webp", "/images/stays/magnolia-farmstay-3.webp"],
+    photos: ["/images/magnolia-farmstay.jpg", "/images/stays/magnolia-farmstay-2.jpg", "/images/stays/magnolia-farmstay-3.jpg"],
     location: "Fatehgarh Churian Road · Amritsar",
     description:
       "A boutique villa where luxury meets tranquillity: a huge lush lawn, an indoor swimming pool and jacuzzi, a pool table, an elegant living room with a full kitchen, and two deluxe bedrooms with private balconies.",
-    image: { src: "/images/magnolia-farmstay.jpg", alt: "Magnolia Farmstay" },
+    image: { src: "/images/magnolia-farmstay.jpg", alt: "Magnolia Farmstay at dusk, with garden seating on the lawn" },
   },
   {
     name: "Rosewood Villa",
