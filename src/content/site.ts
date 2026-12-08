@@ -115,7 +115,7 @@ export const stays: Stay[] = [
     price: 22000,
     lat: 31.6705,
     lng: 74.829,
-    photos: ["/images/lavender-house.png", "/images/stays/lavender-house-2.webp", "/images/stays/lavender-house-3.webp"],
+    photos: ["/images/stays/lavender-house-entrance.jpg", "/images/lavender-house.png"],
     location: "Off Airport Road · Amritsar",
     description:
       "A single-residence boutique villa, designed for those who know the value of stillness. Every surface, every hour, every arrangement has been considered with one intention: to let you rest deeply.",
