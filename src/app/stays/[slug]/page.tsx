@@ -7,6 +7,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { Footer } from "@/components/sections/Footer";
 import { Navbar } from "@/components/sections/Navbar";
 import { WhatsAppFloat } from "@/components/sections/WhatsAppFloat";
+import { AmenityShowcase } from "@/components/stay/AmenityShowcase";
 import { BookingCard } from "@/components/stay/BookingCard";
 import { StayMosaic } from "@/components/stay/StayMosaic";
 import { Accordion } from "@/components/ui/Accordion";
@@ -60,7 +61,11 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
     .map((p, i) => ({ src: withBasePath(p), alt: p === stay.image.src ? stay.image.alt : `${stay.name}, photo ${i + 1}`, cap: stay.name }));
   const heroSrc = photos.length ? stay.photos.find((p) => hasPublicFile(p))! : stay.image.src;
   const amenities = stay.highlights ?? defaultAmenities;
-  const features = (stay.features ?? []).filter((f) => hasPublicFile(f.image)).slice(0, 3);
+  const amenityItems = amenities.map((label, i) => {
+    const own = stay.amenityPhotos?.[label];
+    const image = own && hasPublicFile(own) ? withBasePath(own) : (photos[i % Math.max(photos.length, 1)]?.src ?? withBasePath(stay.image.src));
+    return { label, image };
+  });
   // The lead line already shows the tagline; skip it if the description opens with it.
   const body = stay.description.startsWith(stay.tagline) ? stay.description.slice(stay.tagline.length).trim() : stay.description;
   const review = reviews.find((r) => r.place.toLowerCase().startsWith(stay.name.split(" ")[0].toLowerCase()));
@@ -149,35 +154,7 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
                 Thoughtful comforts in every corner of the {stay.type.toLowerCase()}, and someone always a call away.
               </p>
             </div>
-            {features.length > 0 && (
-              <div className={`mb-12 grid grid-cols-1 gap-x-5 gap-y-8 desk:mb-16 ${features.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-                {features.map((f, i) => (
-                  <figure key={f.image} className="fade flex flex-col gap-4" style={gridDelay(i)}>
-                    <Photo
-                      src={f.image}
-                      alt={f.title}
-                      sizes="(min-width: 640px) 33vw, 100vw"
-                      className={features.length >= 3 ? "aspect-[4/3] sm:aspect-[4/5]" : "aspect-[4/3]"}
-                    />
-                    <figcaption className="flex items-baseline gap-4 border-b border-gd-tint pb-4">
-                      <span className="text-[11px] tracking-[.24em] text-gd-caramel">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="font-display text-[clamp(18px,1.8vw,21px)] leading-[1.2] text-gd-espresso">{f.title}</span>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            )}
-            <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 desk:grid-cols-4">
-              {amenities.map((a, i) => (
-                <li
-                  key={a}
-                  className="fade flex items-center gap-4 border-b border-gd-tint py-4 text-[16px] before:h-px before:w-[18px] before:flex-none before:bg-gd-caramel"
-                  style={gridDelay(i)}
-                >
-                  {a}
-                </li>
-              ))}
-            </ul>
+            <AmenityShowcase items={amenityItems} />
           </div>
         </Section>
 

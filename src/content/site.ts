@@ -89,8 +89,8 @@ export type Stay = {
   listings?: { platform: string; url: string }[];
   /** "What's included" on the stay's own page; defaultAmenities when left out. */
   highlights?: string[];
-  /** Photo cards at the top of "What's included" on the stay's own page (2 or 3). */
-  features?: { title: string; image: string }[];
+  /** Photo shown beside each amenity in "What's included"; amenities left out cycle through the stay's photos. */
+  amenityPhotos?: Record<string, string>;
   /** "Good to know" on the stay's own page; stayPolicies when left out. */
   policies?: { q: string; a: string }[];
   /** Homepage slider photo (4:3). */
@@ -119,6 +119,17 @@ export const stays: Stay[] = [
   {
     name: "Lavender House",
     slug: "lavender-house",
+    amenityPhotos: {
+      "Private swimming pool": "/images/lavender-house.png",
+      "Manicured lawns": "/images/stays/lavender-house-entrance.jpg",
+      "Poolside lounge seating": "/images/lavender-house.png",
+      "Three double bedrooms": "/images/lavender-house.png",
+      "Three bathrooms": "/images/lavender-house.png",
+      "Kitchenette": "/images/stays/lavender-house-entrance.jpg",
+      "Power backup": "/images/stays/lavender-house-entrance.jpg",
+      "Caretaker on site": "/images/stays/lavender-house-entrance.jpg",
+      "Whole-villa privacy": "/images/stays/lavender-house-entrance.jpg",
+    },
     listings: [
       { platform: "Goibibo", url: "https://www.goibibo.com/hotels/the-lavender-house-by-gardenias-hotel-in-amritsar-202602111324107477/" },
     ],
@@ -143,10 +154,6 @@ export const stays: Stay[] = [
       { q: "ID at check-in", a: "Passport, Aadhaar or driving licence." },
       { q: "Cancellation", a: "Free cancellation until 24 hours before check-in." },
     ],
-    features: [
-      { title: "A private villa, all yours", image: "/images/stays/lavender-house-entrance.jpg" },
-      { title: "Lawns & terrace seating", image: "/images/lavender-house.png" },
-    ],
     type: "Villa",
     area: "Nangli",
     sleeps: 10,
@@ -168,6 +175,20 @@ export const stays: Stay[] = [
   {
     name: "Magnolia Farmstay",
     slug: "magnolia-farmstay",
+    amenityPhotos: {
+      "Huge lush lawn": "/images/magnolia-farmstay.jpg",
+      "Indoor swimming pool": "/images/stays/magnolia-farmstay-2.jpg",
+      "Relaxing jacuzzi": "/images/stays/magnolia-farmstay-2.jpg",
+      "Pool table": "/images/stays/magnolia-farmstay-2.jpg",
+      "Elegant living room": "/images/stays/magnolia-farmstay-2.jpg",
+      "Fully equipped kitchen": "/images/magnolia-farmstay.jpg",
+      "Two deluxe bedrooms": "/images/stays/magnolia-farmstay-3.jpg",
+      "Private balconies": "/images/stays/magnolia-farmstay-3.jpg",
+      "Vegetarian breakfast": "/images/why-1.jpg",
+      "Free Wi-Fi": "/images/stays/magnolia-farmstay-3.jpg",
+      "Free parking": "/images/magnolia-farmstay.jpg",
+      "Pet friendly": "/images/magnolia-farmstay.jpg",
+    },
     listings: [
       { platform: "Booking.com", url: "https://www.booking.com/Share-31jjvv" },
       { platform: "Agoda", url: "https://www.agoda.com/the-gardenias-x-magnolia-farmstay/hotel/amritsar-in.html?cid=1844104&ds=XJsxZ7OucJqNIpW4" },
@@ -196,11 +217,6 @@ export const stays: Stay[] = [
       { q: "Breakfast", a: "A vegetarian breakfast is served daily, and can be packed to go." },
       { q: "Cancellation", a: "Terms depend on the room and dates. We’ll confirm them for your dates when you book." },
     ],
-    features: [
-      { title: "A huge, lush lawn", image: "/images/magnolia-farmstay.jpg" },
-      { title: "Indoor pool & jacuzzi", image: "/images/stays/magnolia-farmstay-2.jpg" },
-      { title: "Deluxe bedrooms with balconies", image: "/images/stays/magnolia-farmstay-3.jpg" },
-    ],
     type: "Farmstay",
     area: "Fatehgarh Churian Road",
     sleeps: 6,
@@ -218,6 +234,20 @@ export const stays: Stay[] = [
   {
     name: "Rosewood Villa",
     slug: "rosewood-villa",
+    amenityPhotos: {
+      "Four beautiful bedrooms": "/images/stays/rosewood-villa-3.jpg",
+      "Tastefully styled living room": "/images/stays/rosewood-villa-2.jpg",
+      "Modern, fully equipped kitchen": "/images/stays/rosewood-villa-2.jpg",
+      "Private garden": "/images/rosewood-villa.jpg",
+      "Swimming pool": "/images/rosewood-villa.jpg",
+      "In-house music system": "/images/stays/rosewood-villa-2.jpg",
+      "Snooker table": "/images/stays/rosewood-villa-2.jpg",
+      "Indoor play area for children": "/images/stays/rosewood-villa-2.jpg",
+      "Room service & daily housekeeping": "/images/stays/rosewood-villa-3.jpg",
+      "Laundry": "/images/stays/rosewood-villa-3.jpg",
+      "Free private parking": "/images/rosewood-villa.jpg",
+      "Whole-villa privacy": "/images/rosewood-villa.jpg",
+    },
     listings: [
       { platform: "Booking.com", url: "https://www.booking.com/Share-T1oVAI" },
       { platform: "MakeMyTrip", url: "https://www.makemytrip.com/hotels/rosewood_by_the_gardenias-details-amritsar.html" },
@@ -250,11 +280,6 @@ export const stays: Stay[] = [
       },
       { q: "Cancellation", a: "Terms depend on your dates. We’ll confirm them when you book." },
     ],
-    features: [
-      { title: "Private garden & pool", image: "/images/rosewood-villa.jpg" },
-      { title: "Living room & snooker", image: "/images/stays/rosewood-villa-2.jpg" },
-      { title: "Four beautiful bedrooms", image: "/images/stays/rosewood-villa-3.jpg" },
-    ],
     type: "Villa",
     area: "Palm Grove",
     sleeps: 9,
@@ -272,12 +297,18 @@ export const stays: Stay[] = [
   {
     name: "Tulip Cottage",
     slug: "tulip-cottage",
+    amenityPhotos: {
+      "Whole-home privacy": "/images/tulip-cottage.jpg",
+      "Air conditioning": "/images/stays/tulip-cottage-2.jpg",
+      "Wi-Fi throughout": "/images/stays/tulip-cottage-2.jpg",
+      "Fully equipped kitchen": "/images/stays/tulip-cottage-3.jpg",
+      "Home-cooked breakfast": "/images/tulip-cottage.jpg",
+      "Caretaker on site": "/images/tulip-cottage.jpg",
+      "Parking on site": "/images/tulip-cottage.jpg",
+      "Power backup": "/images/stays/tulip-cottage-2.jpg",
+      "Daily housekeeping": "/images/stays/tulip-cottage-2.jpg",
+    },
     tagline: "A quiet space to call your own, and a perfect place for gentle sleep.",
-    features: [
-      { title: "Veranda & lawn", image: "/images/tulip-cottage.jpg" },
-      { title: "A quiet bedroom", image: "/images/stays/tulip-cottage-2.jpg" },
-      { title: "A bright kitchen", image: "/images/stays/tulip-cottage-3.jpg" },
-    ],
     type: "Cottage",
     area: "Lawrence Road",
     sleeps: 2,
@@ -295,12 +326,18 @@ export const stays: Stay[] = [
   {
     name: "Lilly Apartment",
     slug: "lilly-apartment",
+    amenityPhotos: {
+      "Whole-home privacy": "/images/lilly-apartment.jpg",
+      "Air conditioning": "/images/stays/lilly-apartment-2.jpg",
+      "Wi-Fi throughout": "/images/lilly-apartment.jpg",
+      "Fully equipped kitchen": "/images/lilly-apartment.jpg",
+      "Home-cooked breakfast": "/images/lilly-apartment.jpg",
+      "Caretaker on site": "/images/lilly-apartment.jpg",
+      "Parking on site": "/images/lilly-apartment.jpg",
+      "Power backup": "/images/stays/lilly-apartment-2.jpg",
+      "Daily housekeeping": "/images/stays/lilly-apartment-3.jpg",
+    },
     tagline: "The comfort you’ve been dreaming of, in the heart of Dream City.",
-    features: [
-      { title: "A warm living room", image: "/images/lilly-apartment.jpg" },
-      { title: "Soft, restful bedrooms", image: "/images/stays/lilly-apartment-2.jpg" },
-      { title: "Fresh, modern bathrooms", image: "/images/stays/lilly-apartment-3.jpg" },
-    ],
     type: "Apartment",
     area: "Dream City",
     sleeps: 4,
