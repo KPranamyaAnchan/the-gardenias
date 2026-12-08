@@ -69,9 +69,9 @@ export const about = {
   ],
   hosts: {
     quote:
-      "We wanted guests to feel the way we feel when we come home to Amritsar: rested, fed and in no hurry to leave.",
-    name: "The Gardenias family",
-    role: "Founders",
+      "I’m a 90s kid from Amritsar who genuinely loves hosting. I’ve travelled Thailand, Australia and beyond, but nothing beats seeing guests leave happy. Candlelit dinners, private movie nights, breakfast on your schedule, and Choco, our dog, waiting to greet you.",
+    name: "Rajan Bhatia",
+    role: "Your host · since 2021",
     image: { src: "/images/stays/magnolia-farmstay-2.jpg", alt: "Indoor pool and lounge at Magnolia Farmstay" },
   },
   local: {

@@ -89,6 +89,8 @@ export type Stay = {
   listings?: { platform: string; url: string }[];
   /** "What's included" on the stay's own page; defaultAmenities when left out. */
   highlights?: string[];
+  /** "Good to know" on the stay's own page; stayPolicies when left out. */
+  policies?: { q: string; a: string }[];
   /** Homepage slider photo (4:3). */
   image: ImageSlot;
   /* --- All stays page --- */
@@ -107,7 +109,8 @@ export type Stay = {
 };
 
 // TODO: real locations, descriptions and 4:3 photos for every stay except Lavender House.
-// TODO: areas, sleeps/bedrooms/baths, prices and map positions are SAMPLE values from the
+// Lavender, Magnolia and Rosewood details come from their MakeMyTrip and Booking.com listings.
+// TODO: map positions, and Tulip/Lilly areas, sleeps/bedrooms/baths and prices, are SAMPLE values from the
 // All stays design brief; replace with real details before launch.
 // Descriptions, areas and bedroom counts come from the client's property cards.
 export const stays: Stay[] = [
@@ -118,18 +121,39 @@ export const stays: Stay[] = [
       { platform: "Goibibo", url: "https://www.goibibo.com/hotels/the-lavender-house-by-gardenias-hotel-in-amritsar-202602111324107477/" },
     ],
     tagline: "A single-residence boutique villa, designed for those who know the value of stillness.",
+    highlights: [
+      "Private swimming pool",
+      "Manicured lawns",
+      "Poolside lounge seating",
+      "Three double bedrooms",
+      "Three bathrooms",
+      "Kitchenette",
+      "Power backup",
+      "Caretaker on site",
+      "Whole-villa privacy",
+    ],
+    policies: [
+      { q: "Check-in & check-out", a: "Check-in from 2 pm, check-out by 11 am." },
+      {
+        q: "House rules",
+        a: "The primary guest must be at least 18. Couples and groups are welcome, and local IDs are accepted. Pets are not allowed.",
+      },
+      { q: "ID at check-in", a: "Passport, Aadhaar or driving licence." },
+      { q: "Cancellation", a: "Free cancellation until 24 hours before check-in." },
+    ],
     type: "Villa",
-    area: "Off Airport Road",
-    sleeps: 8,
-    bedrooms: 4,
-    baths: 4,
-    price: 22000,
+    area: "Nangli",
+    sleeps: 10,
+    bedrooms: 3,
+    baths: 3,
+    // From MakeMyTrip (Dec 2026): ₹10,727 + taxes on the cheapest nights, ₹12,899 on most others.
+    price: 10727,
     lat: 31.6705,
     lng: 74.829,
     photos: ["/images/stays/lavender-house-entrance.jpg", "/images/lavender-house.png"],
-    location: "Off Airport Road · Amritsar",
+    location: "Near Vrindavan Garden, Nangli · Amritsar",
     description:
-      "A single-residence boutique villa, designed for those who know the value of stillness. Every surface, every hour, every arrangement has been considered with one intention: to let you rest deeply.",
+      "A single-residence boutique villa, designed for those who know the value of stillness. Set on the quiet outskirts of Amritsar, it opens onto a private pool, manicured lawns and lounge seating: made for poolside brunches, sundowners and celebrations under the stars, or simply a long weekend with family.",
     image: {
       src: "/images/lavender-house.png",
       alt: "Lavender House private terrace with garden seating",
@@ -152,7 +176,19 @@ export const stays: Stay[] = [
       "Fully equipped kitchen",
       "Two deluxe bedrooms",
       "Private balconies",
-      "Whole-home privacy",
+      "Vegetarian breakfast",
+      "Free Wi-Fi",
+      "Free parking",
+      "Pet friendly",
+    ],
+    policies: [
+      { q: "Check-in & check-out", a: "Check-in between 2 pm and 4 pm, check-out between 11 am and 1 pm." },
+      {
+        q: "House rules",
+        a: "No smoking. Pets are welcome, and charges may apply. Children of all ages are welcome; guests 18 and over are charged as adults. Cots and extra beds are not available.",
+      },
+      { q: "Breakfast", a: "A vegetarian breakfast is served daily, and can be packed to go." },
+      { q: "Cancellation", a: "Terms depend on the room and dates. We’ll confirm them for your dates when you book." },
     ],
     type: "Farmstay",
     area: "Fatehgarh Churian Road",
@@ -163,7 +199,7 @@ export const stays: Stay[] = [
     lat: 31.693,
     lng: 74.815,
     photos: ["/images/magnolia-farmstay.jpg", "/images/stays/magnolia-farmstay-2.jpg", "/images/stays/magnolia-farmstay-3.jpg"],
-    location: "Fatehgarh Churian Road · Amritsar",
+    location: "18, Fatehgarh Churian Road · Amritsar",
     description:
       "A boutique villa where luxury meets tranquillity: a huge lush lawn, an indoor swimming pool and jacuzzi, a pool table, an elegant living room with a full kitchen, and two deluxe bedrooms with private balconies.",
     image: { src: "/images/magnolia-farmstay.jpg", alt: "Magnolia Farmstay at dusk, with garden seating on the lawn" },
@@ -185,19 +221,34 @@ export const stays: Stay[] = [
       "Swimming pool",
       "In-house music system",
       "Snooker table",
-      "Whole-home privacy",
-      "Caretaker on site",
+      "Indoor play area for children",
+      "Room service & daily housekeeping",
+      "Laundry",
+      "Free private parking",
+      "Whole-villa privacy",
+    ],
+    policies: [
+      { q: "Check-in & check-out", a: "Check-in between 2 pm and 5 pm, check-out between 11 am and 1 pm." },
+      {
+        q: "Deposit & payment",
+        a: "A refundable damage deposit of ₹5,000 is collected in cash on arrival and returned in full at check-out after a quick inspection. Payment at the villa is cash only.",
+      },
+      {
+        q: "House rules",
+        a: "No smoking. Pets are welcome, and charges may apply. Children of all ages are welcome; guests 18 and over are charged as adults. Cots and extra beds are not available.",
+      },
+      { q: "Cancellation", a: "Terms depend on your dates. We’ll confirm them when you book." },
     ],
     type: "Villa",
     area: "Palm Grove",
-    sleeps: 8,
+    sleeps: 9,
     bedrooms: 4,
     baths: 4,
     price: 14500,
     lat: 31.656,
     lng: 74.864,
     photos: ["/images/rosewood-villa.jpg", "/images/stays/rosewood-villa-2.jpg", "/images/stays/rosewood-villa-3.jpg"],
-    location: "Palm Grove · Amritsar",
+    location: "Paradise Green Avenue, Palm Grove · Amritsar",
     description:
       "Four beautiful bedrooms, a tastefully styled living room, a private garden and pool, in-house music and a snooker table. From leisurely mornings to vibrant evenings by the pool, every stay feels like a premium escape.",
     image: { src: "/images/rosewood-villa.jpg", alt: "Rosewood Villa with its rose mural, pool and garden seating" },
@@ -289,7 +340,7 @@ export const reviews = [
     quote:
       "We had booked it for two days and it was a lovely experience. The pool was clean and they changed the water for both days. My baby had an amazing time.",
     name: "Sakriti K.",
-    place: "Family stay",
+    place: "Lavender House",
   },
   {
     quote:

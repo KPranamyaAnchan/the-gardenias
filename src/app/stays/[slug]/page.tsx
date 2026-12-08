@@ -208,7 +208,7 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
               <Eyebrow fade>Before you arrive</Eyebrow>
               <h2 className={`fade ${sectionTitle}`}>Good to know</h2>
             </SectionHead>
-            <Accordion items={stayPolicies} />
+            <Accordion items={stay.policies ?? stayPolicies} />
           </div>
         </Section>
 
