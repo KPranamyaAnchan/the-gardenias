@@ -6,8 +6,8 @@ import { StaysSlider } from "./StaysSlider";
 
 /**
  * Same layout for every stay: name and location 20px below the top of the
- * photo (desktop); description pushed down (auto gap) to sit 40px above its
- * bottom, leaving room for the slider arrows below it.
+ * photo (desktop), then the description a short, fixed gap below. The slider
+ * arrows sit at the bottom left.
  */
 function StayText({ stay }: { stay: Stay }) {
   return (
@@ -16,7 +16,7 @@ function StayText({ stay }: { stay: Stay }) {
         <h3 className="text-[clamp(26px,3.4vw,36px)]">{stay.name}</h3>
         <div className="text-[12px] tracking-[.22em] uppercase text-gd-muted">{stay.location}</div>
       </div>
-      <p className="max-w-[42ch] text-[16px] text-gd-muted desk:mt-auto desk:mb-10">{stay.description}</p>
+      <p className="max-w-[42ch] text-[16px] text-gd-muted desk:mt-6">{stay.description}</p>
     </div>
   );
 }
