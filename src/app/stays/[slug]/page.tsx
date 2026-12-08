@@ -145,14 +145,9 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
         {/* What's included */}
         <Section className="bg-gd-sand">
           <div className="wrap">
-            <div className="mb-10 flex flex-col gap-5 desk:mb-14 desk:flex-row desk:items-end desk:justify-between desk:gap-24">
-              <div className="flex flex-col gap-3">
-                <Eyebrow fade>What’s included</Eyebrow>
-                <h2 className={`fade ${sectionTitle}`}>Everything, looked after</h2>
-              </div>
-              <p className="fade max-w-[44ch] text-[16px] text-gd-muted">
-                Thoughtful comforts in every corner of the {stay.type.toLowerCase()}, and someone always a call away.
-              </p>
+            <div className="mb-8 flex flex-col gap-3 desk:mb-10">
+              <Eyebrow fade>What’s included</Eyebrow>
+              <h2 className={`fade ${sectionTitle}`}>Everything, looked after</h2>
             </div>
             <AmenityShowcase items={amenityItems} />
           </div>
