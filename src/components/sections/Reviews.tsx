@@ -44,14 +44,14 @@ export function Reviews() {
             <Eyebrow tone="tint" fade>
               Guest notes
             </Eyebrow>
-            <h2 className="fade text-gd-bg text-[clamp(30px,5vw,44px)]">Kind words</h2>
+            <h2 className="fade text-gd-bg text-[clamp(26px,3.4vw,36px)]">Kind words</h2>
           </div>
         </div>
 
         <div className="fade relative grid">
           <span
             aria-hidden="true"
-            className="h-[.45em] font-display text-[clamp(72px,10vw,120px)] leading-[.6] text-gd-caramel [font-synthesis:none]"
+            className="h-[.45em] font-display text-[clamp(56px,6vw,80px)] leading-[.6] text-gd-caramel [font-synthesis:none]"
           >
             “
           </span>
@@ -62,11 +62,11 @@ export function Reviews() {
                 className={`review flex flex-col gap-7 ${i === active ? "on" : ""}`}
                 aria-hidden={i !== active}
               >
-                <blockquote className="max-w-[40ch] font-body text-[clamp(18px,2vw,22px)] font-light leading-[1.6] text-gd-bg">
+                <blockquote className="max-w-[40ch] font-body text-[clamp(17px,1.6vw,19px)] font-light leading-[1.6] text-gd-bg">
                   {r.quote}
                 </blockquote>
                 <cite className="relative flex max-w-[280px] flex-col gap-1.5 pt-5 not-italic">
-                  <span className="font-body text-[17px] leading-[1.3] text-gd-bg">
+                  <span className="font-body text-[16px] leading-[1.3] text-gd-bg">
                     {r.name}
                   </span>
                   <span className="text-[12px] tracking-[.22em] uppercase text-gd-tint">

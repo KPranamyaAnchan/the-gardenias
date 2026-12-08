@@ -92,7 +92,7 @@ export function GalleryGrid({
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105"
                 />
                 <span className="absolute inset-x-0 bottom-0 flex items-baseline justify-between gap-2.5 bg-[linear-gradient(to_top,rgba(0,0,0,.6),rgba(0,0,0,0))] px-4 pt-12 pb-3.5 text-left text-white opacity-0 transition-[opacity,translate] duration-500 group-hover:opacity-100 max-desk:opacity-100 desk:translate-y-2 desk:group-hover:translate-y-0">
-                  <b className="font-display text-[clamp(16px,1.8vw,20px)] font-normal">{it.stayName ?? "The Gardenias"}</b>
+                  <b className="font-display text-[clamp(15px,1.5vw,18px)] font-normal">{it.stayName ?? "The Gardenias"}</b>
                   <span className="text-[10px] tracking-[.22em] uppercase text-white/80">{it.cat}</span>
                 </span>
               </button>

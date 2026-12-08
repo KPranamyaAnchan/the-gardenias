@@ -13,7 +13,7 @@ const card =
 function CardText({ item, className = "" }: { item: Item; className?: string }) {
   return (
     <div className={`flex flex-col items-center gap-2 px-5 py-6 text-center ${className}`}>
-      <h3 className="text-[22px]">{item.title}</h3>
+      <h3 className="text-[20px]">{item.title}</h3>
       <p className="max-w-[34ch] text-[16px] text-gd-muted">{item.text}</p>
     </div>
   );

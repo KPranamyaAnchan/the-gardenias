@@ -23,7 +23,7 @@ export function Accordion({ items }: { items: { q: string; a: string }[] }) {
               type="button"
               aria-expanded={on}
               onClick={() => toggle(i)}
-              className="flex min-h-11 w-full items-center justify-between gap-5 py-5 text-left font-display text-[clamp(20px,2.6vw,24px)] leading-[1.2] text-gd-espresso"
+              className="flex min-h-11 w-full items-center justify-between gap-5 py-5 text-left font-display text-[clamp(18px,1.8vw,20px)] leading-[1.2] text-gd-espresso"
             >
               {it.q}
               <i className="relative h-3.5 w-3.5 flex-none" aria-hidden="true">

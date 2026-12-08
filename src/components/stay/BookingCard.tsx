@@ -41,7 +41,7 @@ export function BookingCard({
   return (
     <aside className="fade flex flex-col gap-[18px] bg-gd-sand px-[26px] py-8 desk:sticky desk:top-28 desk:px-8 desk:py-9">
       <span className="text-[14px] tracking-[.28em] uppercase text-gd-muted">Enquire</span>
-      <div className="font-display text-[38px] leading-none text-gd-text">
+      <div className="font-display text-[30px] leading-none text-gd-text">
         {fmt(price)}
         <small className="ml-1.5 font-body text-[13px] text-gd-muted">/ night</small>
       </div>

@@ -111,7 +111,7 @@ export function EnquiryForm({ whatsappNumber, stays, occasions }: { whatsappNumb
         {sent && (
           <>
             <Hairline />
-            <h3 className="text-[clamp(34px,5vw,52px)]">Thank you</h3>
+            <h3 className="text-[clamp(28px,3.6vw,38px)]">Thank you</h3>
             <p className="max-w-[40ch] text-gd-muted">Your note is ready in WhatsApp. Press send there and we’ll be in touch shortly.</p>
             <button type="button" onClick={() => setSent(false)} className="mt-2 text-[12px] tracking-[.22em] uppercase text-gd-espresso">
               Send another →

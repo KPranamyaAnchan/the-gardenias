@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description: "A family of private homes in Amritsar, each named for a flower and quietly looked after.",
 };
 
-const body = "text-[17px] text-gd-muted";
+const body = "text-[16px] text-gd-muted";
 // A real guest review for the closing quote.
 const guestQuote = reviews[1];
 
@@ -74,7 +74,7 @@ export default function AboutPage() {
               {about.pillars.map((p, i) => (
                 <div key={p.title} className={`fade flex flex-col gap-4 ${i === 1 ? "sm:mt-20 desk:mt-30" : ""}`} style={gridDelay(i)}>
                   <Photo src={p.image.src} alt={p.image.alt} sizes="(min-width: 640px) 33vw, 100vw" className="aspect-[3/4]" />
-                  <h3 className="text-[clamp(26px,3vw,32px)]">{p.title}</h3>
+                  <h3 className="text-[22px]">{p.title}</h3>
                   <p className={`max-w-[34ch] ${body}`}>{p.text}</p>
                 </div>
               ))}
@@ -110,11 +110,11 @@ export default function AboutPage() {
             <Photo src={about.hosts.image.src} alt={about.hosts.image.alt} sizes="(min-width: 1000px) 480px, 100vw" className="fade aspect-[4/5]" />
             <div className="flex flex-col gap-6">
               <Eyebrow fade>Your hosts</Eyebrow>
-              <blockquote className="fade font-display text-[clamp(24px,3.2vw,36px)] leading-[1.3] text-gd-espresso">
+              <blockquote className="fade font-display text-[clamp(20px,2.4vw,28px)] leading-[1.3] text-gd-espresso">
                 “{about.hosts.quote}”
               </blockquote>
               <cite className="fade flex flex-col gap-1 not-italic">
-                <b className="font-display text-[24px] font-normal text-gd-espresso">{about.hosts.name}</b>
+                <b className="font-display text-[20px] font-normal text-gd-espresso">{about.hosts.name}</b>
                 <span className="text-[12px] tracking-[.24em] uppercase text-gd-muted">{about.hosts.role}</span>
               </cite>
             </div>
@@ -144,7 +144,7 @@ export default function AboutPage() {
               <ul className="border-t border-gd-tint">
                 {about.local.items.map((it, i) => (
                   <li key={it.title} className="fade flex flex-col gap-1.5 border-b border-gd-tint py-6" style={gridDelay(i)}>
-                    <b className="font-display text-[24px] font-normal text-gd-espresso">{it.title}</b>
+                    <b className="font-display text-[20px] font-normal text-gd-espresso">{it.title}</b>
                     <span className="text-[16px] text-gd-muted">{it.text}</span>
                   </li>
                 ))}
@@ -166,7 +166,7 @@ export default function AboutPage() {
             {about.around.map((pl, i) => (
               <Fragment key={pl.title}>
               <Photo src={pl.image.src} alt={pl.image.alt} sizes="(min-width: 1000px) 360px, 78vw" className="fade aspect-[3/4]" style={gridDelay(i)} />
-              <h3 className="text-[24px]">
+              <h3 className="text-[20px]">
                 {pl.title}
               </h3>
               <p className="-mt-2 max-w-[34ch] text-[15px] text-gd-muted">
@@ -180,10 +180,10 @@ export default function AboutPage() {
         {/* Guest quote */}
         <Section className="text-center">
           <div className="wrap flex max-w-[960px] flex-col items-center gap-7">
-            <span className="fade h-[.4em] font-display text-[120px] leading-[.5] text-gd-caramel" aria-hidden="true">
+            <span className="fade h-[.4em] font-display text-[80px] leading-[.5] text-gd-caramel" aria-hidden="true">
               “
             </span>
-            <blockquote className="fade max-w-[36ch] font-body text-[clamp(18px,2vw,22px)] font-light leading-[1.6] text-gd-espresso">
+            <blockquote className="fade max-w-[36ch] font-body text-[clamp(17px,1.6vw,19px)] font-light leading-[1.6] text-gd-espresso">
               {guestQuote.quote}
             </blockquote>
             <cite className="fade text-[12px] tracking-[.24em] uppercase not-italic text-gd-muted">

@@ -29,7 +29,7 @@ export function PageHero({
         <div className="fade" style={heroDelay(0)}>
           {top}
         </div>
-        <h1 className="fade max-w-[16ch] text-[clamp(36px,6.5vw,68px)] leading-none text-gd-bg" style={heroDelay(1)}>
+        <h1 className="fade max-w-[16ch] text-[clamp(32px,4.6vw,52px)] leading-none text-gd-bg" style={heroDelay(1)}>
           {title}
         </h1>
         {children}

@@ -198,7 +198,7 @@ function StayCard({
 
       <div className="flex flex-col gap-1">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <h2 className="text-[21px] whitespace-nowrap">
+          <h2 className="text-[20px] whitespace-nowrap">
             {/* Stretched link: the whole card opens the stay page. */}
             <a href={`${stay.slug}/`} className="text-inherit after:absolute after:inset-0 after:z-[3] hover:text-inherit">
               {stay.name}

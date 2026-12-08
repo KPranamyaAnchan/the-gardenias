@@ -54,10 +54,10 @@ export default async function GalleryPage() {
           <div className="fade" style={heroDelay(0)}>
             <Eyebrow>Gallery</Eyebrow>
           </div>
-          <h1 className="fade text-[clamp(36px,6.5vw,68px)] leading-none" style={heroDelay(1)}>
+          <h1 className="fade text-[clamp(32px,4.6vw,52px)] leading-none" style={heroDelay(1)}>
             Life at The Gardenias
           </h1>
-          <p className="fade max-w-[46ch] text-[17px] text-gd-muted" style={heroDelay(2)}>
+          <p className="fade max-w-[46ch] text-[16px] text-gd-muted" style={heroDelay(2)}>
             Mornings in the garden, long lunches, lamp-lit evenings. A look inside all five homes.
           </p>
         </div>

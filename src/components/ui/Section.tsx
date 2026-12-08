@@ -41,4 +41,4 @@ export function SectionHead({
   );
 }
 
-export const sectionTitle = "text-[clamp(28px,5vw,42px)]";
+export const sectionTitle = "text-[clamp(26px,3.4vw,36px)]";

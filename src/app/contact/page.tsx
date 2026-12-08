@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 const lineLink =
-  "relative py-0.5 text-[17px] text-gd-text [overflow-wrap:anywhere] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-gd-espresso after:transition-transform after:duration-500 hover:text-gd-text hover:after:scale-x-100";
+  "relative py-0.5 text-[16px] text-gd-text [overflow-wrap:anywhere] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-gd-espresso after:transition-transform after:duration-500 hover:text-gd-text hover:after:scale-x-100";
 
 const lines = [
   { label: "WhatsApp", value: contact.phoneDisplay, href: whatsappHref, external: true },
@@ -50,10 +50,10 @@ export default function ContactPage() {
             <div className="fade" style={heroDelay(0)}>
               <Eyebrow>Contact</Eyebrow>
             </div>
-            <h1 className="fade text-[clamp(36px,6vw,64px)] leading-none" style={heroDelay(1)}>
+            <h1 className="fade text-[clamp(32px,4.6vw,52px)] leading-none" style={heroDelay(1)}>
               Let’s plan your stay
             </h1>
-            <p className="fade max-w-[42ch] text-[17px] text-gd-muted" style={heroDelay(2)}>
+            <p className="fade max-w-[42ch] text-[16px] text-gd-muted" style={heroDelay(2)}>
               Tell us your dates and who’s coming. We’ll suggest the right home and confirm everything personally.
             </p>
             <div className="mt-2.5 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-gd-tint pt-7">

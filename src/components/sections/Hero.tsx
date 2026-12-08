@@ -23,10 +23,10 @@ export function Hero() {
         <Eyebrow tone="sand" fade style={heroDelay(0)}>
           Boutique villas · Amritsar
         </Eyebrow>
-        <h1 className="fade text-gd-bg text-[clamp(30px,5.8vw,56px)]" style={heroDelay(1)}>
+        <h1 className="fade text-gd-bg text-[clamp(30px,4.6vw,50px)]" style={heroDelay(1)}>
           Stay · Unwind · Belong
         </h1>
-        <p className="fade max-w-[44ch] text-[18px] text-gd-sand" style={heroDelay(2)}>
+        <p className="fade max-w-[44ch] text-[16px] text-gd-sand" style={heroDelay(2)}>
           Private villas and short stays in a quiet corner of Amritsar, ten minutes from the Golden Temple.
         </p>
         <div className="fade mt-2 flex flex-wrap justify-center gap-3" style={heroDelay(3)}>

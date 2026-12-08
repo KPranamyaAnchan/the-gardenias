@@ -13,10 +13,10 @@ function StayText({ stay }: { stay: Stay }) {
   return (
     <div className="flex h-full flex-col gap-[18px] desk:pt-5">
       <div className="flex flex-col gap-[18px]">
-        <h3 className="text-[clamp(30px,5.2vw,44px)]">{stay.name}</h3>
+        <h3 className="text-[clamp(26px,3.4vw,36px)]">{stay.name}</h3>
         <div className="text-[12px] tracking-[.22em] uppercase text-gd-muted">{stay.location}</div>
       </div>
-      <p className="max-w-[42ch] text-[18px] text-gd-muted desk:mt-auto desk:mb-10">{stay.description}</p>
+      <p className="max-w-[42ch] text-[16px] text-gd-muted desk:mt-auto desk:mb-10">{stay.description}</p>
     </div>
   );
 }

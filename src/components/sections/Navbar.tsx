@@ -114,7 +114,7 @@ export function Navbar({ solid: alwaysSolid = false }: { solid?: boolean }) {
             {navLinks.map((l) => (
               <li
                 key={l.label}
-                className="font-display text-[28px] text-gd-espresso py-1.5 border-b border-gd-tint [font-synthesis:none]"
+                className="font-display text-[24px] text-gd-espresso py-1.5 border-b border-gd-tint [font-synthesis:none]"
               >
                 <a
                   href={href(l.href)}

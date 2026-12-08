@@ -89,14 +89,14 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
           }
           title={stay.name}
         >
-          <p className="fade max-w-[44ch] text-[17px] text-gd-sand" style={heroDelay(2)}>
+          <p className="fade max-w-[44ch] text-[16px] text-gd-sand" style={heroDelay(2)}>
             {stay.tagline}
           </p>
           <div className="fade mt-4 grid grid-cols-2 border-t border-white/30 sm:grid-cols-4" style={heroDelay(3)}>
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col gap-0.5 py-4">
                 <span className="text-[11px] tracking-[.26em] uppercase text-gd-tint">{s.label}</span>
-                <b className="font-display text-[clamp(22px,2.6vw,28px)] leading-[1.1] font-normal text-gd-bg">{s.value}</b>
+                <b className="font-display text-[clamp(20px,2.2vw,24px)] leading-[1.1] font-normal text-gd-bg">{s.value}</b>
               </div>
             ))}
           </div>
@@ -107,8 +107,8 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
           <div className="wrap grid gap-14 desk:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] desk:items-start desk:gap-24">
             <div className="flex flex-col gap-6">
               <Eyebrow fade>The {stay.type.toLowerCase()}</Eyebrow>
-              <p className="fade font-display text-[clamp(24px,3.2vw,36px)] leading-[1.25] text-gd-espresso">{stay.tagline}</p>
-              <p className="fade max-w-[60ch] text-[17px] text-gd-muted">{body}</p>
+              <p className="fade font-display text-[clamp(20px,2.4vw,28px)] leading-[1.25] text-gd-espresso">{stay.tagline}</p>
+              <p className="fade max-w-[60ch] text-[16px] text-gd-muted">{body}</p>
               <Hairline className="fade" />
             </div>
             <BookingCard
@@ -166,7 +166,7 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
                 <ul className="border-t border-gd-tint">
                   {landmarks.map((l, i) => (
                     <li key={l.name} className="fade flex items-baseline justify-between gap-4 border-b border-gd-tint py-5" style={gridDelay(i)}>
-                      <span className="font-display text-[22px] text-gd-espresso">{l.name}</span>
+                      <span className="font-display text-[19px] text-gd-espresso">{l.name}</span>
                       <em className="text-[13px] tracking-[.14em] uppercase not-italic text-gd-muted">≈ {km(stay, l).toFixed(1)} km</em>
                     </li>
                   ))}
@@ -181,14 +181,14 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
         {review && (
           <Section className="bg-gd-sand text-center">
             <div className="wrap flex max-w-[900px] flex-col items-center gap-7">
-              <span className="fade h-[.4em] font-display text-[120px] leading-[.5] text-gd-caramel" aria-hidden="true">
+              <span className="fade h-[.4em] font-display text-[80px] leading-[.5] text-gd-caramel" aria-hidden="true">
                 “
               </span>
-              <blockquote className="fade max-w-[40ch] font-body text-[clamp(18px,2vw,22px)] font-light leading-[1.6] text-gd-espresso">
+              <blockquote className="fade max-w-[40ch] font-body text-[clamp(17px,1.6vw,19px)] font-light leading-[1.6] text-gd-espresso">
                 {review.quote}
               </blockquote>
               <cite className="fade flex flex-col items-center gap-1 not-italic">
-                <b className="font-body text-[17px] font-normal text-gd-text">{review.name}</b>
+                <b className="font-body text-[16px] font-normal text-gd-text">{review.name}</b>
                 <span className="text-[12px] tracking-[.24em] uppercase text-gd-muted">{review.place}</span>
               </cite>
             </div>
@@ -230,7 +230,7 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
                   </div>
                   <div className="flex flex-col gap-1">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                      <h3 className="text-[21px]">{o.name}</h3>
+                      <h3 className="text-[20px]">{o.name}</h3>
                       <span className="font-display text-[16px] text-gd-text">
                         {fmt(o.price)}
                         <small className="font-body text-[11px] text-gd-muted"> / night</small>

@@ -52,8 +52,8 @@ export function DayScroll({ steps }: { steps: Step[] }) {
             }`}
           >
             <span className="text-[12px] tracking-[.28em] uppercase font-normal text-gd-caramel">{s.time}</span>
-            <h3 className="text-[clamp(26px,3.4vw,36px)] text-gd-bg">{s.title}</h3>
-            <p className="max-w-[42ch] text-[17px] text-gd-tint">{s.text}</p>
+            <h3 className="text-[clamp(22px,2.6vw,28px)] text-gd-bg">{s.title}</h3>
+            <p className="max-w-[42ch] text-[16px] text-gd-tint">{s.text}</p>
             <div className="relative mt-2 aspect-[4/3] overflow-hidden desk:hidden">{s.photo}</div>
           </div>
         ))}
