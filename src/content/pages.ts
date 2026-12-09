@@ -99,7 +99,7 @@ export const about = {
 /* ---------------- Contact ---------------- */
 
 export const contactPage = {
-  image: { src: "/images/stays/lavender-house-entrance.jpg", alt: "Lavender House entrance lit up at dusk" },
+  banner: { src: "/images/stays/lavender-house/pool.webp", alt: "Private plunge pool with a fountain wall at Lavender House" },
   occasions: ["Family visit", "Wedding", "Pilgrimage", "Couple’s getaway", "Work trip", "Celebration", "Other"],
   faqs: [
     {

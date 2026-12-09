@@ -11,7 +11,18 @@ const btn =
  * The site has no server, so the enquiry is sent as a ready-written WhatsApp
  * message to the team (opens WhatsApp in a new tab).
  */
-export function EnquiryForm({ whatsappNumber, stays, occasions }: { whatsappNumber: string; stays: string[]; occasions: string[] }) {
+export function EnquiryForm({
+  whatsappNumber,
+  stays,
+  occasions,
+  bare = false,
+}: {
+  whatsappNumber: string;
+  stays: string[];
+  occasions: string[];
+  /** No background or padding of its own, for use inside a card. */
+  bare?: boolean;
+}) {
   const [sent, setSent] = useState(false);
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
@@ -35,10 +46,12 @@ export function EnquiryForm({ whatsappNumber, stays, occasions }: { whatsappNumb
   };
 
   return (
-    <div className="fade relative">
+    <div className={`relative ${bare ? "" : "fade"}`}>
       <form
         onSubmit={submit}
-        className={`grid grid-cols-1 gap-[18px] bg-gd-bg px-[22px] py-7 transition-[opacity,translate] duration-500 sm:grid-cols-2 sm:px-10 sm:py-11 desk:gap-x-6 desk:gap-y-[22px] desk:p-14 ${
+        className={`grid grid-cols-1 gap-[18px] transition-[opacity,translate] duration-500 sm:grid-cols-2 desk:gap-x-5 desk:gap-y-[18px] ${
+          bare ? "" : "bg-gd-bg px-[22px] py-7 sm:px-10 sm:py-11 desk:p-14"
+        } ${
           sent ? "pointer-events-none -translate-y-3 opacity-0" : ""
         }`}
       >

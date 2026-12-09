@@ -3,16 +3,20 @@
 import { useState } from "react";
 
 /** Question list with a plus/minus toggle; one answer open at a time, the first to start. */
-export function Accordion({ items }: { items: { q: string; a: string }[] }) {
+export function Accordion({ items, cards = false }: { items: { q: string; a: string }[]; /** Each question in its own panel. */ cards?: boolean }) {
   const [open, setOpen] = useState<number | null>(0);
   const toggle = (i: number) => setOpen((cur) => (cur === i ? null : i));
 
   return (
-    <div className="fade border-t border-gd-tint">
+    <div className={cards ? "flex flex-col gap-3" : "fade border-t border-gd-tint"}>
       {items.map((it, i) => {
         const on = open === i;
         return (
-          <div key={it.q} className="border-b border-gd-tint">
+          <div
+            key={it.q}
+            className={cards ? `fade px-5 sm:px-7 ${on ? "bg-gd-tint/40" : "bg-gd-sand"}` : "border-b border-gd-tint"}
+            style={cards ? { transitionDelay: `${i * 60}ms` } : undefined}
+          >
             <button
               type="button"
               aria-expanded={on}
