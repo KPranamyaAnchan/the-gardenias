@@ -572,3 +572,8 @@
     animation: none;
   }
 }
+
+/* Amenity showcase caption: rises in with each new amenity. */
+.am-cap { animation: amCapIn .6s cubic-bezier(.22,1,.36,1) both; }
+@keyframes amCapIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .am-cap { animation: none; } }

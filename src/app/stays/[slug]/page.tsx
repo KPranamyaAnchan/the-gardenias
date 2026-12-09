@@ -18,6 +18,7 @@ import { Section, SectionHead, sectionTitle } from "@/components/ui/Section";
 import { Eyebrow, Hairline } from "@/components/ui/Typography";
 import { defaultAmenities, landmarks, stayPolicies } from "@/content/pages";
 import { stayGalleries } from "@/content/stayPhotos";
+import { defaultAmenityNotes, stayStories } from "@/content/stayStories";
 import { allStaysHref, bookingPlatforms, contact, goldenTemple, reviews, stayHref, stays } from "@/content/site";
 import { withBasePath } from "@/lib/basePath";
 import { stayPin } from "@/lib/mapPins";
@@ -66,11 +67,12 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
           .map((p, i) => ({ src: p, alt: p === stay.image.src ? stay.image.alt : `${stay.name}, photo ${i + 1}` }))
   ).map((p) => ({ src: withBasePath(p.src), alt: p.alt, cap: stay.name }));
   const heroSrc = photos.length ? stay.photos.find((p) => hasPublicFile(p))! : stay.image.src;
+  const story = stayStories[stay.slug];
   const amenities = stay.highlights ?? defaultAmenities;
   const amenityItems = amenities.map((label, i) => {
     const own = stay.amenityPhotos?.[label];
     const image = own && hasPublicFile(own) ? withBasePath(own) : (photos[i % Math.max(photos.length, 1)]?.src ?? withBasePath(stay.image.src));
-    return { label, image };
+    return { label, image, note: story?.notes[label] ?? defaultAmenityNotes[label] };
   });
   // The lead line already shows the tagline; skip it if the description opens with it.
   const body = stay.description.startsWith(stay.tagline) ? stay.description.slice(stay.tagline.length).trim() : stay.description;
@@ -124,10 +126,31 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
         <Section>
           <div className="wrap grid gap-14 desk:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] desk:items-start desk:gap-24">
             <div className="flex flex-col gap-6">
-              <Eyebrow fade>The {stay.type.toLowerCase()}</Eyebrow>
-              <p className="fade font-display text-[clamp(20px,2.4vw,28px)] leading-[1.25] text-gd-espresso">{stay.tagline}</p>
-              <p className="fade max-w-[60ch] text-[16px] text-gd-muted">{body}</p>
-              <Hairline className="fade" />
+              <Eyebrow fade>About the {stay.type === "Apartment" ? "apartment" : "house"}</Eyebrow>
+              {story ? (
+                <>
+                  <h2 className={`fade ${sectionTitle}`}>{story.title}</h2>
+                  {story.paragraphs.map((p, i) => (
+                    <p key={i} className="fade max-w-[60ch] text-[16px] text-gd-muted" style={gridDelay(i + 1)}>
+                      {p}
+                    </p>
+                  ))}
+                  <dl className="mt-4 grid grid-cols-2 gap-y-6 border-t border-gd-tint pt-7 sm:grid-cols-4">
+                    {story.facts.map((f, i) => (
+                      <div key={f.label} className="fade flex flex-col gap-1.5 pr-4" style={gridDelay(i)}>
+                        <dt className="order-2 text-[11px] leading-[1.4] tracking-[.22em] uppercase text-gd-muted">{f.label}</dt>
+                        <dd className="order-1 font-display text-[clamp(34px,3.6vw,44px)] leading-none text-gd-caramel">{f.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </>
+              ) : (
+                <>
+                  <p className="fade font-display text-[clamp(20px,2.4vw,28px)] leading-[1.25] text-gd-espresso">{stay.tagline}</p>
+                  <p className="fade max-w-[60ch] text-[16px] text-gd-muted">{body}</p>
+                  <Hairline className="fade" />
+                </>
+              )}
             </div>
             <BookingCard
               stayName={stay.name}
@@ -152,12 +175,69 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
           </Section>
         )}
 
+        {story && (
+          <>
+            {/* What makes it different */}
+            <Section className="bg-gd-sand">
+              <div className="wrap">
+                <div className="mb-10 grid gap-4 desk:mb-14 desk:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] desk:items-end desk:gap-24">
+                  <div className="flex flex-col gap-3">
+                    <Eyebrow fade>What makes it different</Eyebrow>
+                    <h2 className={`fade ${sectionTitle}`}>Three quiet details</h2>
+                  </div>
+                  <p className="fade max-w-[52ch] text-[16px] text-gd-muted">
+                    At {stay.name}, it’s the considered particulars that linger, long after you’ve left and found yourself wanting
+                    to return.
+                  </p>
+                </div>
+                <ol className="grid gap-10 desk:grid-cols-3 desk:gap-0">
+                  {story.details.map((d, i) => (
+                    <li
+                      key={d.title}
+                      className="fade flex flex-col gap-4 border-t border-gd-tint pt-6 desk:border-t-0 desk:border-l desk:px-10 desk:pt-0 desk:first:border-l-0 desk:first:pl-0"
+                      style={gridDelay(i)}
+                    >
+                      <span className="font-display text-[15px] tracking-[.18em] text-gd-caramel">{String(i + 1).padStart(2, "0")}</span>
+                      <h3 className="text-[clamp(22px,2.2vw,26px)] leading-[1.15]">{d.title}</h3>
+                      <p className="text-[15px] text-gd-muted">{d.text}</p>
+                      <span className="mt-auto pt-2 text-[11px] tracking-[.22em] uppercase text-gd-espresso">{d.tag}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </Section>
+
+            {/* Who it's for */}
+            <Section>
+              <div className="wrap">
+                <div className="mb-10 flex flex-col items-center gap-3.5 text-center desk:mb-12">
+                  <Eyebrow fade>Who it’s for</Eyebrow>
+                  <h2 className={`fade ${sectionTitle}`}>Kept for those who travel slowly</h2>
+                </div>
+                <div className="grid gap-4 desk:grid-cols-3 desk:gap-6">
+                  {story.forWhom.map((w, i) => (
+                    <div
+                      key={w.title}
+                      className="fade group flex flex-col gap-3 border border-gd-tint px-7 py-8 transition-colors duration-500 hover:bg-gd-sand desk:px-9 desk:py-10"
+                      style={gridDelay(i)}
+                    >
+                      <span className="mb-2 block h-px w-10 bg-gd-caramel transition-[width] duration-500 group-hover:w-16" aria-hidden="true" />
+                      <h3 className="text-[clamp(21px,2vw,24px)] leading-[1.2]">{w.title}</h3>
+                      <p className="text-[15px] text-gd-muted">{w.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Section>
+          </>
+        )}
+
         {/* What's included */}
         <Section className="bg-gd-sand">
           <div className="wrap">
             <div className="mb-8 flex flex-col gap-3 desk:mb-10">
-              <Eyebrow fade>What’s included</Eyebrow>
-              <h2 className={`fade ${sectionTitle}`}>Everything, looked after</h2>
+              <Eyebrow fade>Included details</Eyebrow>
+              <h2 className={`fade ${sectionTitle}`}>Every comfort, considered</h2>
             </div>
             <AmenityShowcase items={amenityItems} />
           </div>

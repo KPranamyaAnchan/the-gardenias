@@ -67,6 +67,11 @@ export const stayGalleries: Record<string, { src: string; alt: string; cat: Gall
     { src: "/images/stays/rosewood-villa/sign.webp", alt: "The Gardenias at Rosewood Villa", cat: "Moments" },
   ],
   "tulip-cottage": [
+    { src: "/images/stays/tulip-cottage/dusk.webp", alt: "Tulip Cottage veranda and lawn at dusk", cat: "Exteriors" },
+    { src: "/images/stays/tulip-cottage/firepit.webp", alt: "Fire pit and BBQ before the lit-up veranda", cat: "Moments" },
+    { src: "/images/stays/tulip-cottage/lawn.webp", alt: "The wide lawn around the farmhouse", cat: "Gardens" },
+    { src: "/images/stays/tulip-cottage/bar.webp", alt: "Outdoor bar counter against the hedge", cat: "Gardens" },
+    { src: "/images/stays/tulip-cottage/breakfast.webp", alt: "Breakfast laid out on the lawn", cat: "Food" },
     { src: "/images/stays/tulip-cottage/exterior.webp", alt: "Tulip Cottage veranda and lawn, with breakfast laid out", cat: "Exteriors" },
     { src: "/images/stays/tulip-cottage/entrance.webp", alt: "Tulip Cottage front doors", cat: "Exteriors" },
     { src: "/images/stays/tulip-cottage/kitchen.webp", alt: "Kitchen looking out on the garden", cat: "Interiors" },

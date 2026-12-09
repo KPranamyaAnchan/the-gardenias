@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 /** Seconds each amenity stays highlighted before moving on. */
 const STEP = 4;
 
-type Item = { label: string; image: string };
+type Item = { label: string; image: string; note?: string };
 
 /**
  * "What's included": a photo on the left and the amenity list on the right.
@@ -47,6 +47,13 @@ export function AmenityShowcase({ items }: { items: Item[] }) {
             className={`am-img object-cover ${src === items[active].image ? "is-on" : ""}`}
           />
         ))}
+        {items[active].note && (
+          <div className="absolute inset-x-0 bottom-0 z-[2] bg-gradient-to-t from-black/65 via-black/25 to-transparent px-5 pt-14 pb-4 sm:px-7 sm:pb-6">
+            <p key={active} className="am-cap text-[14px] leading-[1.45] text-white sm:text-[15px]">
+              {items[active].note}
+            </p>
+          </div>
+        )}
       </div>
 
       <ul className="border-t border-gd-tint" onMouseLeave={() => setPaused(false)}>
