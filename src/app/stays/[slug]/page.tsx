@@ -9,7 +9,7 @@ import { Navbar } from "@/components/sections/Navbar";
 import { WhatsAppFloat } from "@/components/sections/WhatsAppFloat";
 import { AmenityShowcase } from "@/components/stay/AmenityShowcase";
 import { BookingCard } from "@/components/stay/BookingCard";
-import { StayMosaic } from "@/components/stay/StayMosaic";
+import { StayCarousel } from "@/components/stay/StayCarousel";
 import { Accordion } from "@/components/ui/Accordion";
 import { PageHero } from "@/components/ui/PageHero";
 import { Photo, hasPublicFile } from "@/components/ui/Photo";
@@ -143,7 +143,11 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
         {photos.length > 0 && (
           <Section className="!pt-0">
             <div className="wrap">
-              <StayMosaic photos={photos} />
+              <div className="mb-4 flex flex-col items-center gap-3.5 text-center desk:mb-6">
+                <Eyebrow fade>Gallery</Eyebrow>
+                <h2 className={`fade ${sectionTitle}`}>Every corner of {stay.name}</h2>
+              </div>
+              <StayCarousel photos={photos} />
             </div>
           </Section>
         )}
