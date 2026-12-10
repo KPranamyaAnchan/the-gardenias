@@ -55,7 +55,7 @@ export function VideoPlayer({ src, label }: { src: string; label: string }) {
         }}
         src={src}
         aria-label={label}
-        className="absolute inset-0 size-full object-cover"
+        className="absolute inset-0 size-full bg-black object-cover"
         muted
         loop
         playsInline

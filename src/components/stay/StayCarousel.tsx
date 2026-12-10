@@ -46,8 +46,8 @@ export function StayCarousel({
   };
 
   const arrowBtn =
-    "grid size-12 place-items-center text-gd-espresso transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:scale-[1.3] focus-visible:scale-[1.3]";
-  const arrowSvg = "h-[20px] w-[28px] fill-none stroke-current [stroke-width:1.8] [stroke-linecap:round] [stroke-linejoin:round]";
+    "grid size-10 place-items-center text-gd-espresso transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:scale-[1.3] focus-visible:scale-[1.3]";
+  const arrowSvg = "h-[14px] w-[20px] fill-none stroke-current [stroke-width:1.8] [stroke-linecap:round] [stroke-linejoin:round]";
 
   return (
     <>
@@ -146,7 +146,7 @@ export function StayCarousel({
         })}
       </div>
 
-      <div className="-mt-6 flex items-center justify-center gap-10">
+      <div className="-mt-7 flex items-center justify-center gap-8">
         <button type="button" onClick={() => go(-1)} aria-label="Previous" className={arrowBtn}>
           <svg viewBox="0 0 28 20" className={arrowSvg} aria-hidden="true">
             <path d="M27 10H2M10 2l-8 8 8 8" />

@@ -21,7 +21,8 @@ type Props = {
 export function Video({ src, label, className = "", style }: Props) {
   const exists = fs.existsSync(path.join(process.cwd(), "public", src));
   return (
-    <div className={`ph zoom ${className}`} style={style}>
+    // Black behind a real video until its first frame arrives; the striped placeholder only when the file is missing.
+    <div className={`ph zoom ${className}`} style={exists ? { ...style, background: "#000" } : style}>
       {exists && <VideoPlayer src={withBasePath(src)} label={label} />}
     </div>
   );

@@ -45,6 +45,9 @@ export function Stays() {
             <span key={s.slug} className="flex w-full flex-col gap-2 text-white">
               <span className="text-[10px] tracking-[.24em] uppercase text-white/80">{s.type}</span>
               <span className="font-display text-[22px] leading-tight sm:text-[28px]">{s.name}</span>
+              {/* Details: folded away on screens with a pointer until the card is hovered or focused */}
+              <span className="grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)] [@media(hover:hover)]:grid-rows-[0fr] [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:grid-rows-[1fr] [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:grid-rows-[1fr] [@media(hover:hover)]:group-focus-visible:opacity-100">
+              <span className="flex min-h-0 flex-col gap-2 overflow-hidden">
               <span className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-white/85 sm:text-[13px]">
                 <span className="flex items-center gap-1.5">
                   {guestsIcon}
@@ -70,6 +73,8 @@ export function Stays() {
                 <span className="inline-flex min-h-9 items-center rounded-[8px] bg-white/95 px-4 text-[10px] tracking-[.2em] uppercase text-gd-espresso transition-colors duration-300 group-hover:bg-white sm:text-[11px]">
                   View details
                 </span>
+              </span>
+              </span>
               </span>
             </span>
           ))}
