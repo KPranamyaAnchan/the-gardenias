@@ -6,7 +6,7 @@ import { PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
 const fmt = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 const btn =
-  "inline-flex min-h-12 w-full items-center justify-center gap-2.5 px-7 text-[12px] tracking-[.22em] uppercase font-normal transition-[background-color,color,border-color,translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(0,0,0,.12)] [&_svg]:size-[18px]";
+  "inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-[8px] px-7 text-[12px] tracking-[.22em] uppercase font-normal transition-[background-color,color,border-color,translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(0,0,0,.12)] [&_svg]:size-[18px]";
 
 /**
  * Enquiry card beside the description: dates and guests give a rough total, and

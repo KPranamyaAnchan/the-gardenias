@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { fieldSelect } from "@/components/ui/Field";
 import { Lightbox } from "@/components/ui/Lightbox";
 
 export type GalleryItem = {
@@ -14,23 +13,20 @@ export type GalleryItem = {
   h: number;
 };
 
-/** Category tabs + stay filter, a masonry of photos, and the full-screen viewer. */
+/** Category tabs, a masonry of photos, and the full-screen viewer. */
 export function GalleryGrid({
   items,
   categories,
-  stays,
 }: {
   items: GalleryItem[];
   categories: string[];
-  stays: { slug: string; name: string }[];
 }) {
   const [cat, setCat] = useState("all");
-  const [stay, setStay] = useState("all");
   const [open, setOpen] = useState<number | null>(null);
 
   const shown = useMemo(
-    () => items.filter((it) => (cat === "all" || it.cat === cat) && (stay === "all" || it.stay === stay)),
-    [items, cat, stay],
+    () => items.filter((it) => cat === "all" || it.cat === cat),
+    [items, cat],
   );
   const caption = (it: GalleryItem) => (it.stayName ? `${it.stayName} · ${it.cat}` : it.cat);
 
@@ -51,19 +47,6 @@ export function GalleryGrid({
               {c === "all" ? "All" : c}
             </button>
           ))}
-          <select
-            aria-label="Filter by stay"
-            value={stay}
-            onChange={(e) => setStay(e.target.value)}
-            className={`${fieldSelect} ml-auto !min-h-10 !w-auto flex-none text-[12px] tracking-[.2em] uppercase text-gd-muted`}
-          >
-            <option value="all">All stays</option>
-            {stays.map((s) => (
-              <option key={s.slug} value={s.slug}>
-                {s.name}
-              </option>
-            ))}
-          </select>
         </div>
       </div>
 
@@ -74,7 +57,7 @@ export function GalleryGrid({
         {shown.length === 0 ? (
           <p className="py-16 text-center text-gd-muted">No photos here yet.</p>
         ) : (
-          <div key={`${cat}-${stay}`} className="columns-2 gap-2.5 pt-8 desk:columns-3 desk:gap-3.5">
+          <div key={cat} className="columns-2 gap-2.5 pt-8 desk:columns-3 desk:gap-3.5">
             {shown.map((it, i) => (
               <button
                 key={it.src}

@@ -62,7 +62,7 @@ export default async function GalleryPage() {
           </p>
         </div>
 
-        <div className="mq fade flex flex-col gap-3 overflow-hidden pb-[72px]" aria-hidden="true">
+        <div className="mq mq-free fade flex flex-col gap-3 overflow-hidden pb-[72px]" aria-hidden="true">
           {rows.map((row, r) => (
             <div key={r} className={`mq-track flex w-max gap-3 ${r === 1 ? "rev" : ""}`}>
               {[...row, ...row].map((it, i) => (
@@ -80,7 +80,7 @@ export default async function GalleryPage() {
           ))}
         </div>
 
-        <GalleryGrid items={items} categories={categories} stays={stays.map((s) => ({ slug: s.slug, name: s.name }))} />
+        <GalleryGrid items={items} categories={categories} />
 
         <CtaBand title="Seen enough? Come and see it for yourself." />
       </main>

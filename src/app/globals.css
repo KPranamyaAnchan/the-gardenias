@@ -343,6 +343,50 @@
     text-transform: uppercase;
     color: var(--color-gd-espresso);
   }
+  /* Nearby site on a stay's map: a small dot whose name shows on hover */
+  .site {
+    position: absolute;
+    transform: translate(-5px, -5px);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    cursor: default;
+    outline: none;
+    font: 400 10px/1 var(--font-body);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-gd-espresso);
+  }
+  .site i {
+    width: 10px;
+    height: 10px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--color-gd-espresso);
+    border: 2px solid #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s ease;
+  }
+  .site span {
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+  }
+  .site:hover i,
+  .site:focus i {
+    transform: scale(1.3);
+  }
+  .site:hover span,
+  .site:focus span {
+    opacity: 1;
+    transform: none;
+  }
   .lm i {
     width: 12px;
     height: 12px;
@@ -502,7 +546,8 @@
     animation-direction: reverse;
     animation-duration: 70s;
   }
-  .mq:hover .mq-track {
+  /* Pauses on hover, except strips marked mq-free (the gallery photos keep drifting) */
+  .mq:not(.mq-free):hover .mq-track {
     animation-play-state: paused;
   }
   @media (prefers-reduced-motion: reduce) {

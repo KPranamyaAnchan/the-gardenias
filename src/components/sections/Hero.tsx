@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { images, whatsappHref } from "@/content/site";
+import { images } from "@/content/site";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Typography";
 import { Photo } from "@/components/ui/Photo";
@@ -57,9 +57,6 @@ export function Hero() {
         <div className="fade mt-2 flex flex-wrap justify-center gap-3" style={heroDelay(3)}>
           <Button href="#stays" variant="solid-on-dark">
             View our stays
-          </Button>
-          <Button href={whatsappHref} variant="ghost">
-            Enquire on WhatsApp
           </Button>
         </div>
       </div>

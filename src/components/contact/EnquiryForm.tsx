@@ -5,7 +5,7 @@ import { Field, fieldInput, fieldSelect } from "@/components/ui/Field";
 import { Hairline } from "@/components/ui/Typography";
 
 const btn =
-  "inline-flex min-h-12 items-center justify-center gap-2.5 border border-gd-espresso bg-gd-espresso px-7 text-[12px] tracking-[.22em] uppercase font-normal text-gd-bg transition-[background-color,border-color,translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-gd-text hover:bg-gd-text hover:shadow-[0_8px_20px_rgba(0,0,0,.12)]";
+  "inline-flex min-h-12 items-center justify-center gap-2.5 rounded-[8px] border border-gd-espresso bg-gd-espresso px-7 text-[12px] tracking-[.22em] uppercase font-normal text-gd-bg transition-[background-color,border-color,translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-gd-text hover:bg-gd-text hover:shadow-[0_8px_20px_rgba(0,0,0,.12)]";
 
 /**
  * The site has no server, so the enquiry is sent as a ready-written WhatsApp

@@ -27,6 +27,7 @@ export function PinsMap({
   landmark,
   zoom,
   namesFirst = false,
+  sites = [],
 }: {
   pins: MapPin[];
   landmark: { lat: number; lng: number };
@@ -34,6 +35,8 @@ export function PinsMap({
   zoom?: number;
   /** Show each stay's name on its pin and reveal the price on hover (default: price, name on hover). */
   namesFirst?: boolean;
+  /** Nearby places shown as small dots; the name appears on hover or tap. The map widens to fit them. */
+  sites?: { name: string; lat: number; lng: number }[];
 }) {
   const box = useRef<HTMLDivElement>(null);
 
@@ -54,6 +57,15 @@ export function PinsMap({
         interactive: false,
         zIndexOffset: -100,
       }).addTo(map);
+      // The landmark already has its own labelled marker; skip a site in the same spot.
+      const extra = sites.filter((s) => Math.abs(s.lat - landmark.lat) > 0.005 || Math.abs(s.lng - landmark.lng) > 0.005);
+      extra.forEach((s) => {
+        L.marker([s.lat, s.lng], {
+          icon: L.divIcon({ className: "pin-wrap", html: `<div class="site" tabindex="0"><i></i><span>${esc(s.name)}</span></div>`, iconSize: undefined }),
+          keyboard: false,
+          zIndexOffset: -50,
+        }).addTo(map!);
+      });
       pins.forEach((p) => {
         const mk = L.marker([p.lat, p.lng], {
           icon: L.divIcon({
@@ -72,7 +84,13 @@ export function PinsMap({
           { offset: [0, -40], autoPanPadding: [40, 40] },
         );
       });
-      if (zoom && pins[0]) {
+      if (extra.length && pins[0]) {
+        // Fit the home, the landmark and every site.
+        map.fitBounds(
+          L.latLngBounds([[pins[0].lat, pins[0].lng], [landmark.lat, landmark.lng], ...extra.map((s) => [s.lat, s.lng] as [number, number])]),
+          { padding: [50, 50] },
+        );
+      } else if (zoom && pins[0]) {
         map.setView([pins[0].lat, pins[0].lng], zoom);
       } else {
         map.fitBounds(

@@ -12,7 +12,7 @@ import { PinsMap } from "@/components/ui/PinsMap";
 import { Section, sectionTitle } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Typography";
 import { contactPage } from "@/content/pages";
-import { allStaysHref, contact, goldenTemple, stays, whatsappHref } from "@/content/site";
+import { allStaysHref, contact, goldenTemple, stays } from "@/content/site";
 import { withBasePath } from "@/lib/basePath";
 import { stayPin } from "@/lib/mapPins";
 import { gridDelay, heroDelay } from "@/lib/stagger";
@@ -30,14 +30,7 @@ const icon = (d: ReactNode) => (
 
 const lines = [
   {
-    label: "WhatsApp",
-    value: contact.phoneDisplay,
-    href: whatsappHref,
-    external: true,
-    icon: icon(<path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20z M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2L9 9.5z" />),
-  },
-  {
-    label: "Call",
+    label: "Call / WhatsApp",
     value: contact.phoneDisplay,
     href: `tel:${contact.phoneHref}`,
     icon: icon(<path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z" />),
@@ -172,7 +165,7 @@ export default function ContactPage() {
                 </p>
                 <a
                   href={withBasePath(allStaysHref)}
-                  className="fade group mt-2 inline-flex min-h-12 items-center gap-3 bg-gd-espresso px-7 text-[12px] tracking-[.22em] uppercase text-gd-bg transition-[background-color,translate] duration-300 hover:-translate-y-0.5 hover:bg-gd-text"
+                  className="fade group mt-2 inline-flex min-h-12 items-center gap-3 rounded-[8px] bg-gd-espresso px-7 text-[12px] tracking-[.22em] uppercase text-gd-bg transition-[background-color,translate] duration-300 hover:-translate-y-0.5 hover:bg-gd-text"
                 >
                   View all stays
                   {arrow}

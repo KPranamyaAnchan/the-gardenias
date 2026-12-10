@@ -282,7 +282,7 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
             </SectionHead>
             <div className="grid gap-10 desk:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] desk:items-center desk:gap-18">
               <div className="fade aspect-[4/3] overflow-hidden rounded-[14px] bg-gd-bg">
-                <PinsMap pins={[stayPin(stay)]} landmark={goldenTemple} zoom={13} />
+                <PinsMap pins={[stayPin(stay)]} landmark={goldenTemple} zoom={13} sites={landmarks} />
               </div>
               <div>
                 <ul className="border-t border-gd-tint">
