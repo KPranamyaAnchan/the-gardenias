@@ -27,7 +27,7 @@ export function DayScroll({ steps }: { steps: Step[] }) {
 
   return (
     <div className="grid gap-10 desk:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] desk:items-start desk:gap-24">
-      <div className="relative hidden aspect-[4/5] overflow-hidden rounded-[2px] desk:sticky desk:top-[120px] desk:block">
+      <div className="relative hidden aspect-[4/5] overflow-hidden rounded-[14px] desk:sticky desk:top-[120px] desk:block">
         {steps.map((s, i) => (
           <div
             key={s.title}
@@ -54,7 +54,7 @@ export function DayScroll({ steps }: { steps: Step[] }) {
             <span className="text-[12px] tracking-[.28em] uppercase font-normal text-gd-caramel">{s.time}</span>
             <h3 className="text-[clamp(22px,2.6vw,28px)] text-gd-bg">{s.title}</h3>
             <p className="max-w-[42ch] text-[16px] text-gd-tint">{s.text}</p>
-            <div className="relative mt-2 aspect-[4/3] overflow-hidden desk:hidden">{s.photo}</div>
+            <div className="relative mt-2 aspect-[4/3] overflow-hidden rounded-[14px] desk:hidden">{s.photo}</div>
           </div>
         ))}
       </div>

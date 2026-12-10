@@ -8,7 +8,7 @@ const ease = "ease-[cubic-bezier(.22,1,.36,1)]";
 /** Width of the middle slide; side slides are drawn from it. */
 const widths = {
   regular: "w-[78%] sm:w-[60%] desk:w-[46%]",
-  compact: "w-[86%] sm:w-[62%] desk:w-[44%]",
+  compact: "w-[86%] sm:w-[62%] desk:w-[40%]",
 };
 
 /**
