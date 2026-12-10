@@ -34,7 +34,7 @@ export const about = {
     {
       title: "Care",
       text: "Caretakers on site, breakfasts made each morning, a host a message away.",
-      image: { src: "/images/why-4.png", alt: "Kitchen in one of the homes" },
+      image: { src: "/images/stays/tulip-cottage/breakfast.webp", alt: "Breakfast laid out on the lawn at Tulip Cottage" },
     },
     {
       title: "Place",

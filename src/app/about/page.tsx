@@ -120,7 +120,7 @@ export default function AboutPage() {
               <Photo src={about.hosts.image.src} alt={about.hosts.image.alt} sizes="(min-width: 1000px) 600px, 100vw" className="aspect-[4/3] desk:aspect-auto desk:min-h-[480px]" />
               <div className="flex flex-col justify-center gap-6 p-7 sm:p-10 desk:p-14">
                 <Eyebrow>Your hosts</Eyebrow>
-                <blockquote className="font-display text-[clamp(20px,2.2vw,26px)] leading-[1.35] text-gd-espresso">“{about.hosts.quote}”</blockquote>
+                <blockquote className="font-display text-[clamp(17px,1.6vw,20px)] leading-[1.45] text-gd-espresso">“{about.hosts.quote}”</blockquote>
                 <cite className="flex flex-col gap-1 not-italic">
                   <b className="font-display text-[20px] font-normal text-gd-espresso">{about.hosts.name}</b>
                   <span className="text-[12px] tracking-[.24em] uppercase text-gd-muted">{about.hosts.role}</span>

@@ -27,7 +27,7 @@ export function DayScroll({ steps }: { steps: Step[] }) {
 
   return (
     <div className="grid gap-10 desk:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] desk:items-start desk:gap-24">
-      <div className="relative hidden aspect-[4/5] overflow-hidden rounded-[14px] desk:sticky desk:top-[120px] desk:block">
+      <div className="relative hidden overflow-hidden rounded-[14px] desk:sticky desk:top-[120px] desk:block desk:h-[min(calc(100svh-170px),560px)]">
         {steps.map((s, i) => (
           <div
             key={s.title}
