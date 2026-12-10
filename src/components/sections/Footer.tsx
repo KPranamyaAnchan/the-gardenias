@@ -1,4 +1,4 @@
-import { allStaysHref, contact, footer, navLinks, stayHref, stays } from "@/content/site";
+import { contact, footer, navLinks, stayHref, stays } from "@/content/site";
 import { withBasePath } from "@/lib/basePath";
 import { InstagramIcon } from "@/components/ui/Icons";
 import { Logo } from "@/components/ui/Logo";
@@ -27,11 +27,6 @@ export function Footer() {
                   </a>
                 </li>
               ))}
-              <li>
-                <a href={withBasePath(allStaysHref)} className={link}>
-                  All properties
-                </a>
-              </li>
             </ul>
           </div>
           <div>

@@ -438,7 +438,7 @@ export const reviews = [
     quote:
       "Had a wonderful stay at this farm in Amritsar: peaceful, well-maintained and perfect for a relaxing getaway. Special thanks to Pintu, the caretaker, who was always ready to help. Truly a home away from home.",
     name: "Rahul",
-    place: "Jammu",
+    place: "The Gardenias",
   },
   {
     quote:
@@ -450,13 +450,13 @@ export const reviews = [
     quote:
       "Magnolia Farm was an amazing experience. The peaceful surroundings and the fun of the pool and games made it a perfect getaway. The BBQ and bonfire brought our group closer together.",
     name: "Babu Haseena",
-    place: "Magnolia Farm",
+    place: "Magnolia Farmstay",
   },
   {
     quote:
       "The Magnolia Farm is ideal if you want a quiet and beautiful place to stay. The amenities are well-maintained, and the entire experience was truly unforgettable for all of us.",
     name: "Shruti",
-    place: "Magnolia Farm",
+    place: "Magnolia Farmstay",
   },
 ];
 

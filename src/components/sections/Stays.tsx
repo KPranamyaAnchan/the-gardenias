@@ -11,7 +11,7 @@ const fmt = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 const hideArea = new Set(["magnolia-farmstay"]);
 
 const icon = (d: ReactNode) => (
-  <svg viewBox="0 0 24 24" className="size-[15px] fill-none stroke-current [stroke-width:1.4]" aria-hidden="true">
+  <svg viewBox="0 0 24 24" className="size-[14px] fill-none stroke-current [stroke-width:1.5]" aria-hidden="true">
     {d}
   </svg>
 );
@@ -21,63 +21,57 @@ const pinIcon = icon(<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.
 
 /**
  * Our stays, in the same centre-focus carousel as the photos on each stay's
- * page: the current home large in the middle (click it to open its page),
- * its details under the arrows.
+ * page. Every detail sits on the middle card, so the section fits one screen;
+ * click the middle card to open that stay's page.
  */
 export function Stays() {
   return (
     <Section id="stays" className="scroll-mt-16 overflow-hidden bg-gd-sand">
       <div className="wrap">
-        <div className="mb-4 flex flex-col items-center gap-3.5 text-center desk:mb-6">
+        <div className="mb-2 flex flex-col items-center gap-3 text-center">
           <Eyebrow fade>Our stays</Eyebrow>
           <h2 className={`fade ${sectionTitle}`}>Choose your stay</h2>
-          <p className="fade max-w-[48ch] text-[16px] text-gd-muted">
+          <p className="fade max-w-[56ch] text-[15px] text-gd-muted">
             Five private homes across Amritsar, each with its own garden, its own character and its own flower.
           </p>
         </div>
 
         <StayCarousel
           label="Our stays"
+          size="compact"
           photos={stays.map((s) => ({ src: withBasePath(s.image.src), alt: s.image.alt, cap: s.name }))}
           links={stays.map((s) => withBasePath(stayHref(s.slug)))}
           captions={stays.map((s) => (
-            <span key={s.slug} className="flex flex-col gap-1">
-              <span className="text-[10px] tracking-[.24em] uppercase text-white/80 sm:text-[11px]">{s.type}</span>
-              <span className="font-display text-[22px] leading-tight text-white sm:text-[28px]">{s.name}</span>
-            </span>
-          ))}
-          panels={stays.map((s) => (
-            <div key={s.slug} className="flex flex-col items-center gap-4">
-              <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[13px] text-gd-muted">
-                <li className="flex items-center gap-1.5">
+            <span key={s.slug} className="flex w-full flex-col gap-2 text-white">
+              <span className="text-[10px] tracking-[.24em] uppercase text-white/80">{s.type}</span>
+              <span className="font-display text-[22px] leading-tight sm:text-[28px]">{s.name}</span>
+              <span className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-white/85 sm:text-[13px]">
+                <span className="flex items-center gap-1.5">
                   {guestsIcon}
                   {s.sleeps} guests
-                </li>
-                <li className="flex items-center gap-1.5">
+                </span>
+                <span className="flex items-center gap-1.5">
                   {bedIcon}
                   {s.bedrooms} {s.bedrooms === 1 ? "bedroom" : "bedrooms"}
-                </li>
+                </span>
                 {!hideArea.has(s.slug) && (
-                  <li className="flex items-center gap-1.5">
+                  <span className="flex items-center gap-1.5">
                     {pinIcon}
                     {s.area}
-                  </li>
+                  </span>
                 )}
-              </ul>
-              <p className="text-[15px] text-gd-muted">{s.description}</p>
-              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 pt-1">
-                <span className="font-display text-[20px] text-gd-espresso">
+              </span>
+              <span className="hidden text-[13px] leading-[1.5] text-white/85 sm:line-clamp-2">{s.description}</span>
+              <span className="mt-1 flex items-center justify-between gap-4 border-t border-white/25 pt-3">
+                <span className="font-display text-[18px] sm:text-[20px]">
                   {fmt(s.price)}
-                  <small className="font-body text-[12px] text-gd-muted"> / night</small>
+                  <small className="font-body text-[11px] text-white/75"> / night</small>
                 </span>
-                <a
-                  href={withBasePath(stayHref(s.slug))}
-                  className="inline-flex min-h-11 items-center rounded-[8px] bg-gd-espresso px-5 text-[11px] tracking-[.2em] uppercase text-gd-bg transition-colors duration-300 hover:bg-gd-text hover:text-gd-bg"
-                >
-                  View {s.name}
-                </a>
-              </div>
-            </div>
+                <span className="inline-flex min-h-9 items-center rounded-[8px] bg-white/95 px-4 text-[10px] tracking-[.2em] uppercase text-gd-espresso transition-colors duration-300 group-hover:bg-white sm:text-[11px]">
+                  View details
+                </span>
+              </span>
+            </span>
           ))}
         />
       </div>

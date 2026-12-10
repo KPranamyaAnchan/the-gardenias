@@ -4,10 +4,13 @@ import { Section, sectionTitle } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Typography";
 import { gridDelay } from "@/lib/stagger";
 
-/** Figures above the quotes, all taken from the site's own stay details. */
+/** Homes whose amenities include a swimming pool (not the pool table). */
+const pools = stays.filter((s) => (s.highlights ?? []).some((h) => /pool(?! table)/i.test(h))).length;
+
+/** Figures above the quotes, all counted from the site's own stay details. */
 const figures = [
   { value: String(stays.length), label: "Private homes" },
-  { value: String(stays.reduce((n, s) => n + s.sleeps, 0)), label: "Guests across our homes" },
+  { value: String(pools), label: "Private pools" },
   { value: "10 min", label: "To the Golden Temple" },
 ];
 
@@ -46,6 +49,13 @@ export function Reviews() {
               </span>
               <blockquote className="flex-1 text-[15px] leading-[1.65] text-gd-text">{r.quote}</blockquote>
               <figcaption className="flex flex-col gap-1 border-t border-gd-tint pt-4">
+                <span className="flex gap-0.5 pb-1 text-gd-caramel" aria-label="Rated 5 out of 5">
+                  {Array.from({ length: 5 }, (_, s) => (
+                    <svg key={s} viewBox="0 0 24 24" className="size-[15px] fill-current" aria-hidden="true">
+                      <path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" />
+                    </svg>
+                  ))}
+                </span>
                 <span className="font-display text-[18px] text-gd-espresso">{r.name}</span>
                 <span className="text-[11px] tracking-[.22em] uppercase text-gd-muted">{r.place}</span>
               </figcaption>

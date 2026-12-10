@@ -31,17 +31,17 @@ export function WhyStay() {
           <h2 className={`fade text-gd-bg ${sectionTitle}`}>Small, private, looked after</h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 desk:gap-6">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 desk:grid-cols-4 desk:gap-5">
           {whyItems.map((it, i) => (
             <div key={it.title} className="fade group flex flex-col overflow-hidden rounded-[14px] bg-gd-bg text-gd-text" style={gridDelay(i)}>
               <div className="relative">
-                <Photo src={it.image.src} alt={it.image.alt} sizes="(min-width: 640px) 50vw, 100vw" className="aspect-[16/9] overflow-hidden bg-gd-tint" />
+                <Photo src={it.image.src} alt={it.image.alt} sizes="(min-width: 1000px) 25vw, (min-width: 640px) 50vw, 100vw" className="aspect-[16/10] overflow-hidden bg-gd-tint desk:aspect-[4/3]" />
                 <span className="absolute bottom-0 left-1/2 z-[2] grid size-14 -translate-x-1/2 translate-y-1/2 place-items-center rounded-full border border-gd-tint bg-gd-bg text-gd-caramel transition-transform duration-500 group-hover:-translate-y-[40%]">
                   {icons[i % icons.length]}
                 </span>
               </div>
-              <div className="flex flex-col items-center gap-2 px-6 pt-11 pb-8 text-center">
-                <h3 className="text-[clamp(20px,2vw,24px)]">{it.title}</h3>
+              <div className="flex flex-1 flex-col items-center gap-2 px-5 pt-11 pb-7 text-center">
+                <h3 className="text-[clamp(20px,1.8vw,22px)]">{it.title}</h3>
                 <p className="max-w-[36ch] text-[15px] text-gd-muted">{it.text}</p>
               </div>
             </div>
