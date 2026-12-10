@@ -101,7 +101,7 @@ export default function ContactPage() {
                       className="group flex items-center gap-5"
                       {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     >
-                      <span className="grid size-14 flex-none place-items-center bg-gd-espresso text-gd-bg transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-1">
+                      <span className="grid size-14 flex-none place-items-center rounded-[12px] bg-gd-espresso text-gd-bg transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-1">
                         {l.icon}
                       </span>
                       <span className="flex min-w-0 flex-col gap-1">
@@ -116,7 +116,7 @@ export default function ContactPage() {
               </ul>
             </div>
 
-            <div id="enquiry" className="fade scroll-mt-24 bg-gd-sand px-[22px] py-8 sm:px-10 sm:py-10 desk:px-12 desk:py-12" style={heroDelay(2)}>
+            <div id="enquiry" className="fade scroll-mt-24 rounded-[14px] bg-gd-sand px-[22px] py-8 sm:px-10 sm:py-10 desk:px-12 desk:py-12" style={heroDelay(2)}>
               <h2 className="mb-2 text-[clamp(26px,3vw,34px)] leading-[1.1]">Write to us</h2>
               <p className="mb-8 text-[15px] text-gd-muted">Your dates, your guests, your plans. We’ll suggest the right home.</p>
               <EnquiryForm bare whatsappNumber={contact.whatsappNumber} stays={stays.map((s) => s.name)} occasions={contactPage.occasions} />
@@ -145,7 +145,7 @@ export default function ContactPage() {
                 <h2 className={`fade ${sectionTitle}`}>Five homes across Amritsar</h2>
               </div>
             </div>
-            <div className="fade h-[62vh] max-h-[620px] min-h-[380px] bg-gd-sand">
+            <div className="fade h-[62vh] max-h-[620px] min-h-[380px] overflow-hidden rounded-[14px] bg-gd-sand">
               <PinsMap pins={stays.map(stayPin)} landmark={goldenTemple} namesFirst />
             </div>
           </div>
@@ -154,7 +154,7 @@ export default function ContactPage() {
         {/* Closing banner */}
         <Section className="!pt-0">
           <div className="wrap">
-            <div className="grid overflow-hidden bg-gd-sand desk:grid-cols-[minmax(0,6fr)_minmax(0,7fr)]">
+            <div className="grid overflow-hidden rounded-[14px] bg-gd-sand desk:grid-cols-[minmax(0,6fr)_minmax(0,7fr)]">
               <Photo
                 src={contactPage.banner.src}
                 alt={contactPage.banner.alt}

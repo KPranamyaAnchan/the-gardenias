@@ -1,4 +1,5 @@
 import { reviews, stays } from "@/content/site";
+import { CountUp } from "@/components/ui/CountUp";
 import { Section, sectionTitle } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Typography";
 import { gridDelay } from "@/lib/stagger";
@@ -24,7 +25,9 @@ export function Reviews() {
           {figures.map((f, i) => (
             <div key={f.label} className="fade flex flex-col gap-2" style={gridDelay(i)}>
               <dt className="order-2 text-[11px] leading-[1.4] tracking-[.22em] uppercase text-gd-muted sm:text-[12px]">{f.label}</dt>
-              <dd className="order-1 font-display text-[clamp(30px,4vw,46px)] leading-none text-gd-caramel">{f.value}</dd>
+              <dd className="order-1 font-display text-[clamp(30px,4vw,46px)] leading-none text-gd-caramel">
+                <CountUp value={f.value} />
+              </dd>
             </div>
           ))}
         </dl>
@@ -36,7 +39,7 @@ export function Reviews() {
             <figure
               key={`${r.name}-${i}`}
               aria-hidden={i >= reviews.length}
-              className="flex w-[300px] flex-none flex-col gap-5 bg-gd-sand px-7 py-8 sm:w-[380px]"
+              className="flex w-[300px] flex-none flex-col gap-5 rounded-[14px] bg-gd-sand px-7 py-8 sm:w-[380px]"
             >
               <span aria-hidden="true" className="h-[.4em] font-display text-[64px] leading-[.6] text-gd-caramel">
                 “

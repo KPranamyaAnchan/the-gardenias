@@ -11,6 +11,7 @@ import { AmenityShowcase } from "@/components/stay/AmenityShowcase";
 import { BookingCard } from "@/components/stay/BookingCard";
 import { StayCarousel } from "@/components/stay/StayCarousel";
 import { Accordion } from "@/components/ui/Accordion";
+import { CountUp } from "@/components/ui/CountUp";
 import { PageHero } from "@/components/ui/PageHero";
 import { Photo, hasPublicFile } from "@/components/ui/Photo";
 import { PinsMap } from "@/components/ui/PinsMap";
@@ -116,7 +117,9 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col gap-0.5 py-4">
                 <span className="text-[11px] tracking-[.26em] uppercase text-gd-tint">{s.label}</span>
-                <b className="font-display text-[clamp(20px,2.2vw,24px)] leading-[1.1] font-normal text-gd-bg">{s.value}</b>
+                <b className="font-display text-[clamp(20px,2.2vw,24px)] leading-[1.1] font-normal text-gd-bg">
+                  <CountUp value={s.value} />
+                </b>
               </div>
             ))}
           </div>
@@ -139,7 +142,9 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
                     {story.facts.map((f, i) => (
                       <div key={f.label} className="fade flex flex-col gap-1.5 pr-4" style={gridDelay(i)}>
                         <dt className="order-2 text-[11px] leading-[1.4] tracking-[.22em] uppercase text-gd-muted">{f.label}</dt>
-                        <dd className="order-1 font-display text-[clamp(34px,3.6vw,44px)] leading-none text-gd-caramel">{f.value}</dd>
+                        <dd className="order-1 font-display text-[clamp(34px,3.6vw,44px)] leading-none text-gd-caramel">
+                          <CountUp value={f.value} />
+                        </dd>
                       </div>
                     ))}
                   </dl>
@@ -218,7 +223,7 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
                   {story.forWhom.map((w, i) => (
                     <div
                       key={w.title}
-                      className="fade group flex flex-col gap-3 border border-gd-tint px-7 py-8 transition-colors duration-500 hover:bg-gd-sand desk:px-9 desk:py-10"
+                      className="fade group flex flex-col gap-3 rounded-[14px] border border-gd-tint px-7 py-8 transition-colors duration-500 hover:bg-gd-sand desk:px-9 desk:py-10"
                       style={gridDelay(i)}
                     >
                       <span className="mb-2 block h-px w-10 bg-gd-caramel transition-[width] duration-500 group-hover:w-16" aria-hidden="true" />
@@ -251,7 +256,7 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
               <h2 className={`fade ${sectionTitle}`}>Where you’ll be</h2>
             </SectionHead>
             <div className="grid gap-10 desk:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] desk:items-center desk:gap-18">
-              <div className="fade aspect-[4/3] bg-gd-sand">
+              <div className="fade aspect-[4/3] overflow-hidden rounded-[14px] bg-gd-sand">
                 <PinsMap pins={[stayPin(stay)]} landmark={goldenTemple} zoom={13} />
               </div>
               <div>
@@ -314,7 +319,7 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
             <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-3">
               {others.map((o, i) => (
                 <a key={o.slug} href={withBasePath(stayHref(o.slug))} className="fade group flex flex-col gap-4 text-inherit hover:text-inherit" style={gridDelay(i)}>
-                  <div className="relative aspect-[4/3] overflow-hidden bg-gd-bg">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-gd-bg">
                     <Photo src={o.image.src} alt={o.image.alt} sizes="(min-width: 640px) 33vw, 100vw" className="absolute inset-0" />
                     <span className="absolute top-3.5 left-3.5 z-[2] bg-gd-bg px-2.5 py-1.5 text-[10px] leading-[1.2] tracking-[.22em] uppercase text-gd-espresso">
                       {o.type}

@@ -13,7 +13,7 @@ export function Showcase() {
               src={slot.src}
               alt={slot.alt}
               sizes={slot.wide ? "(min-width: 1200px) 1136px, 100vw" : "(min-width: 640px) 50vw, 100vw"}
-              className={`fade ${
+              className={`fade overflow-hidden rounded-[14px] ${
                 slot.wide ? "aspect-video sm:col-span-full sm:aspect-[21/9]" : "aspect-[4/5] sm:aspect-[4/3]"
               }`}
               style={gridDelay(i)}

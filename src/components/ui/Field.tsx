@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 /** Form field look shared by the enquiry form and the stay booking card. */
 export const fieldInput =
-  "min-h-12 w-full rounded-none border border-gd-tint bg-gd-bg px-3.5 text-[15px] text-gd-text transition-colors focus:border-gd-espresso focus:outline-none";
+  "min-h-12 w-full rounded-[8px] border border-gd-tint bg-gd-bg px-3.5 text-[15px] text-gd-text transition-colors focus:border-gd-espresso focus:outline-none";
 
 /** Select with the design's small chevron (a neutral grey that reads on both themes). */
 export const fieldSelect = `${fieldInput} gd-select pr-9`;

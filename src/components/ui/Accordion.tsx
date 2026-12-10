@@ -12,10 +12,16 @@ export function Accordion({ items, cards = false }: { items: { q: string; a: str
       {items.map((it, i) => {
         const on = open === i;
         return (
+          // Cards: the fade-in sits on a wrapper whose classes never change. The
+          // fade controller adds its "in" class to the element directly, and a
+          // React re-render of a changing className would drop it (the card vanished).
+          <div key={it.q} className={cards ? "fade" : "border-b border-gd-tint"} style={cards ? { transitionDelay: `${i * 60}ms` } : undefined}>
           <div
-            key={it.q}
-            className={cards ? `fade px-5 sm:px-7 ${on ? "bg-gd-bg ring-1 ring-gd-tint ring-inset" : "bg-gd-sand"}` : "border-b border-gd-tint"}
-            style={cards ? { transitionDelay: `${i * 60}ms` } : undefined}
+            className={
+              cards
+                ? `rounded-[12px] px-5 transition-colors duration-300 sm:px-7 ${on ? "bg-gd-bg ring-1 ring-gd-tint ring-inset" : "bg-gd-sand"}`
+                : undefined
+            }
           >
             <button
               type="button"
@@ -42,6 +48,7 @@ export function Accordion({ items, cards = false }: { items: { q: string; a: str
                 <p className="max-w-[62ch] pb-6 text-gd-muted">{it.a}</p>
               </div>
             </div>
+          </div>
           </div>
         );
       })}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Lightbox, type LightboxPhoto } from "@/components/ui/Lightbox";
 
 const ease = "ease-[cubic-bezier(.22,1,.36,1)]";
@@ -9,9 +9,23 @@ const ease = "ease-[cubic-bezier(.22,1,.36,1)]";
  * Centre-focus photo carousel: the current photo large in the middle with its
  * caption, its neighbours smaller and behind on either side. Arrows, swipe,
  * ← → keys, or a click on a side photo move it; the middle photo opens the
- * full-screen viewer.
+ * full-screen viewer, or its page when `links` is given.
+ * `captions` replace the photo descriptions over the middle photo, and
+ * `panels` show the current slide's details under the arrows.
  */
-export function StayCarousel({ photos }: { photos: LightboxPhoto[] }) {
+export function StayCarousel({
+  photos,
+  links,
+  captions,
+  panels,
+  label = "Photos",
+}: {
+  photos: LightboxPhoto[];
+  links?: string[];
+  captions?: ReactNode[];
+  panels?: ReactNode[];
+  label?: string;
+}) {
   const n = photos.length;
   const [cur, setCur] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
@@ -36,7 +50,7 @@ export function StayCarousel({ photos }: { photos: LightboxPhoto[] }) {
         tabIndex={0}
         role="group"
         aria-roledescription="carousel"
-        aria-label="Photos"
+        aria-label={label}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") go(-1);
           if (e.key === "ArrowRight") go(1);
@@ -57,16 +71,18 @@ export function StayCarousel({ photos }: { photos: LightboxPhoto[] }) {
           const a = Math.abs(d);
           const on = d === 0;
           const shown = a <= 1;
+          const href = on ? links?.[i] : undefined;
+          const Tag = href ? "a" : "button";
           return (
-            <button
+            <Tag
               key={p.src}
-              type="button"
+              {...(href ? { href } : { type: "button" as const })}
               tabIndex={shown ? 0 : -1}
               aria-hidden={!shown}
-              onClick={() => (on ? setOpen(i) : go(d))}
-              aria-label={on ? `Open photo: ${p.alt}` : `Show photo: ${p.alt}`}
-              className={`group absolute top-6 left-1/2 aspect-[4/3] w-[78%] overflow-hidden bg-gd-sand transition-[transform,opacity,box-shadow] duration-700 sm:w-[60%] desk:w-[46%] ${ease} ${
-                on ? "cursor-zoom-in shadow-[0_28px_60px_-20px_rgba(0,0,0,.35)]" : "cursor-pointer"
+              onClick={href ? undefined : () => (on ? setOpen(i) : go(d))}
+              aria-label={href ? `View ${p.cap}` : on ? `Open photo: ${p.alt}` : `Show photo: ${p.alt}`}
+              className={`group absolute top-6 left-1/2 aspect-[4/3] w-[78%] overflow-hidden rounded-[14px] bg-gd-sand transition-[transform,opacity,box-shadow] duration-700 sm:w-[60%] desk:w-[46%] ${ease} ${
+                on ? `${href ? "cursor-pointer" : "cursor-zoom-in"} shadow-[0_28px_60px_-20px_rgba(0,0,0,.35)]` : "cursor-pointer"
               }`}
               style={{
                 transform: `translateX(calc(-50% + ${d * 66}%)) scale(${on ? 1 : a === 1 ? 0.82 : 0.66})`,
@@ -92,9 +108,9 @@ export function StayCarousel({ photos }: { photos: LightboxPhoto[] }) {
                   on ? "opacity-100 delay-200" : "opacity-0"
                 }`}
               >
-                <span className="font-display text-[15px] leading-tight text-white sm:text-[19px]">{p.alt}</span>
+                {captions?.[i] ?? <span className="font-display text-[15px] leading-tight text-white sm:text-[19px]">{p.alt}</span>}
               </span>
-            </button>
+            </Tag>
           );
         })}
       </div>
@@ -115,7 +131,13 @@ export function StayCarousel({ photos }: { photos: LightboxPhoto[] }) {
         </button>
       </div>
 
-      <Lightbox photos={photos} index={open} onIndex={setOpen} onClose={() => setOpen(null)} />
+      {panels?.[cur] && (
+        <div key={cur} className="am-cap mx-auto mt-8 max-w-[640px] text-center">
+          {panels[cur]}
+        </div>
+      )}
+
+      {!links && <Lightbox photos={photos} index={open} onIndex={setOpen} onClose={() => setOpen(null)} />}
     </>
   );
 }

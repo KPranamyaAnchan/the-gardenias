@@ -15,7 +15,7 @@ export function CtaBand({
   return (
     <section className="py-12 desk:py-[72px]">
       <div className="wrap">
-        <div className="grid overflow-hidden bg-gd-sand desk:grid-cols-[minmax(0,6fr)_minmax(0,7fr)]">
+        <div className="grid overflow-hidden rounded-[14px] bg-gd-sand desk:grid-cols-[minmax(0,6fr)_minmax(0,7fr)]">
           <Photo src={image.src} alt={image.alt} sizes="(min-width: 1000px) 560px, 100vw" className="fade aspect-[4/3] desk:aspect-auto desk:min-h-[400px]" />
           <div className="flex flex-col items-start justify-center gap-5 px-[22px] py-10 sm:px-10 desk:px-16 desk:py-14">
             <Eyebrow fade>Plan your stay</Eyebrow>

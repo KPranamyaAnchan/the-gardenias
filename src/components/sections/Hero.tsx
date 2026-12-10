@@ -44,7 +44,7 @@ export function Hero() {
       <Photo src={images.hero.src} alt={images.hero.alt} className="hero-zoom absolute inset-0 bg-gd-deep" hoverZoom={false} preload />
       {/* Even black tint over the whole photo so the text reads clearly */}
       <div aria-hidden="true" className="absolute inset-0 z-[1] bg-black/30" />
-      <div className="wrap relative z-[2] flex flex-1 flex-col items-center justify-center gap-6 pb-10 text-center">
+      <div className="wrap relative z-[2] flex flex-1 flex-col items-center justify-center gap-6 pb-12 text-center desk:pb-16">
         <Eyebrow tone="sand" fade style={heroDelay(0)}>
           Boutique villas · Amritsar
         </Eyebrow>
@@ -64,9 +64,10 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Fact strip along the bottom of the photo */}
-      <div className="wrap relative z-[2] pb-6 desk:pb-8">
-        <ul className="fade grid grid-cols-2 bg-gd-bg text-gd-text shadow-[0_24px_60px_-24px_rgba(0,0,0,.45)] desk:grid-cols-4" style={heroDelay(4)}>
+      {/* Fact strip, half over the photo: the page colour fills the lower half behind it */}
+      <div className="relative z-[3] before:absolute before:inset-x-0 before:bottom-0 before:h-1/2 before:bg-gd-bg before:content-['']">
+        <div className="wrap relative">
+        <ul className="fade grid grid-cols-2 overflow-hidden rounded-[14px] bg-gd-bg text-gd-text shadow-[0_24px_60px_-24px_rgba(0,0,0,.45)] desk:grid-cols-4" style={heroDelay(4)}>
           {facts.map((f, i) => (
             <li
               key={f.title}
@@ -77,7 +78,8 @@ export function Hero() {
               <span className="text-[13px] leading-[1.45] text-gd-muted sm:text-[14px]">{f.text}</span>
             </li>
           ))}
-        </ul>
+          </ul>
+        </div>
       </div>
     </section>
   );

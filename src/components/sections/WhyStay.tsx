@@ -33,7 +33,7 @@ export function WhyStay() {
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 desk:gap-6">
           {whyItems.map((it, i) => (
-            <div key={it.title} className="fade group flex flex-col bg-gd-bg text-gd-text" style={gridDelay(i)}>
+            <div key={it.title} className="fade group flex flex-col overflow-hidden rounded-[14px] bg-gd-bg text-gd-text" style={gridDelay(i)}>
               <div className="relative">
                 <Photo src={it.image.src} alt={it.image.alt} sizes="(min-width: 640px) 50vw, 100vw" className="aspect-[16/9] overflow-hidden bg-gd-tint" />
                 <span className="absolute bottom-0 left-1/2 z-[2] grid size-14 -translate-x-1/2 translate-y-1/2 place-items-center rounded-full border border-gd-tint bg-gd-bg text-gd-caramel transition-transform duration-500 group-hover:-translate-y-[40%]">

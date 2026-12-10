@@ -35,7 +35,7 @@ export function AmenityShowcase({ items }: { items: Item[] }) {
 
   return (
     <div ref={root} className="grid gap-8 desk:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] desk:items-center desk:gap-16">
-      <div className="fade ph relative aspect-[16/10] desk:aspect-[4/3]">
+      <div className="fade ph relative aspect-[16/10] overflow-hidden rounded-[14px] desk:aspect-[4/3]">
         {images.map((src) => (
           <Image
             key={src}
