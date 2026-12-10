@@ -1,83 +1,55 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { reviews } from "@/content/site";
+import { reviews, stays } from "@/content/site";
+import { Section, sectionTitle } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Typography";
+import { gridDelay } from "@/lib/stagger";
 
-const ROTATE_MS = 7000;
+/** Figures above the quotes, all taken from the site's own stay details. */
+const figures = [
+  { value: String(stays.length), label: "Private homes" },
+  { value: String(stays.reduce((n, s) => n + s.sleeps, 0)), label: "Guests across our homes" },
+  { value: "10 min", label: "To the Golden Temple" },
+];
 
-/** Auto-rotating guest quotes; pauses while hovered. */
+/** Guest notes: three figures, then the quotes drifting past as cards (pauses on hover). */
 export function Reviews() {
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const pausedRef = useRef(paused);
-
-  useEffect(() => {
-    pausedRef.current = paused;
-  }, [paused]);
-
-  // Same timing as the export: advance after 7s; while paused, re-check every 500ms.
-  useEffect(() => {
-    let t: ReturnType<typeof setTimeout>;
-    const tick = () => {
-      if (pausedRef.current) {
-        t = setTimeout(tick, 500);
-        return;
-      }
-      setActive((i) => (i + 1) % reviews.length);
-    };
-    t = setTimeout(tick, ROTATE_MS);
-    return () => clearTimeout(t);
-  }, [active]);
-
   return (
-    <section className="bg-gd-espresso py-12 text-gd-bg desk:py-[72px]">
-      <div
-        className={`wrap grid grid-cols-1 gap-12 desk:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] desk:gap-20 ${
-          paused ? "paused" : ""
-        }`}
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-      >
-        <div className="flex flex-col gap-3.5 desk:justify-between">
-          <div className="flex flex-col gap-3.5">
-            <Eyebrow tone="tint" fade>
-              Guest notes
-            </Eyebrow>
-            <h2 className="fade text-gd-bg text-[clamp(26px,3.4vw,36px)]">Kind words</h2>
-          </div>
+    <Section className="overflow-hidden">
+      <div className="wrap">
+        <div className="mb-10 flex flex-col items-center gap-3.5 text-center">
+          <Eyebrow fade>Guest notes</Eyebrow>
+          <h2 className={`fade ${sectionTitle}`}>Kind words</h2>
+          <p className="fade max-w-[46ch] text-[16px] text-gd-muted">What our guests remember about their stay.</p>
         </div>
+        <dl className="mx-auto mb-12 grid max-w-[880px] grid-cols-3 gap-4 text-center desk:mb-14">
+          {figures.map((f, i) => (
+            <div key={f.label} className="fade flex flex-col gap-2" style={gridDelay(i)}>
+              <dt className="order-2 text-[11px] leading-[1.4] tracking-[.22em] uppercase text-gd-muted sm:text-[12px]">{f.label}</dt>
+              <dd className="order-1 font-display text-[clamp(30px,4vw,46px)] leading-none text-gd-caramel">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
 
-        <div className="fade relative grid">
-          <span
-            aria-hidden="true"
-            className="h-[.45em] font-display text-[clamp(56px,6vw,80px)] leading-[.6] text-gd-caramel [font-synthesis:none]"
-          >
-            “
-          </span>
-          <div className="grid" aria-live="polite">
-            {reviews.map((r, i) => (
-              <figure
-                key={r.name}
-                className={`review flex flex-col gap-7 ${i === active ? "on" : ""}`}
-                aria-hidden={i !== active}
-              >
-                <blockquote className="max-w-[40ch] font-body text-[clamp(17px,1.6vw,19px)] font-light leading-[1.6] text-gd-bg">
-                  {r.quote}
-                </blockquote>
-                <cite className="relative flex max-w-[280px] flex-col gap-1.5 pt-5 not-italic">
-                  <span className="font-body text-[16px] leading-[1.3] text-gd-bg">
-                    {r.name}
-                  </span>
-                  <span className="text-[12px] tracking-[.22em] uppercase text-gd-tint">
-                    {r.place}
-                  </span>
-                </cite>
-              </figure>
-            ))}
-          </div>
+      <div className="mq fade">
+        <div className="mq-track flex w-max gap-5 px-2.5">
+          {[...reviews, ...reviews].map((r, i) => (
+            <figure
+              key={`${r.name}-${i}`}
+              aria-hidden={i >= reviews.length}
+              className="flex w-[300px] flex-none flex-col gap-5 bg-gd-sand px-7 py-8 sm:w-[380px]"
+            >
+              <span aria-hidden="true" className="h-[.4em] font-display text-[64px] leading-[.6] text-gd-caramel">
+                “
+              </span>
+              <blockquote className="flex-1 text-[15px] leading-[1.65] text-gd-text">{r.quote}</blockquote>
+              <figcaption className="flex flex-col gap-1 border-t border-gd-tint pt-4">
+                <span className="font-display text-[18px] text-gd-espresso">{r.name}</span>
+                <span className="text-[11px] tracking-[.22em] uppercase text-gd-muted">{r.place}</span>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

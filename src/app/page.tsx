@@ -2,6 +2,7 @@ import { FadeController } from "@/components/FadeController";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Footer } from "@/components/sections/Footer";
+import { HomeFaq } from "@/components/sections/HomeFaq";
 import { GuestStories } from "@/components/sections/GuestStories";
 import { Hero } from "@/components/sections/Hero";
 import { Intro } from "@/components/sections/Intro";
@@ -27,6 +28,7 @@ export default function HomePage() {
         <Occasions />
         <Reviews />
         <GuestStories />
+        <HomeFaq />
         <BookingPlatforms />
         <CtaBand />
       </main>

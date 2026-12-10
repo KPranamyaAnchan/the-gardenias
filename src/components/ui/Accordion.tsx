@@ -14,7 +14,7 @@ export function Accordion({ items, cards = false }: { items: { q: string; a: str
         return (
           <div
             key={it.q}
-            className={cards ? `fade px-5 sm:px-7 ${on ? "bg-gd-tint/40" : "bg-gd-sand"}` : "border-b border-gd-tint"}
+            className={cards ? `fade px-5 sm:px-7 ${on ? "bg-gd-bg ring-1 ring-gd-tint ring-inset" : "bg-gd-sand"}` : "border-b border-gd-tint"}
             style={cards ? { transitionDelay: `${i * 60}ms` } : undefined}
           >
             <button

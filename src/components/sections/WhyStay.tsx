@@ -1,73 +1,51 @@
+import type { ReactNode } from "react";
 import { whyItems } from "@/content/site";
 import { Eyebrow } from "@/components/ui/Typography";
 import { Photo } from "@/components/ui/Photo";
-import { Section, SectionHead, sectionTitle } from "@/components/ui/Section";
+import { Section, sectionTitle } from "@/components/ui/Section";
 import { gridDelay } from "@/lib/stagger";
 
-type Item = (typeof whyItems)[number];
+const icon = (d: ReactNode) => (
+  <svg viewBox="0 0 24 24" className="size-[22px] fill-none stroke-current [stroke-width:1.3]" aria-hidden="true">
+    {d}
+  </svg>
+);
 
-/** Soft rounded card with a pale gradient, as in the reference layout. */
-const card =
-  "fade flex rounded-[22px] bg-linear-to-br from-[#fffaf7] to-gd-sand p-2 shadow-[0_1px_0_rgba(104,75,59,.04)] [transition:opacity_.9s_ease,transform_.9s_ease,translate_.5s_ease,box-shadow_.5s_ease] hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(104,75,59,.12)]";
+/** One icon per card, in whyItems order. */
+const icons = [
+  icon(<path d="M4 11l8-6.5 8 6.5M6 9.5V20h12V9.5M10 20v-5h4v5" />),
+  icon(<path d="M12 21v-8M12 13c0-4 3-7 7-7 0 4-3 7-7 7zM12 16c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z" />),
+  icon(<path d="M12 3v2M8.5 10a3.5 3.5 0 0 1 7 0M7 10h10v3H7zM5 13h14v7H5zM10 20v-4h4v4M3 20h18" />),
+  icon(<path d="M4 10h13v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6v-3zM17 11h1.5a2 2 0 0 1 0 4H17M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3" />),
+];
 
-function CardText({ item, className = "" }: { item: Item; className?: string }) {
-  return (
-    <div className={`flex flex-col items-center gap-2 px-5 py-6 text-center ${className}`}>
-      <h3 className="text-[20px]">{item.title}</h3>
-      <p className="max-w-[34ch] text-[16px] text-gd-muted">{item.text}</p>
-    </div>
-  );
-}
-
-function CardPhoto({ item, className = "" }: { item: Item; className?: string }) {
-  return (
-    <Photo
-      src={item.image.src}
-      alt={item.image.alt}
-      sizes="(min-width: 1000px) 560px, 100vw"
-      className={`overflow-hidden rounded-[16px] bg-gd-tint ${className}`}
-    />
-  );
-}
-
-/**
- * Bento layout on desktop: tall card left, wide card top right, two cards
- * below it (text-first, then photo-first). Stacks photo-over-text on mobile.
- */
+/** Why stay with us: a dark band of photo cards, each with an icon badge. */
 export function WhyStay() {
-  const [tall, wide, left, right] = whyItems;
   return (
-    <Section>
+    <Section className="bg-gd-espresso text-gd-bg">
       <div className="wrap">
-        <SectionHead centered>
-          <Eyebrow fade>Why stay with us</Eyebrow>
-          <h2 className={`fade ${sectionTitle}`}>Small, private, looked after</h2>
-        </SectionHead>
+        <div className="mb-10 flex flex-col items-center gap-3.5 text-center desk:mb-14">
+          <Eyebrow tone="tint" fade>
+            Why stay with us
+          </Eyebrow>
+          <h2 className={`fade text-gd-bg ${sectionTitle}`}>Small, private, looked after</h2>
+        </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 desk:grid-cols-3">
-          {/* Tall: photo on top, text below */}
-          <div className={`${card} flex-col desk:row-span-2`} style={gridDelay(0)}>
-            <CardPhoto item={tall} className="aspect-[4/3] desk:aspect-auto desk:min-h-[320px] desk:flex-1" />
-            <CardText item={tall} />
-          </div>
-
-          {/* Wide: photo left, text right */}
-          <div className={`${card} flex-col desk:col-span-2 desk:flex-row`} style={gridDelay(1)}>
-            <CardPhoto item={wide} className="aspect-[4/3] desk:aspect-[2/1] desk:w-[58%] desk:shrink-0" />
-            <CardText item={wide} className="justify-center desk:flex-1" />
-          </div>
-
-          {/* Small: text on top, photo below (photo first on mobile) */}
-          <div className={`${card} flex-col-reverse desk:flex-col`} style={gridDelay(2)}>
-            <CardText item={left} />
-            <CardPhoto item={left} className="aspect-[4/3] desk:aspect-auto desk:min-h-[200px] desk:flex-1" />
-          </div>
-
-          {/* Small: photo on top, text below */}
-          <div className={`${card} flex-col`} style={gridDelay(3)}>
-            <CardPhoto item={right} className="aspect-[4/3] desk:aspect-auto desk:min-h-[200px] desk:flex-1" />
-            <CardText item={right} />
-          </div>
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 desk:gap-6">
+          {whyItems.map((it, i) => (
+            <div key={it.title} className="fade group flex flex-col bg-gd-bg text-gd-text" style={gridDelay(i)}>
+              <div className="relative">
+                <Photo src={it.image.src} alt={it.image.alt} sizes="(min-width: 640px) 50vw, 100vw" className="aspect-[16/9] overflow-hidden bg-gd-tint" />
+                <span className="absolute bottom-0 left-1/2 z-[2] grid size-14 -translate-x-1/2 translate-y-1/2 place-items-center rounded-full border border-gd-tint bg-gd-bg text-gd-caramel transition-transform duration-500 group-hover:-translate-y-[40%]">
+                  {icons[i % icons.length]}
+                </span>
+              </div>
+              <div className="flex flex-col items-center gap-2 px-6 pt-11 pb-8 text-center">
+                <h3 className="text-[clamp(20px,2vw,24px)]">{it.title}</h3>
+                <p className="max-w-[36ch] text-[15px] text-gd-muted">{it.text}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </Section>
