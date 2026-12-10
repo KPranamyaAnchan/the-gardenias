@@ -6,7 +6,9 @@ import { Footer } from "@/components/sections/Footer";
 import { Navbar } from "@/components/sections/Navbar";
 import { WhatsAppFloat } from "@/components/sections/WhatsAppFloat";
 import { Photo, hasPublicFile } from "@/components/ui/Photo";
+import { CountUp } from "@/components/ui/CountUp";
 import { Eyebrow } from "@/components/ui/Typography";
+import { CtaBand } from "@/components/sections/CtaBand";
 import { goldenTemple, stays } from "@/content/site";
 import { withBasePath } from "@/lib/basePath";
 
@@ -14,6 +16,13 @@ export const metadata: Metadata = {
   title: "All stays · The Gardenias, Amritsar",
   description: "Private homes across Amritsar, each with its own garden. Find every Gardenias stay on the map.",
 };
+
+/** How many homes of each kind, for the figures beside the heading. */
+const kinds = [
+  { label: "Villas", types: ["Villa"] },
+  { label: "Farmstay", types: ["Farmstay"] },
+  { label: "Cottage & apartment", types: ["Cottage", "Apartment"] },
+].map((k) => ({ label: k.label, value: String(stays.filter((s) => k.types.includes(s.type)).length) }));
 
 export default function StaysPage() {
   const items: StayCardData[] = stays.map((s) => {
@@ -51,16 +60,29 @@ export default function StaysPage() {
         items={items}
         landmark={goldenTemple}
         head={
-          <div className="flex flex-col gap-3.5">
-            <Eyebrow fade>Stays · Amritsar</Eyebrow>
-            <h1 className="fade text-[clamp(32px,4.6vw,52px)]">All properties</h1>
-            <p className="fade max-w-[46ch] text-[16px] text-gd-muted">
-              Five private homes across Amritsar, each with its own garden. Hover a home to find it on
-              the map.
-            </p>
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-3.5">
+              <Eyebrow fade>Our stays · Amritsar</Eyebrow>
+              <h1 className="fade text-[clamp(32px,4.2vw,50px)] leading-[1.08]">All properties</h1>
+              <p className="fade max-w-[46ch] text-[16px] text-gd-muted">
+                Five private homes across Amritsar, each with its own garden. Hover a home to find it on
+                the map.
+              </p>
+            </div>
+            <dl className="fade flex gap-6 sm:gap-8">
+              {kinds.map((k) => (
+                <div key={k.label} className="flex flex-col items-start gap-1 sm:items-center sm:text-center">
+                  <dd className="font-display text-[clamp(30px,3vw,40px)] leading-none text-gd-caramel">
+                    <CountUp value={k.value} />
+                  </dd>
+                  <dt className="order-2 max-w-[11ch] text-[11px] leading-[1.35] tracking-[.18em] uppercase text-gd-muted">{k.label}</dt>
+                </div>
+              ))}
+            </dl>
           </div>
         }
       />
+      <CtaBand />
       <Footer />
       <WhatsAppFloat />
       <FadeController />

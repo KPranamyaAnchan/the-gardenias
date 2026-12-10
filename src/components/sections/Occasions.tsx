@@ -5,7 +5,7 @@ import { VideoRow } from "@/components/ui/VideoRow";
 
 export function Occasions() {
   return (
-    <Section className="pt-0">
+    <Section className="pt-14 sm:pt-0">
       <div className="wrap">
         <div className="mb-8 flex flex-col items-center gap-4 text-center">
           <Eyebrow fade>Made for</Eyebrow>

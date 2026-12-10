@@ -7,12 +7,11 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { Footer } from "@/components/sections/Footer";
 import { Navbar } from "@/components/sections/Navbar";
 import { WhatsAppFloat } from "@/components/sections/WhatsAppFloat";
-import { AmenityShowcase } from "@/components/stay/AmenityShowcase";
 import { BookingCard } from "@/components/stay/BookingCard";
-import { StayCarousel } from "@/components/stay/StayCarousel";
+import { StayGallery } from "@/components/stay/StayGallery";
+import { StayPrice, StaySpecs, viewBtn } from "@/components/stays/StaySpecs";
 import { Accordion } from "@/components/ui/Accordion";
 import { CountUp } from "@/components/ui/CountUp";
-import { PageHero } from "@/components/ui/PageHero";
 import { Photo, hasPublicFile } from "@/components/ui/Photo";
 import { PinsMap } from "@/components/ui/PinsMap";
 import { Section, SectionHead, sectionTitle } from "@/components/ui/Section";
@@ -47,13 +46,6 @@ function km(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
   return 2 * 6371 * Math.asin(Math.sqrt(x));
 }
 
-const arrowLink = "group inline-flex items-center gap-3 text-[12px] tracking-[.22em] uppercase text-gd-espresso";
-const arrow = (
-  <svg viewBox="0 0 24 24" className="size-[18px] fill-none stroke-current transition-transform duration-300 [stroke-width:1.2] group-hover:translate-x-1.5" aria-hidden="true">
-    <path d="M4 12h16M14 6l6 6-6 6" />
-  </svg>
-);
-
 export default async function StayPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const stay = stays.find((s) => s.slug === slug);
@@ -77,56 +69,84 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
   });
   // The lead line already shows the tagline; skip it if the description opens with it.
   const body = stay.description.startsWith(stay.tagline) ? stay.description.slice(stay.tagline.length).trim() : stay.description;
-  const review = reviews.find((r) => r.place.toLowerCase().startsWith(stay.name.split(" ")[0].toLowerCase()));
+  const aboutThis = (r: (typeof reviews)[number]) => r.place.toLowerCase().startsWith(stay.name.split(" ")[0].toLowerCase());
+  const review = reviews.find(aboutThis);
   // This stay's own listings, with each platform's logo.
   const listings = (stay.listings ?? []).flatMap((l) => {
     const p = bookingPlatforms.find((b) => b.name === l.platform);
     return p ? [{ name: p.name, logo: p.logo, url: l.url }] : [];
   });
-  const others = stays.filter((s) => s.slug !== stay.slug).slice(0, 3);
-  const stats = [
-    { label: "Sleeps", value: `${stay.sleeps} guests` },
-    { label: "Bedrooms", value: String(stay.bedrooms) },
-    { label: "Bathrooms", value: String(stay.baths) },
-    { label: "From / night", value: fmt(stay.price) },
-  ];
+  // Reviews written about this stay first, then the rest.
+  const stayReviews = [
+    ...reviews.filter(aboutThis),
+    ...reviews.filter((r) => !aboutThis(r)),
+  ].slice(0, 3);
+  const otherStays = stays.filter((s) => s.slug !== stay.slug);
 
   return (
     <>
-      <Navbar />
+      <Navbar solid />
       <main>
-        <PageHero
-          image={{ src: heroSrc, alt: heroSrc === stay.image.src ? stay.image.alt : stay.name }}
-          top={
-            <div className="flex flex-wrap gap-2.5 text-[12px] tracking-[.24em] uppercase text-gd-sand">
-              <a href={withBasePath(allStaysHref)} className="text-gd-sand hover:text-gd-bg">
-                Stays
-              </a>
-              <span>/</span>
-              <span>
-                {stay.type} · {stay.area}
-              </span>
+        {/* Photos beside the essentials */}
+        <section className="pt-[100px] pb-[clamp(56px,7vw,96px)] desk:pt-[124px]">
+          <div className="wrap grid gap-10 desk:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] desk:items-center desk:gap-16">
+            <div className="fade" style={heroDelay(0)}>
+              {photos.length > 0 ? (
+                <StayGallery photos={photos} />
+              ) : (
+                <Photo src={heroSrc} alt={stay.image.alt} preload sizes="(min-width: 1000px) 700px, 100vw" className="aspect-[4/3] overflow-hidden rounded-[14px]" />
+              )}
             </div>
-          }
-          title={stay.name}
-        >
-          <p className="fade max-w-[44ch] text-[16px] text-gd-sand" style={heroDelay(2)}>
-            {stay.tagline}
-          </p>
-          <div className="fade mt-4 grid grid-cols-2 border-t border-white/30 sm:grid-cols-4" style={heroDelay(3)}>
-            {stats.map((s) => (
-              <div key={s.label} className="flex flex-col gap-0.5 py-4">
-                <span className="text-[11px] tracking-[.26em] uppercase text-gd-tint">{s.label}</span>
-                <b className="font-display text-[clamp(20px,2.2vw,24px)] leading-[1.1] font-normal text-gd-bg">
-                  <CountUp value={s.value} />
-                </b>
+            <div className="flex flex-col gap-5">
+              <div className="fade flex flex-wrap gap-2.5 text-[12px] tracking-[.24em] uppercase text-gd-muted" style={heroDelay(1)}>
+                <a href={withBasePath(allStaysHref)} className="text-gd-muted hover:text-gd-espresso">
+                  Stays
+                </a>
+                <span>/</span>
+                <span>
+                  {stay.type} · {stay.area}
+                </span>
               </div>
-            ))}
+              <h1 className="fade font-display text-[clamp(36px,4.4vw,54px)] leading-[1.05] text-gd-espresso" style={heroDelay(1)}>
+                {stay.name}
+              </h1>
+              <p className="fade font-display text-[clamp(18px,1.8vw,21px)] leading-[1.35] text-gd-espresso" style={heroDelay(2)}>
+                {stay.tagline}
+              </p>
+              <p className="fade max-w-[56ch] text-[16px] text-gd-muted" style={heroDelay(2)}>
+                {body}
+              </p>
+              <div className="fade" style={heroDelay(3)}>
+                <StaySpecs sleeps={stay.sleeps} bedrooms={stay.bedrooms} baths={stay.baths} className="border-y border-gd-tint py-4 !text-[15px] text-gd-text" />
+              </div>
+              <div className="fade flex flex-wrap items-center justify-between gap-4" style={heroDelay(4)}>
+                <span className="font-display text-[clamp(26px,2.6vw,32px)] text-gd-espresso">
+                  <CountUp value={fmt(stay.price)} />
+                  <small className="font-body text-[14px] text-gd-muted"> / night</small>
+                </span>
+                <a
+                  href="#book"
+                  className="inline-flex min-h-12 items-center rounded-[8px] bg-gd-espresso px-7 text-[12px] tracking-[.22em] uppercase text-gd-bg transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:text-gd-bg hover:shadow-[0_8px_20px_rgba(0,0,0,.15)]"
+                >
+                  Book now
+                </a>
+              </div>
+              {listings.length > 0 && (
+                <p className="fade flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-gd-muted" style={heroDelay(5)}>
+                  Also on
+                  {listings.map((l) => (
+                    <a key={l.name} href={l.url} target="_blank" rel="noopener noreferrer" className="text-gd-espresso underline decoration-gd-tint underline-offset-4 hover:decoration-gd-espresso">
+                      {l.name}
+                    </a>
+                  ))}
+                </p>
+              )}
+            </div>
           </div>
-        </PageHero>
+        </section>
 
-        {/* Overview + enquiry */}
-        <Section>
+        {/* About the house + enquiry */}
+        <Section className="bg-gd-sand">
           <div className="wrap grid gap-14 desk:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] desk:items-start desk:gap-24">
             <div className="flex flex-col gap-6">
               <Eyebrow fade>About the {stay.type === "Apartment" ? "apartment" : "house"}</Eyebrow>
@@ -138,11 +158,11 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
                       {p}
                     </p>
                   ))}
-                  <dl className="mt-4 grid grid-cols-2 gap-y-6 border-t border-gd-tint pt-7 sm:grid-cols-4">
+                  <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                     {story.facts.map((f, i) => (
-                      <div key={f.label} className="fade flex flex-col gap-1.5 pr-4" style={gridDelay(i)}>
-                        <dt className="order-2 text-[11px] leading-[1.4] tracking-[.22em] uppercase text-gd-muted">{f.label}</dt>
-                        <dd className="order-1 font-display text-[clamp(34px,3.6vw,44px)] leading-none text-gd-caramel">
+                      <div key={f.label} className="fade flex flex-col gap-2 rounded-[12px] bg-gd-bg p-4" style={gridDelay(i)}>
+                        <dt className="order-2 text-[11px] leading-[1.4] tracking-[.2em] uppercase text-gd-muted">{f.label}</dt>
+                        <dd className="order-1 font-display text-[clamp(30px,3.2vw,40px)] leading-none text-gd-caramel">
                           <CountUp value={f.value} />
                         </dd>
                       </div>
@@ -157,33 +177,49 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
                 </>
               )}
             </div>
-            <BookingCard
-              stayName={stay.name}
-              price={stay.price}
-              maxGuests={Math.max(stay.sleeps, 2)}
-              whatsappNumber={contact.whatsappNumber}
-              phoneHref={contact.phoneHref}
-            />
+            <div id="book" className="scroll-mt-28">
+              <BookingCard
+                stayName={stay.name}
+                price={stay.price}
+                maxGuests={Math.max(stay.sleeps, 2)}
+                whatsappNumber={contact.whatsappNumber}
+                phoneHref={contact.phoneHref}
+              />
+            </div>
           </div>
         </Section>
 
-        {/* Photos */}
-        {photos.length > 0 && (
-          <Section className="!pt-0">
-            <div className="wrap">
-              <div className="mb-4 flex flex-col items-center gap-3.5 text-center desk:mb-6">
-                <Eyebrow fade>Gallery</Eyebrow>
-                <h2 className={`fade ${sectionTitle}`}>Every corner of {stay.name}</h2>
-              </div>
-              <StayCarousel photos={photos} />
+        {/* Included details: cards on a dark band */}
+        <Section className="bg-gd-espresso text-gd-bg">
+          <div className="wrap">
+            <div className="mb-12 flex flex-col items-center gap-3 text-center desk:mb-14">
+              <Eyebrow tone="tint" fade>
+                Included details
+              </Eyebrow>
+              <h2 className={`fade text-gd-bg ${sectionTitle}`}>Every comfort, considered</h2>
+              <p className="fade max-w-[52ch] text-[16px] text-gd-tint">Everything {stay.name} keeps ready for you, from the moment you arrive.</p>
             </div>
-          </Section>
-        )}
+            <div className="grid gap-5 sm:grid-cols-2 desk:grid-cols-3 desk:gap-6">
+              {amenityItems.map((a, i) => (
+                <div key={a.label} className="fade" style={gridDelay(i % 3)}>
+                  <div className="flex h-full flex-col gap-4 rounded-[14px] bg-gd-bg p-3 pb-6 text-gd-text">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={a.image} alt="" loading="lazy" className="aspect-[16/10] w-full rounded-[10px] object-cover" />
+                    <div className="flex flex-col gap-2 px-3">
+                      <h3 className="text-[20px] text-gd-espresso">{a.label}</h3>
+                      {a.note && <p className="text-[15px] text-gd-muted">{a.note}</p>}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Section>
 
         {story && (
           <>
             {/* What makes it different */}
-            <Section className="bg-gd-sand">
+            <Section>
               <div className="wrap">
                 <div className="mb-10 grid gap-4 desk:mb-14 desk:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] desk:items-end desk:gap-24">
                   <div className="flex flex-col gap-3">
@@ -195,17 +231,17 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
                     to return.
                   </p>
                 </div>
-                <ol className="grid gap-10 desk:grid-cols-3 desk:gap-0">
+                <ol className="grid gap-5 desk:grid-cols-3 desk:gap-6">
                   {story.details.map((d, i) => (
-                    <li
-                      key={d.title}
-                      className="fade flex flex-col gap-4 border-t border-gd-tint pt-6 desk:border-t-0 desk:border-l desk:px-10 desk:pt-0 desk:first:border-l-0 desk:first:pl-0"
-                      style={gridDelay(i)}
-                    >
-                      <span className="font-display text-[15px] tracking-[.18em] text-gd-caramel">{String(i + 1).padStart(2, "0")}</span>
-                      <h3 className="text-[clamp(22px,2.2vw,26px)] leading-[1.15]">{d.title}</h3>
-                      <p className="text-[15px] text-gd-muted">{d.text}</p>
-                      <span className="mt-auto pt-2 text-[11px] tracking-[.22em] uppercase text-gd-espresso">{d.tag}</span>
+                    <li key={d.title} className="fade" style={gridDelay(i)}>
+                      <div className="flex h-full flex-col gap-4 rounded-[14px] bg-gd-sand p-7 desk:p-8">
+                        <span className="grid size-11 place-items-center rounded-[12px] bg-gd-espresso font-display text-[15px] text-gd-bg">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <h3 className="text-[clamp(22px,2.2vw,26px)] leading-[1.15]">{d.title}</h3>
+                        <p className="text-[15px] text-gd-muted">{d.text}</p>
+                        <span className="mt-auto pt-2 text-[11px] tracking-[.22em] uppercase text-gd-espresso">{d.tag}</span>
+                      </div>
                     </li>
                   ))}
                 </ol>
@@ -213,7 +249,7 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
             </Section>
 
             {/* Who it's for */}
-            <Section>
+            <Section className="!pt-0">
               <div className="wrap">
                 <div className="mb-10 flex flex-col items-center gap-3.5 text-center desk:mb-12">
                   <Eyebrow fade>Who it’s for</Eyebrow>
@@ -237,26 +273,15 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
           </>
         )}
 
-        {/* What's included */}
-        <Section className="bg-gd-sand">
-          <div className="wrap">
-            <div className="mb-8 flex flex-col gap-3 desk:mb-10">
-              <Eyebrow fade>Included details</Eyebrow>
-              <h2 className={`fade ${sectionTitle}`}>Every comfort, considered</h2>
-            </div>
-            <AmenityShowcase items={amenityItems} />
-          </div>
-        </Section>
-
         {/* Location */}
-        <Section>
+        <Section className="bg-gd-sand">
           <div className="wrap">
             <SectionHead>
               <Eyebrow fade>Location · {stay.area}</Eyebrow>
               <h2 className={`fade ${sectionTitle}`}>Where you’ll be</h2>
             </SectionHead>
             <div className="grid gap-10 desk:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] desk:items-center desk:gap-18">
-              <div className="fade aspect-[4/3] overflow-hidden rounded-[14px] bg-gd-sand">
+              <div className="fade aspect-[4/3] overflow-hidden rounded-[14px] bg-gd-bg">
                 <PinsMap pins={[stayPin(stay)]} landmark={goldenTemple} zoom={13} />
               </div>
               <div>
@@ -274,69 +299,84 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
           </div>
         </Section>
 
-        {/* Guest review */}
-        {review && (
-          <Section className="bg-gd-sand text-center">
-            <div className="wrap flex max-w-[900px] flex-col items-center gap-7">
-              <span className="fade h-[.4em] font-display text-[80px] leading-[.5] text-gd-caramel" aria-hidden="true">
-                “
-              </span>
-              <blockquote className="fade max-w-[40ch] font-body text-[clamp(17px,1.6vw,19px)] font-light leading-[1.6] text-gd-espresso">
-                {review.quote}
-              </blockquote>
-              <cite className="fade flex flex-col items-center gap-1 not-italic">
-                <b className="font-body text-[16px] font-normal text-gd-text">{review.name}</b>
-                <span className="text-[12px] tracking-[.24em] uppercase text-gd-muted">{review.place}</span>
-              </cite>
+        {/* Guest reviews */}
+        <Section>
+          <div className="wrap">
+            <div className="mb-12 flex flex-col items-center gap-3 text-center desk:mb-14">
+              <Eyebrow fade>Guest review</Eyebrow>
+              <h2 className={`fade ${sectionTitle}`}>What guests say</h2>
+              <p className="fade max-w-[52ch] text-[16px] text-gd-muted">Words from guests who stayed with us at {review ? stay.name : "The Gardenias"} and across our homes.</p>
             </div>
-          </Section>
-        )}
+            <div className="grid gap-5 desk:grid-cols-3 desk:gap-6">
+              {stayReviews.map((r, i) => (
+                <figure key={r.name + i} className="fade" style={gridDelay(i)}>
+                  <div className="flex h-full flex-col gap-5 rounded-[14px] bg-gd-sand p-7">
+                    <blockquote className="text-[16px] leading-[1.65] text-gd-text">“{r.quote}”</blockquote>
+                    <figcaption className="mt-auto flex flex-col gap-1 border-t border-gd-tint pt-4">
+                      <span className="flex gap-0.5 pb-1 text-gd-caramel" aria-label="Rated 5 out of 5">
+                        {Array.from({ length: 5 }, (_, s) => (
+                          <svg key={s} viewBox="0 0 24 24" className="size-[15px] fill-current" aria-hidden="true">
+                            <path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" />
+                          </svg>
+                        ))}
+                      </span>
+                      <span className="font-display text-[18px] text-gd-espresso">{r.name}</span>
+                      <span className="text-[11px] tracking-[.22em] uppercase text-gd-muted">{r.place}</span>
+                    </figcaption>
+                  </div>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </Section>
 
         {/* Good to know */}
-        <Section>
+        <Section className="bg-gd-sand">
           <div className="wrap grid gap-10 desk:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] desk:gap-24">
             <SectionHead>
               <Eyebrow fade>Before you arrive</Eyebrow>
               <h2 className={`fade ${sectionTitle}`}>Good to know</h2>
             </SectionHead>
-            <Accordion items={stay.policies ?? stayPolicies} />
+            <Accordion cards items={stay.policies ?? stayPolicies} />
           </div>
         </Section>
 
-        {/* Other stays */}
-        <Section className="bg-gd-sand">
+        {/* More to explore */}
+        <Section>
           <div className="wrap">
-            <div className="mb-8 flex flex-col gap-4 desk:flex-row desk:items-end desk:justify-between">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div className="flex flex-col gap-3">
                 <Eyebrow fade>Also in bloom</Eyebrow>
-                <h2 className={`fade ${sectionTitle}`}>Other stays</h2>
+                <h2 className={`fade ${sectionTitle}`}>More to explore</h2>
               </div>
-              <a href={withBasePath(allStaysHref)} className={`fade ${arrowLink}`}>
-                All stays on the map
-                {arrow}
+              <a
+                href={withBasePath(allStaysHref)}
+                className="fade inline-flex min-h-11 items-center rounded-[8px] bg-gd-espresso px-5 text-[11px] tracking-[.2em] uppercase text-gd-bg hover:text-gd-bg"
+              >
+                All stays
               </a>
             </div>
-            <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-3">
-              {others.map((o, i) => (
-                <a key={o.slug} href={withBasePath(stayHref(o.slug))} className="fade group flex flex-col gap-4 text-inherit hover:text-inherit" style={gridDelay(i)}>
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-gd-bg">
-                    <Photo src={o.image.src} alt={o.image.alt} sizes="(min-width: 640px) 33vw, 100vw" className="absolute inset-0" />
-                    <span className="absolute top-3.5 left-3.5 z-[2] bg-gd-bg px-2.5 py-1.5 text-[10px] leading-[1.2] tracking-[.22em] uppercase text-gd-espresso">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 desk:grid-cols-4">
+              {otherStays.map((o, i) => (
+                <a
+                  key={o.slug}
+                  href={withBasePath(stayHref(o.slug))}
+                  className="fade group flex flex-col gap-4 rounded-[14px] bg-gd-sand p-3 text-inherit transition-shadow duration-500 hover:text-inherit hover:shadow-[0_18px_40px_-22px_rgba(0,0,0,.35)]"
+                  style={gridDelay(i)}
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-gd-bg">
+                    <Photo src={o.image.src} alt={o.image.alt} sizes="(min-width: 1000px) 25vw, (min-width: 640px) 50vw, 100vw" className="absolute inset-0" />
+                    <span className="absolute top-3 left-3 z-[2] rounded-[6px] bg-gd-bg px-2.5 py-1.5 text-[10px] leading-[1.2] tracking-[.22em] uppercase text-gd-espresso">
                       {o.type}
                     </span>
                   </div>
-                  <div className="flex flex-col gap-1">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                      <h3 className="text-[20px]">{o.name}</h3>
-                      <span className="font-display text-[16px] text-gd-text">
-                        {fmt(o.price)}
-                        <small className="font-body text-[11px] text-gd-muted"> / night</small>
-                      </span>
+                  <div className="flex flex-1 flex-col gap-3 px-2 pb-2">
+                    <h3 className="text-[20px]">{o.name}</h3>
+                    <StaySpecs sleeps={o.sleeps} bedrooms={o.bedrooms} baths={o.baths} className="!text-[13px]" />
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-gd-tint pt-4">
+                      <StayPrice price={o.price} className="!text-[18px]" />
+                      <span className={viewBtn}>View</span>
                     </div>
-                    <div className="text-[11px] tracking-[.22em] uppercase text-gd-muted">{o.area} · Amritsar</div>
-                    <span className="relative mt-2.5 block h-px bg-gd-tint">
-                      <span className="absolute inset-0 origin-left scale-x-0 bg-gd-espresso transition-transform duration-700 group-hover:scale-x-100" />
-                    </span>
                   </div>
                 </a>
               ))}

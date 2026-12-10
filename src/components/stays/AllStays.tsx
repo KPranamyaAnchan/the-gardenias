@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { StaysMap } from "./StaysMap";
+import { StayPrice, StaySpecs, specIcons, viewBtn } from "./StaySpecs";
 
 export type StayCardData = {
   slug: string;
@@ -27,7 +28,6 @@ const FILTERS = [
 ] as const;
 
 export const formatPrice = (n: number) => `₹${n.toLocaleString("en-IN")}`;
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 /** List + filters + map for the All stays page. */
 export function AllStays({
@@ -69,7 +69,7 @@ export function AllStays({
               type="button"
               aria-pressed={filter === i}
               onClick={() => setFilter(i)}
-              className={`min-h-10 border px-[18px] text-[11px] tracking-[.2em] uppercase font-normal transition-colors duration-300 ${
+              className={`min-h-10 rounded-full border px-[18px] text-[11px] tracking-[.2em] uppercase font-normal transition-colors duration-300 ${
                 filter === i
                   ? "border-gd-espresso bg-gd-espresso text-gd-bg"
                   : "border-gd-tint text-gd-muted hover:border-gd-espresso hover:text-gd-espresso"
@@ -80,7 +80,7 @@ export function AllStays({
           ))}
         </div>
 
-        <div className="grid grid-cols-1 gap-x-6 gap-y-11 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           {items.map((s, i) => (
             <StayCard
               key={s.slug}
@@ -114,7 +114,7 @@ export function AllStays({
       <button
         type="button"
         onClick={() => setMapOpen((o) => !o)}
-        className="fixed bottom-[22px] left-1/2 z-[55] flex min-h-12 -translate-x-1/2 items-center gap-2.5 bg-gd-espresso px-6 text-[11px] tracking-[.24em] uppercase font-normal text-gd-bg shadow-[0_10px_30px_rgba(0,0,0,.25)] desk:hidden"
+        className="fixed bottom-[22px] left-1/2 z-[55] flex min-h-12 -translate-x-1/2 items-center rounded-full gap-2.5 bg-gd-espresso px-6 text-[11px] tracking-[.24em] uppercase font-normal text-gd-bg shadow-[0_10px_30px_rgba(0,0,0,.25)] desk:hidden"
       >
         <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
           <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" />
@@ -161,10 +161,10 @@ function StayCard({
       id={stay.slug}
       onMouseEnter={enter}
       onMouseLeave={leave}
-      className={`group fade relative scroll-mt-28 flex-col gap-4 ${hidden ? "hidden" : "flex animate-[cardIn_.8s_cubic-bezier(.22,1,.36,1)_both]"}`}
+      className={`group fade relative scroll-mt-28 flex-col gap-4 rounded-[14px] bg-gd-sand p-3 transition-shadow duration-500 hover:shadow-[0_18px_40px_-22px_rgba(0,0,0,.35)] ${highlighted ? "shadow-[0_18px_40px_-22px_rgba(0,0,0,.35)]" : ""} ${hidden ? "hidden" : "flex animate-[cardIn_.8s_cubic-bezier(.22,1,.36,1)_both]"}`}
       style={{ transitionDelay: `${(index % 4) * 110}ms` }}
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-gd-sand">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-gd-tint">
         <div
           className={`absolute inset-0 transition-transform duration-[1400ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105 ${
             highlighted ? "scale-105" : ""
@@ -179,7 +179,7 @@ function StayCard({
             </div>
           ))}
         </div>
-        <span className="absolute top-3.5 left-3.5 z-[2] bg-gd-bg px-2.5 py-1.5 text-[10px] leading-[1.2] tracking-[.22em] uppercase font-normal text-gd-espresso">
+        <span className="absolute top-3.5 left-3.5 z-[2] rounded-[6px] bg-gd-bg px-2.5 py-1.5 text-[10px] leading-[1.2] tracking-[.22em] uppercase font-normal text-gd-espresso">
           {stay.type}
         </span>
         {n > 1 && (
@@ -196,32 +196,24 @@ function StayCard({
         )}
       </div>
 
-      <div className="flex flex-col gap-1">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <h2 className="text-[20px] whitespace-nowrap">
+      <div className="flex flex-1 flex-col gap-3 px-2 pb-2">
+        <div className="flex flex-col gap-1">
+          <span className="flex items-center gap-1.5 text-[11px] tracking-[.22em] uppercase text-gd-muted">
+            {specIcons.pin}
+            {stay.area} · Amritsar
+          </span>
+          <h2 className="text-[22px]">
             {/* Stretched link: the whole card opens the stay page. */}
             <a href={`${stay.slug}/`} className="text-inherit after:absolute after:inset-0 after:z-[3] hover:text-inherit">
               {stay.name}
             </a>
           </h2>
-          <span className="font-display text-[16px] whitespace-nowrap text-gd-text">
-            {formatPrice(stay.price)}
-            <small className="font-body text-[11px] text-gd-muted"> / night</small>
-          </span>
         </div>
-        <div className="text-[11px] tracking-[.22em] uppercase font-normal text-gd-muted">
-          {stay.area} · Amritsar
+        <StaySpecs sleeps={stay.sleeps} bedrooms={stay.bedrooms} baths={stay.baths} />
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-gd-tint pt-4">
+          <StayPrice price={stay.price} />
+          <span className={viewBtn}>View details</span>
         </div>
-        <div className="text-[14px] text-gd-muted">
-          Sleeps {stay.sleeps} · {plural(stay.bedrooms, "bedroom")} · {plural(stay.baths, "bath")}
-        </div>
-        <span className="relative mt-2.5 block h-px bg-gd-tint">
-          <span
-            className={`absolute inset-0 origin-left bg-gd-espresso transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-x-100 ${
-              highlighted ? "scale-x-100" : "scale-x-0"
-            }`}
-          />
-        </span>
       </div>
     </article>
   );

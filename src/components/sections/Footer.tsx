@@ -12,7 +12,7 @@ export function Footer() {
   return (
     <footer id="contact" className="bg-gd-espresso pt-[42px] pb-[21px] text-gd-sand">
       <div className="wrap">
-        <div className="grid grid-cols-2 gap-9 sm:grid-cols-[1.4fr_1fr_1fr] desk:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
+        <div className="grid grid-cols-2 gap-9 sm:grid-cols-[1.4fr_1fr_1fr_1.2fr] desk:grid-cols-[2fr_1fr_1fr_1.2fr]">
           <div className="col-span-2 sm:col-span-1">
             <Logo className="w-40 text-gd-bg" />
             <p className="mt-2.5 max-w-[32ch] text-[16px]">{footer.tagline}</p>
@@ -44,16 +44,19 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className={heading}>Visit</h4>
-            <ul className={list}>
-              {footer.address.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
             <h4 className={heading}>Contact</h4>
             <ul className={list}>
+              <li>
+                <a
+                  href={contact.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Instagram ${contact.instagram}`}
+                  className={`${link} inline-flex pb-1`}
+                >
+                  <InstagramIcon className="size-[22px]" />
+                </a>
+              </li>
               <li>
                 <a href={`tel:${contact.phoneHref}`} className={link}>
                   {contact.phoneDisplay}
@@ -62,17 +65,6 @@ export function Footer() {
               <li>
                 <a href={`mailto:${contact.email}`} className={link}>
                   {contact.email}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={contact.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Instagram ${contact.instagram}`}
-                  className={`${link} inline-flex pt-1`}
-                >
-                  <InstagramIcon className="size-[22px]" />
                 </a>
               </li>
             </ul>
