@@ -202,9 +202,17 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
             <div className="grid gap-5 sm:grid-cols-2 desk:grid-cols-3 desk:gap-6">
               {amenityItems.map((a, i) => (
                 <div key={a.label} className="fade" style={gridDelay(i % 3)}>
-                  <div className="flex h-full flex-col gap-4 rounded-[14px] bg-gd-bg p-3 pb-6 text-gd-text">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={a.image} alt="" loading="lazy" className="aspect-[16/10] w-full rounded-[10px] object-cover" />
+                  <div className="group flex h-full flex-col gap-4 rounded-[14px] bg-gd-bg p-3 pb-6 text-gd-text">
+                    {/* Photo grows gently inside its frame when the card is hovered */}
+                    <div className="aspect-[16/10] overflow-hidden rounded-[10px]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={a.image}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110"
+                      />
+                    </div>
                     <div className="flex flex-col gap-2 px-3">
                       <h3 className="text-[20px] text-gd-espresso">{a.label}</h3>
                       {a.note && <p className="text-[15px] text-gd-muted">{a.note}</p>}
