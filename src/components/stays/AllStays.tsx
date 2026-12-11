@@ -157,12 +157,18 @@ function StayCard({
   }, []);
 
   return (
+    // The fade-in sits on a wrapper whose class never changes: the fade controller adds
+    // its "in" class to the element directly, and a re-render of a changing className
+    // (hover highlight, filters) would drop it and the card would fade away.
+    <div
+      className="fade"
+      style={{ transitionDelay: `${(index % 4) * 110}ms`, display: hidden ? "none" : undefined }}
+    >
     <article
       id={stay.slug}
       onMouseEnter={enter}
       onMouseLeave={leave}
-      className={`group fade relative scroll-mt-28 flex-col gap-4 rounded-[14px] bg-gd-sand p-3 transition-shadow duration-500 hover:shadow-[0_18px_40px_-22px_rgba(0,0,0,.35)] ${highlighted ? "shadow-[0_18px_40px_-22px_rgba(0,0,0,.35)]" : ""} ${hidden ? "hidden" : "flex animate-[cardIn_.8s_cubic-bezier(.22,1,.36,1)_both]"}`}
-      style={{ transitionDelay: `${(index % 4) * 110}ms` }}
+      className={`group relative flex h-full scroll-mt-28 animate-[cardIn_.8s_cubic-bezier(.22,1,.36,1)_both] flex-col gap-4 rounded-[14px] bg-gd-sand p-3 transition-shadow duration-500 hover:shadow-[0_18px_40px_-22px_rgba(0,0,0,.35)] ${highlighted ? "shadow-[0_18px_40px_-22px_rgba(0,0,0,.35)]" : ""}`}
     >
       <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-gd-tint">
         <div
@@ -216,5 +222,6 @@ function StayCard({
         </div>
       </div>
     </article>
+    </div>
   );
 }
