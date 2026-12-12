@@ -73,7 +73,7 @@ export const about = {
       "I’m a 90s kid from Amritsar who genuinely loves hosting. I’ve travelled Thailand, Australia and beyond, but nothing beats seeing guests leave happy. Candlelit dinners, private movie nights, breakfast on your schedule, and Choco, our dog, waiting to greet you.",
     name: "Rajan Bhatia",
     role: "Your host · since 2021",
-    image: { src: "/images/stays/magnolia-farmstay-2.jpg", alt: "Indoor pool and lounge at Magnolia Farmstay" },
+    image: { src: "/images/stays/tulip-cottage/dusk.webp", alt: "Tulip Cottage veranda and lawn at dusk" },
   },
   local: {
     images: [
