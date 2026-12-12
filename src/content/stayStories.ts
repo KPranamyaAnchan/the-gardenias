@@ -130,14 +130,13 @@ export const stayStories: Record<string, StayStory> = {
       },
       {
         title: "Couples & close friends",
-        text: "Two bedrooms with their own balconies, a pool table for the evenings, and nobody else around.",
+        text: "The Alpine or Orchard room, each with its own balcony over the garden, and nobody else around.",
       },
     ],
     notes: {
       "Huge lush lawn": "Fountain, garden arch and lit walkways",
       "Indoor swimming pool": "Swim in any season, whatever the weather",
       "Relaxing jacuzzi": "Open-air, on the terrace, for the evenings",
-      "Pool table": "For the after-dinner rematch",
       "Elegant living room": "Deep sofas and a fireplace-warm glow",
       "Fully equipped kitchen": "Cook your own meals, your own way",
       "Two deluxe bedrooms": "Stone and velvet, with garden views",

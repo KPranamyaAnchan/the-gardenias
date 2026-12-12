@@ -179,7 +179,6 @@ export const stays: Stay[] = [
       "Huge lush lawn": "/images/stays/magnolia-farmstay/lawn.webp",
       "Indoor swimming pool": "/images/stays/magnolia-farmstay/pool.webp",
       "Relaxing jacuzzi": "/images/stays/magnolia-farmstay/jacuzzi.webp",
-      "Pool table": "/images/stays/magnolia-farmstay/living.webp",
       "Elegant living room": "/images/stays/magnolia-farmstay/living.webp",
       "Fully equipped kitchen": "/images/stays/magnolia-farmstay/breakfast.webp",
       "Two deluxe bedrooms": "/images/stays/magnolia-farmstay/bedroom-stone.webp",
@@ -189,16 +188,16 @@ export const stays: Stay[] = [
       "Free parking": "/images/stays/magnolia-farmstay/walkway.webp",
       "Pet friendly": "/images/stays/magnolia-farmstay/arch.webp",
     },
+    // Details checked against its Booking.com and Agoda listings (Dec 2026).
     listings: [
-      { platform: "Booking.com", url: "https://www.booking.com/Share-31jjvv" },
-      { platform: "Agoda", url: "https://www.agoda.com/the-gardenias-x-magnolia-farmstay/hotel/amritsar-in.html?cid=1844104&ds=XJsxZ7OucJqNIpW4" },
+      { platform: "Booking.com", url: "https://www.booking.com/hotel/in/the-gardenias-x-magnolia-farmstay.en-gb.html" },
+      { platform: "Agoda", url: "https://www.agoda.com/en-in/the-gardenias-x-magnolia-farmstay/hotel/amritsar-in.html" },
     ],
     tagline: "Luxury and tranquillity, together in perfect harmony.",
     highlights: [
       "Huge lush lawn",
       "Indoor swimming pool",
       "Relaxing jacuzzi",
-      "Pool table",
       "Elegant living room",
       "Fully equipped kitchen",
       "Two deluxe bedrooms",
@@ -211,8 +210,12 @@ export const stays: Stay[] = [
     policies: [
       { q: "Check-in & check-out", a: "Check-in between 2 pm and 4 pm, check-out between 11 am and 1 pm." },
       {
+        q: "Ways to stay",
+        a: "Take the whole farmstay, or book one of its three spaces: Willow Villa, a family suite, or the Alpine and Orchard double rooms. Each has air conditioning, a private bathroom, a flat-screen TV and a balcony or terrace over the garden.",
+      },
+      {
         q: "House rules",
-        a: "No smoking. Pets are welcome, and charges may apply. Children of all ages are welcome; guests 18 and over are charged as adults. Cots and extra beds are not available.",
+        a: "A smoke-free property. Pets are welcome, and charges may apply. Children of all ages are welcome; guests 18 and over are charged as adults. Cots and extra beds are not available.",
       },
       { q: "Breakfast", a: "A vegetarian breakfast is served daily, and can be packed to go." },
       { q: "Cancellation", a: "Terms depend on the room and dates. We’ll confirm them for your dates when you book." },
@@ -228,7 +231,7 @@ export const stays: Stay[] = [
     photos: ["/images/magnolia-farmstay.jpg", "/images/stays/magnolia-farmstay-2.jpg", "/images/stays/magnolia-farmstay-3.jpg"],
     location: "18, Fatehgarh Churian Road · Amritsar",
     description:
-      "A boutique villa where luxury meets tranquillity: a huge lush lawn, an indoor swimming pool and jacuzzi, a pool table, an elegant living room with a full kitchen, and two deluxe bedrooms with private balconies.",
+      "A countryside farmstay nine kilometres from Amritsar airport: a huge lush lawn, an indoor swimming pool and hot tub, an elegant living room with a full kitchen, and rooms with private balconies or a terrace over the garden. Stay in Willow Villa, the Alpine Room or the Orchard Room, or take the whole place.",
     image: { src: "/images/magnolia-farmstay.jpg", alt: "Magnolia Farmstay at dusk, with garden seating on the lawn" },
   },
   {
@@ -398,7 +401,7 @@ export const stays: Stay[] = [
     price: 8000,
     lat: 31.66,
     lng: 74.893,
-    photos: ["/images/lilly-apartment.jpg", "/images/stays/lilly-apartment-2.jpg", "/images/stays/lilly-apartment-3.jpg"],
+    photos: ["/images/stays/lilly-apartment/living-wide.webp", "/images/stays/lilly-apartment/bedroom-rose.webp", "/images/stays/lilly-apartment/bathroom-2.webp"],
     location: "396-C Dream City, 2nd floor · Amritsar",
     description:
       "The comfort you've been dreaming of, in the heart of Dream City. A three-bedroom apartment on the second floor of a gated community, with a living room under a gold chandelier, a dining table for six, a full kitchen and a balcony over the garden: made for families and groups who want their stay to feel unhurried.",
