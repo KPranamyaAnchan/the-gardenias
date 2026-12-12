@@ -346,7 +346,8 @@
   /* Nearby site on a stay's map: a small dot whose name shows on hover */
   .site {
     position: absolute;
-    transform: translate(-5px, -5px);
+    /* The pin's point sits on the spot */
+    transform: translate(-11px, -24px);
     display: flex;
     align-items: center;
     gap: 7px;
@@ -358,15 +359,20 @@
     text-transform: uppercase;
     color: var(--color-gd-espresso);
   }
-  .site i {
-    width: 10px;
-    height: 10px;
+  .site svg {
+    width: 22px;
+    height: 24px;
     flex: none;
-    border-radius: 50%;
-    background: var(--color-gd-espresso);
-    border: 2px solid #fff;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    fill: var(--color-gd-espresso);
+    stroke: #fff;
+    stroke-width: 1.4;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+    transform-origin: 50% 100%;
     transition: transform 0.25s ease;
+  }
+  .site svg circle {
+    fill: #fff;
+    stroke: none;
   }
   .site span {
     padding: 6px 8px;
@@ -378,8 +384,8 @@
     transition: opacity 0.25s ease, transform 0.25s ease;
     pointer-events: none;
   }
-  .site:hover i,
-  .site:focus i {
+  .site:hover svg,
+  .site:focus svg {
     transform: scale(1.3);
   }
   .site:hover span,

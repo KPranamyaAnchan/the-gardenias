@@ -61,7 +61,7 @@ export function PinsMap({
       const extra = sites.filter((s) => Math.abs(s.lat - landmark.lat) > 0.005 || Math.abs(s.lng - landmark.lng) > 0.005);
       extra.forEach((s) => {
         L.marker([s.lat, s.lng], {
-          icon: L.divIcon({ className: "pin-wrap", html: `<div class="site" tabindex="0"><i></i><span>${esc(s.name)}</span></div>`, iconSize: undefined }),
+          icon: L.divIcon({ className: "pin-wrap", html: `<div class="site" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-6.1-7-12a7 7 0 0 1 14 0c0 5.9-7 12-7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>${esc(s.name)}</span></div>`, iconSize: undefined }),
           keyboard: false,
           zIndexOffset: -50,
         }).addTo(map!);

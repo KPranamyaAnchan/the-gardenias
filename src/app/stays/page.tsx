@@ -6,7 +6,6 @@ import { Footer } from "@/components/sections/Footer";
 import { Navbar } from "@/components/sections/Navbar";
 import { WhatsAppFloat } from "@/components/sections/WhatsAppFloat";
 import { Photo, hasPublicFile } from "@/components/ui/Photo";
-import { CountUp } from "@/components/ui/CountUp";
 import { Eyebrow } from "@/components/ui/Typography";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { goldenTemple, stays } from "@/content/site";
@@ -16,13 +15,6 @@ export const metadata: Metadata = {
   title: "All stays · The Gardenias, Amritsar",
   description: "Private homes across Amritsar, each with its own garden. Find every Gardenias stay on the map.",
 };
-
-/** How many homes of each kind, for the figures beside the heading. */
-const kinds = [
-  { label: "Villas", types: ["Villa"] },
-  { label: "Farmstay", types: ["Farmstay"] },
-  { label: "Cottage & apartment", types: ["Cottage", "Apartment"] },
-].map((k) => ({ label: k.label, value: String(stays.filter((s) => k.types.includes(s.type)).length) }));
 
 export default function StaysPage() {
   const items: StayCardData[] = stays.map((s) => {
@@ -69,16 +61,6 @@ export default function StaysPage() {
                 the map.
               </p>
             </div>
-            <dl className="fade flex gap-6 sm:gap-8">
-              {kinds.map((k) => (
-                <div key={k.label} className="flex flex-col items-start gap-1 sm:items-center sm:text-center">
-                  <dd className="font-display text-[clamp(30px,3vw,40px)] leading-none text-gd-caramel">
-                    <CountUp value={k.value} />
-                  </dd>
-                  <dt className="order-2 max-w-[11ch] text-[11px] leading-[1.35] tracking-[.18em] uppercase text-gd-muted">{k.label}</dt>
-                </div>
-              ))}
-            </dl>
           </div>
         }
       />

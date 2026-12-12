@@ -44,7 +44,7 @@ export const stayStories: Record<string, StayStory> = {
       { value: "1", label: "Exclusive villa" },
       { value: "3", label: "Bedroom suites" },
       { value: "1", label: "Private pool" },
-      { value: "∞", label: "Slow mornings" },
+      { value: "10", label: "Guests" },
     ],
     details: [
       {
@@ -100,7 +100,7 @@ export const stayStories: Record<string, StayStory> = {
       { value: "1", label: "Private farmhouse" },
       { value: "2", label: "Deluxe bedrooms" },
       { value: "1", label: "Indoor pool" },
-      { value: "∞", label: "Lawn to roam" },
+      { value: "6", label: "Guests" },
     ],
     details: [
       {
@@ -275,7 +275,7 @@ export const stayStories: Record<string, StayStory> = {
       { value: "1", label: "Private apartment" },
       { value: "2", label: "Bedrooms" },
       { value: "4", label: "Guests" },
-      { value: "∞", label: "Quiet nights" },
+      { value: "2", label: "Bathrooms" },
     ],
     details: [
       {

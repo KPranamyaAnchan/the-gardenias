@@ -70,17 +70,13 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
   // The lead line already shows the tagline; skip it if the description opens with it.
   const body = stay.description.startsWith(stay.tagline) ? stay.description.slice(stay.tagline.length).trim() : stay.description;
   const aboutThis = (r: (typeof reviews)[number]) => r.place.toLowerCase().startsWith(stay.name.split(" ")[0].toLowerCase());
-  const review = reviews.find(aboutThis);
   // This stay's own listings, with each platform's logo.
   const listings = (stay.listings ?? []).flatMap((l) => {
     const p = bookingPlatforms.find((b) => b.name === l.platform);
     return p ? [{ name: p.name, logo: p.logo, url: l.url }] : [];
   });
   // Reviews written about this stay first, then the rest.
-  const stayReviews = [
-    ...reviews.filter(aboutThis),
-    ...reviews.filter((r) => !aboutThis(r)),
-  ].slice(0, 3);
+  const stayReviews = reviews.filter(aboutThis);
   const otherStays = stays.filter((s) => s.slug !== stay.slug);
 
   return (
@@ -99,10 +95,6 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
             </div>
             <div className="flex flex-col gap-5">
               <div className="fade flex flex-wrap gap-2.5 text-[12px] tracking-[.24em] uppercase text-gd-muted" style={heroDelay(1)}>
-                <a href={withBasePath(allStaysHref)} className="text-gd-muted hover:text-gd-espresso">
-                  Stays
-                </a>
-                <span>/</span>
                 <span>
                   {stay.type} · {stay.area}
                 </span>
@@ -131,16 +123,6 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
                   Book now
                 </a>
               </div>
-              {listings.length > 0 && (
-                <p className="fade flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-gd-muted" style={heroDelay(5)}>
-                  Also on
-                  {listings.map((l) => (
-                    <a key={l.name} href={l.url} target="_blank" rel="noopener noreferrer" className="text-gd-espresso underline decoration-gd-tint underline-offset-4 hover:decoration-gd-espresso">
-                      {l.name}
-                    </a>
-                  ))}
-                </p>
-              )}
             </div>
           </div>
         </section>
@@ -307,15 +289,16 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
           </div>
         </Section>
 
-        {/* Guest reviews */}
+        {/* Guest reviews: only those written about this stay */}
+        {stayReviews.length > 0 && (
         <Section>
           <div className="wrap">
             <div className="mb-12 flex flex-col items-center gap-3 text-center desk:mb-14">
               <Eyebrow fade>Guest review</Eyebrow>
               <h2 className={`fade ${sectionTitle}`}>What guests say</h2>
-              <p className="fade max-w-[52ch] text-[16px] text-gd-muted">Words from guests who stayed with us at {review ? stay.name : "The Gardenias"} and across our homes.</p>
+              <p className="fade max-w-[52ch] text-[16px] text-gd-muted">Words from guests who stayed at {stay.name}.</p>
             </div>
-            <div className="grid gap-5 desk:grid-cols-3 desk:gap-6">
+            <div className={`grid gap-5 ${stayReviews.length > 1 ? "desk:grid-cols-2" : "mx-auto max-w-[640px]"} desk:gap-6`}>
               {stayReviews.map((r, i) => (
                 <figure key={r.name + i} className="fade" style={gridDelay(i)}>
                   <div className="flex h-full flex-col gap-5 rounded-[14px] bg-gd-sand p-7">
@@ -337,6 +320,7 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
             </div>
           </div>
         </Section>
+        )}
 
         {/* Good to know */}
         <Section className="bg-gd-sand">

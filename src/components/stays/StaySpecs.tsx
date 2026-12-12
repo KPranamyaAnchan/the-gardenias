@@ -38,7 +38,7 @@ export function StaySpecs({
       </li>
       <li className="flex items-center gap-1.5">
         {specIcons.bath}
-        {plural(baths, "bath")}
+        {plural(baths, "bathroom")}
       </li>
     </ul>
   );
