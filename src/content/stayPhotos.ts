@@ -20,6 +20,12 @@ export const stayGalleries: Record<string, { src: string; alt: string; cat: Gall
     { src: "/images/stays/lavender-house/bath-marble.webp", alt: "Marble bathroom", cat: "Interiors" },
   ],
   "lilly-apartment": [
+    { src: "/images/stays/lilly-apartment/living-lily.webp", alt: "Living room with a lily mural, gold chandelier and mustard sofas", cat: "Interiors" },
+    { src: "/images/stays/lilly-apartment/living-wide.webp", alt: "The living room from the sofas, looking to the TV wall", cat: "Interiors" },
+    { src: "/images/stays/lilly-apartment/dining.webp", alt: "Glass dining table with six teal chairs", cat: "Interiors" },
+    { src: "/images/stays/lilly-apartment/bedroom-3.webp", alt: "Third bedroom with a grey headboard and a wall light", cat: "Interiors" },
+    { src: "/images/stays/lilly-apartment/bathroom-2.webp", alt: "Bathroom with an oval mirror and a vessel basin", cat: "Interiors" },
+    { src: "/images/stays/lilly-apartment/entrance.webp", alt: "Entrance to Lilly Apartments, 396-C Dream City", cat: "Exteriors" },
     { src: "/images/stays/lilly-apartment/living.webp", alt: "Lilly Apartment living room under a gold chandelier", cat: "Interiors" },
     { src: "/images/stays/lilly-apartment/bedroom-rose.webp", alt: "Bedroom with a rose headboard", cat: "Interiors" },
     { src: "/images/stays/lilly-apartment/bedroom.webp", alt: "Bedroom with a grey headboard", cat: "Interiors" },

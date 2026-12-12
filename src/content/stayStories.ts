@@ -268,25 +268,25 @@ export const stayStories: Record<string, StayStory> = {
   "lilly-apartment": {
     title: "Where the city slows down.",
     paragraphs: [
-      "Lilly Apartment is a serviced home in Dream City, kept for one family at a time. A gold chandelier lights the living room, soft headboards dress the two bedrooms, and the lounge is made for a film night in.",
+      "Lilly Apartment is a three-bedroom home on the second floor of a gated community in Dream City, kept for one family at a time. A gold chandelier and a hand-drawn lily light the living room, upholstered headboards dress the three bedrooms, and a dining table seats six.",
       "It suits those who want Amritsar close at hand: the Golden Temple, the markets and the food streets are a short drive away, and the apartment is waiting, quiet, when the day is done.",
     ],
     facts: [
-      { value: "1", label: "Private apartment" },
-      { value: "2", label: "Bedrooms" },
-      { value: "4", label: "Guests" },
-      { value: "2", label: "Bathrooms" },
+      { value: "3", label: "Bedrooms" },
+      { value: "4", label: "Bathrooms" },
+      { value: "6", label: "Guests" },
+      { value: "6", label: "Seats at the table" },
     ],
     details: [
       {
         title: "The Living Room",
-        text: "A gold chandelier, a wood-panelled wall and deep sofas: a room that feels dressed for an occasion, every evening.",
+        text: "A gold chandelier, a lily drawn across the wall, a wood-panelled corner and deep sofas: a room that feels dressed for an occasion, every evening.",
         tag: "Chandelier · Lounge",
       },
       {
         title: "The Bedrooms",
-        text: "Two calm bedrooms with upholstered headboards and soft linen, made for the kind of sleep that follows a long day in the city.",
-        tag: "Two bedrooms · Soft linen",
+        text: "Three calm bedrooms, each with a king bed, an upholstered headboard and soft linen, made for the kind of sleep that follows a long day in the city.",
+        tag: "Three bedrooms · King beds",
       },
       {
         title: "The Location",
@@ -308,6 +308,16 @@ export const stayStories: Record<string, StayStory> = {
         text: "Wi-Fi, a lounge to work from and a proper bed at the end of the day.",
       },
     ],
-    notes: defaultAmenityNotes,
+    notes: {
+      "Whole-apartment privacy": "The whole second-floor apartment is yours",
+      "Three bedrooms": "Room for the whole family, each with its own door",
+      "King beds in every room": "Upholstered headboards and soft white linen",
+      "Attached bathrooms": "Clean, bright bathrooms close to every bedroom",
+      "Living room & TV": "Deep sofas under the chandelier, a TV for film nights",
+      "Kitchen & dining table": "A full kitchen and a table that seats six",
+      "Air conditioning": "Cool rooms through the Punjab summer",
+      "Wi-Fi & workspace": "Fast Wi-Fi and a quiet corner to work from",
+      "Gated entry & free parking": "A gated community, keypad entry and parking on site",
+    },
   },
 };
