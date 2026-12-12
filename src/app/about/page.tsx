@@ -220,8 +220,10 @@ export default function AboutPage() {
             <blockquote className="fade max-w-[36ch] font-body text-[clamp(17px,1.6vw,19px)] leading-[1.6] text-gd-espresso">
               {guestQuote.quote}
             </blockquote>
-            <cite className="fade text-[12px] tracking-[.24em] uppercase not-italic text-gd-muted">
-              {guestQuote.name} · {guestQuote.place}
+            <cite className="fade flex flex-col items-center gap-1.5 not-italic">
+              <b className="font-display text-[20px] font-normal text-gd-espresso">{guestQuote.name}</b>
+              {/* Shown as the guest’s home town here only; elsewhere the review is labelled The Gardenias */}
+              <span className="text-[12px] tracking-[.24em] uppercase text-gd-muted">Jammu</span>
             </cite>
           </div>
         </Section>
