@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { StaysMap } from "./StaysMap";
 import { StayPrice, StaySpecs, specIcons, viewBtn } from "./StaySpecs";
 
@@ -139,22 +139,25 @@ function StayCard({
   onHover: (on: boolean) => void;
 }) {
   const [slide, setSlide] = useState(0);
-  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const n = stay.slides.length;
 
-  const enter = () => {
-    onHover(true);
-    if (n < 2) return;
-    setSlide((k) => (k + 1) % n);
-    timer.current = setInterval(() => setSlide((k) => (k + 1) % n), 1500);
-  };
-  const leave = () => {
-    onHover(false);
-    if (timer.current) clearInterval(timer.current);
-  };
-  useEffect(() => () => {
-    if (timer.current) clearInterval(timer.current);
-  }, []);
+  // Photos change on their own every few seconds; each card starts a little later
+  // than the one before so they do not all switch at once. Off for reduced motion.
+  useEffect(() => {
+    if (n < 2 || hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const start = setTimeout(() => {
+      setSlide((k) => (k + 1) % n);
+      timer = setInterval(() => setSlide((k) => (k + 1) % n), 3500);
+    }, 2000 + index * 700);
+    return () => {
+      clearTimeout(start);
+      if (timer) clearInterval(timer);
+    };
+  }, [n, hidden, index]);
+
+  const enter = () => onHover(true);
+  const leave = () => onHover(false);
 
   return (
     // The fade-in sits on a wrapper whose class never changes: the fade controller adds
