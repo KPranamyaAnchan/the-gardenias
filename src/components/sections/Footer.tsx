@@ -72,7 +72,12 @@ export function Footer() {
         </div>
         <div className="mt-10 flex flex-wrap justify-between gap-2 border-t border-[rgba(246,239,229,.2)] pt-5 text-[12px] tracking-[.08em] text-gd-sand">
           <span>{footer.copyright}</span>
-          <span>Privacy · Terms</span>
+          <span>
+            Designed by{" "}
+            <a href="https://www.brandquake.co.in/" target="_blank" rel="noopener" className="underline-offset-4 transition-colors duration-300 hover:text-gd-bg hover:underline">
+              Brandquake
+            </a>
+          </span>
         </div>
       </div>
     </footer>
