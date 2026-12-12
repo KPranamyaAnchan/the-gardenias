@@ -127,7 +127,7 @@ export const stays: Stay[] = [
       "Luxury interiors": "/images/stays/lavender-house/bedroom-green.webp",
       "Lavish living area": "/images/stays/lavender-house/living.webp",
       "Calm surroundings": "/images/stays/lavender-house/terrace.webp",
-      "Prime location": "/images/stays/lavender-house-entrance.jpg",
+      "Prime location": "/images/around/golden-temple.webp",
       "Caretaker on site": "/images/stays/lavender-house/bath-marble.webp",
     },
     listings: [
