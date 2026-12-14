@@ -13,6 +13,7 @@ import { Section, SectionHead, sectionTitle } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Typography";
 import { about } from "@/content/pages";
 import { reviews } from "@/content/site";
+import { Video } from "@/components/ui/Video";
 import { gridDelay, heroDelay } from "@/lib/stagger";
 
 export const metadata: Metadata = {
@@ -113,11 +114,12 @@ export default function AboutPage() {
           </div>
         </Section>
 
-        {/* Your host: image and words side by side in one card */}
+        {/* Your host: the Gardenias reel and words side by side in one card */}
         <Section>
           <div className="wrap">
-            <div className="fade grid overflow-hidden rounded-[14px] bg-gd-sand desk:grid-cols-2">
-              <Photo src={about.hosts.image.src} alt={about.hosts.image.alt} sizes="(min-width: 1000px) 600px, 100vw" className="aspect-[4/3] desk:aspect-auto desk:min-h-[480px]" />
+            <div className="fade grid overflow-hidden rounded-[14px] bg-gd-sand desk:grid-cols-[360px_1fr]">
+              {/* Portrait (9:16) reel: shown whole on desktop, trimmed to 4:5 on phones */}
+              <Video src="/videos/about-hosts.mp4" label="Five properties, one promise: a short film about The Gardenias" className="aspect-[4/5] desk:aspect-[9/16]" />
               <div className="flex flex-col justify-center gap-6 p-7 sm:p-10 desk:p-14">
                 <Eyebrow>Your hosts</Eyebrow>
                 <blockquote className="font-display text-[clamp(17px,1.6vw,20px)] leading-[1.45] text-gd-espresso">“{about.hosts.quote}”</blockquote>
