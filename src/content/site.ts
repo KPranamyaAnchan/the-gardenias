@@ -132,6 +132,8 @@ export const stays: Stay[] = [
     },
     listings: [
       { platform: "Goibibo", url: "https://www.goibibo.com/hotels/the-lavender-house-by-gardenias-hotel-in-amritsar-202602111324107477/" },
+      { platform: "MakeMyTrip", url: "https://www.makemytrip.com/hotels/the_lavender_house_by_gardenias-details-amritsar.html" },
+      { platform: "Airbnb", url: "https://www.airbnb.co.in/rooms/1616530924215958625" },
     ],
     tagline: "Amritsar’s quietest weekend address: your own pool, your own rooms, your own pace.",
     highlights: [
