@@ -85,7 +85,8 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
       <main>
         {/* Photos beside the essentials */}
         <section className="pt-[100px] pb-[clamp(56px,7vw,96px)] desk:pt-[124px]">
-          <div className="wrap grid gap-10 desk:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] desk:items-center desk:gap-16">
+          {/* With a rate list the text runs taller, so the photos line up with its top label instead of centring */}
+          <div className={`wrap grid gap-10 desk:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] desk:gap-16 ${hasFrom(stay) ? "desk:items-start" : "desk:items-center"}`}>
             <div className="fade" style={heroDelay(0)}>
               {photos.length > 0 ? (
                 <StayGallery photos={photos} />
