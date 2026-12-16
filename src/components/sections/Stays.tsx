@@ -67,6 +67,7 @@ export function Stays() {
               <span className="hidden text-[13px] leading-[1.5] text-white/85 sm:line-clamp-2">{s.description}</span>
               <span className="mt-1 flex items-center justify-between gap-4 border-t border-white/25 pt-3">
                 <span className="font-display text-[18px] sm:text-[20px]">
+                  {(s.rates?.length ?? 0) > 1 && <small className="font-body text-[11px] text-white/75">From </small>}
                   {fmt(s.price)}
                   <small className="font-body text-[11px] text-white/75"> / night</small>
                 </span>

@@ -101,8 +101,10 @@ export type Stay = {
   sleeps: number;
   bedrooms: number;
   baths: number;
-  /** Price per night in rupees. */
+  /** Price per night in rupees; with several rates, the lowest of them ("From ₹…"). */
   price: number;
+  /** Rates per night when the stay can be booked in parts (e.g. the whole villa or a single room). */
+  rates?: { label: string; price: number }[];
   /** Map pin position (approximate). */
   lat: number;
   lng: number;
@@ -112,7 +114,7 @@ export type Stay = {
 
 // TODO: real locations, descriptions and 4:3 photos for every stay except Lavender House.
 // Lavender, Magnolia and Rosewood details come from their MakeMyTrip and Booking.com listings.
-// TODO: map positions, and Tulip/Lilly areas, sleeps/bedrooms/baths and prices, are SAMPLE values from the
+// TODO: map positions, and Tulip/Lilly areas and sleeps/bedrooms/baths, are SAMPLE values from the
 // All stays design brief; replace with real details before launch.
 // Descriptions, areas and bedroom counts come from the client's property cards.
 export const stays: Stay[] = [
@@ -161,8 +163,12 @@ export const stays: Stay[] = [
     sleeps: 10,
     bedrooms: 3,
     baths: 3,
-    // From MakeMyTrip (Dec 2026): ₹10,727 + taxes on the cheapest nights, ₹12,899 on most others.
-    price: 10727,
+    // From the owners' rate card (Dec 2026).
+    price: 6500,
+    rates: [
+      { label: "3BHK villa with pool", price: 18700 },
+      { label: "Studio / 1BHK", price: 6500 },
+    ],
     lat: 31.6705,
     lng: 74.829,
     photos: ["/images/stays/lavender-house-entrance.jpg", "/images/stays/lavender-house/pool.webp", "/images/stays/lavender-house/bedroom-canopy.webp"],
@@ -213,7 +219,7 @@ export const stays: Stay[] = [
       { q: "Check-in & check-out", a: "Check-in between 2 pm and 4 pm, check-out between 11 am and 1 pm." },
       {
         q: "Ways to stay",
-        a: "Take the whole farmstay, or book one of its three spaces: Willow Villa, a family suite, or the Alpine and Orchard double rooms. Each has air conditioning, a private bathroom, a flat-screen TV and a balcony or terrace over the garden.",
+        a: "Take the whole farmstay, or book one of its three spaces: Willow Villa (2BHK), or the Alpine and Orchard double rooms. Each has air conditioning, a private bathroom, a flat-screen TV and a balcony or terrace over the garden.",
       },
       {
         q: "House rules",
@@ -227,7 +233,13 @@ export const stays: Stay[] = [
     sleeps: 6,
     bedrooms: 2,
     baths: 2,
-    price: 18000,
+    // From the owners' rate card (Dec 2026).
+    price: 2800,
+    rates: [
+      { label: "Willow Villa (2BHK)", price: 13000 },
+      { label: "Alpine Room", price: 3000 },
+      { label: "Orchard Room", price: 2800 },
+    ],
     lat: 31.693,
     lng: 74.815,
     photos: ["/images/magnolia-farmstay.jpg", "/images/stays/magnolia-farmstay-2.jpg", "/images/stays/magnolia-farmstay-3.jpg"],
@@ -290,7 +302,11 @@ export const stays: Stay[] = [
     sleeps: 9,
     bedrooms: 4,
     baths: 4,
-    price: 14500,
+    // From the owners' rate card (Dec 2026).
+    price: 15000,
+    rates: [
+      { label: "4BHK villa with pool", price: 15000 },
+    ],
     lat: 31.656,
     lng: 74.864,
     photos: ["/images/rosewood-villa.jpg", "/images/stays/rosewood-villa-2.jpg", "/images/stays/rosewood-villa-3.jpg"],
@@ -346,8 +362,8 @@ export const stays: Stay[] = [
     sleeps: 6,
     bedrooms: 2,
     baths: 2,
-    // From MakeMyTrip (Dec 2026): ₹6,694 + taxes per night.
-    price: 6694,
+    // From the owners' rate card (Dec 2026).
+    price: 13000,
     lat: 31.697,
     lng: 74.812,
     photos: ["/images/stays/tulip-cottage/dusk.webp", "/images/stays/tulip-cottage/lawn.webp", "/images/stays/tulip-cottage/firepit.webp"],
@@ -400,7 +416,8 @@ export const stays: Stay[] = [
     sleeps: 6,
     bedrooms: 3,
     baths: 4,
-    price: 8000,
+    // From the owners' rate card (Dec 2026).
+    price: 5000,
     lat: 31.66,
     lng: 74.893,
     photos: ["/images/stays/lilly-apartment/living-wide.webp", "/images/stays/lilly-apartment/bedroom-rose.webp", "/images/stays/lilly-apartment/bathroom-2.webp"],

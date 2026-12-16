@@ -14,13 +14,16 @@ const btn =
  */
 export function BookingCard({
   stayName,
-  price,
+  price: basePrice,
+  rates,
   maxGuests,
   whatsappNumber,
   phoneHref,
 }: {
   stayName: string;
   price: number;
+  /** Several ways to book (e.g. whole villa or one room): adds a choice that sets the nightly price. */
+  rates?: { label: string; price: number }[];
   maxGuests: number;
   whatsappNumber: string;
   phoneHref: string;
@@ -28,10 +31,14 @@ export function BookingCard({
   const [ci, setCi] = useState("");
   const [co, setCo] = useState("");
   const [guests, setGuests] = useState(Math.min(2, maxGuests));
+  const [rateIdx, setRateIdx] = useState(0);
+  const rate = rates?.[rateIdx];
+  const price = rate ? rate.price : basePrice;
 
   const nights = ci && co ? Math.round((Date.parse(co) - Date.parse(ci)) / 86_400_000) : 0;
   const msg = [
     `Hello The Gardenias, I'd like to enquire about ${stayName}.`,
+    rate ? `Option: ${rate.label}` : "",
     nights > 0 ? `Dates: ${ci} to ${co} (${nights} ${nights === 1 ? "night" : "nights"})` : "",
     `Guests: ${guests}`,
   ]
@@ -45,6 +52,17 @@ export function BookingCard({
         {fmt(price)}
         <small className="ml-1.5 font-body text-[13px] text-gd-muted">/ night</small>
       </div>
+      {rates && (
+        <Field label="Stay" htmlFor="rt">
+          <select id="rt" value={rateIdx} onChange={(e) => setRateIdx(Number(e.target.value))} className={fieldSelect}>
+            {rates.map((r, k) => (
+              <option key={r.label} value={k}>
+                {r.label} · {fmt(r.price)}
+              </option>
+            ))}
+          </select>
+        </Field>
+      )}
       <div className="grid grid-cols-2 gap-2.5">
         <Field label="Check-in" htmlFor="ci">
           <input id="ci" type="date" value={ci} onChange={(e) => setCi(e.target.value)} className={fieldInput} />

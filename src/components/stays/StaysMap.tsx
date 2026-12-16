@@ -70,7 +70,7 @@ export function StaysMap({ stays, visible, active, onHover, onPick, landmark, re
           .marker([s.lat, s.lng], {
             icon: lib.divIcon({
               className: "pin-wrap",
-              html: `<div class="pin"><b>${esc(s.name)}</b><span>${fmt(s.price)}</span></div>`,
+              html: `<div class="pin"><b>${esc(s.name)}</b><span>${s.from ? "from " : ""}${fmt(s.price)}</span></div>`,
               iconSize: undefined,
             }),
           })
@@ -81,7 +81,7 @@ export function StaysMap({ stays, visible, active, onHover, onPick, landmark, re
         mk.bindPopup(
           `<a class="pop-card" href="${esc(s.slug)}/">${photo}<div class="pop-b"><span>${esc(s.type)} · ${esc(
             s.area,
-          )}</span><b>${esc(s.name)}</b><em>${fmt(s.price)} / night · Sleeps ${s.sleeps}</em></div></a>`,
+          )}</span><b>${esc(s.name)}</b><em>${s.from ? "From " : ""}${fmt(s.price)} / night · Sleeps ${s.sleeps}</em></div></a>`,
           { offset: [0, -40], autoPanPadding: [40, 40] },
         );
         mk.on("mouseover", () => cb.current.onHover(i, true));

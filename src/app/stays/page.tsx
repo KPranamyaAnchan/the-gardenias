@@ -28,6 +28,7 @@ export default function StaysPage() {
       bedrooms: s.bedrooms,
       baths: s.baths,
       price: s.price,
+      from: (s.rates?.length ?? 0) > 1,
       lat: s.lat,
       lng: s.lng,
       cover: cover ? withBasePath(cover) : null,

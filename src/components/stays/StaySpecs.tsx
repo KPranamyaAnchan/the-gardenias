@@ -46,10 +46,14 @@ export function StaySpecs({
 
 export const fmtPrice = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
-/** "₹12,000 / night" in the display face. */
-export function StayPrice({ price, className = "" }: { price: number; className?: string }) {
+/** True when a stay has several rates, so its price reads "From ₹…". */
+export const hasFrom = (s: { rates?: unknown[] }) => (s.rates?.length ?? 0) > 1;
+
+/** "₹12,000 / night" (or "From ₹2,800 / night") in the display face. */
+export function StayPrice({ price, from = false, className = "" }: { price: number; from?: boolean; className?: string }) {
   return (
     <span className={`font-display text-[20px] whitespace-nowrap text-gd-espresso ${className}`}>
+      {from && <small className="font-body text-[12px] text-gd-muted">From </small>}
       {fmtPrice(price)}
       <small className="font-body text-[12px] text-gd-muted"> / night</small>
     </span>

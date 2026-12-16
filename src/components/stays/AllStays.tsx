@@ -13,6 +13,8 @@ export type StayCardData = {
   bedrooms: number;
   baths: number;
   price: number;
+  /** Several rates: the price reads "From ₹…". */
+  from: boolean;
   lat: number;
   lng: number;
   /** First photo that exists (for the map popup), or null. */
@@ -220,7 +222,7 @@ function StayCard({
         </div>
         <StaySpecs sleeps={stay.sleeps} bedrooms={stay.bedrooms} baths={stay.baths} />
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-gd-tint pt-4">
-          <StayPrice price={stay.price} />
+          <StayPrice price={stay.price} from={stay.from} />
           <span className={viewBtn}>View details</span>
         </div>
       </div>

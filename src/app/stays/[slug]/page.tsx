@@ -9,7 +9,7 @@ import { Navbar } from "@/components/sections/Navbar";
 import { WhatsAppFloat } from "@/components/sections/WhatsAppFloat";
 import { BookingCard } from "@/components/stay/BookingCard";
 import { StayGallery } from "@/components/stay/StayGallery";
-import { StayPrice, StaySpecs, viewBtn } from "@/components/stays/StaySpecs";
+import { StayPrice, StaySpecs, hasFrom, viewBtn } from "@/components/stays/StaySpecs";
 import { Accordion } from "@/components/ui/Accordion";
 import { CountUp } from "@/components/ui/CountUp";
 import { Photo, hasPublicFile } from "@/components/ui/Photo";
@@ -113,6 +113,7 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
               </div>
               <div className="fade flex flex-wrap items-center justify-between gap-4" style={heroDelay(4)}>
                 <span className="font-display text-[clamp(26px,2.6vw,32px)] text-gd-espresso">
+                  {hasFrom(stay) && <small className="font-body text-[14px] text-gd-muted">From </small>}
                   <CountUp value={fmt(stay.price)} />
                   <small className="font-body text-[14px] text-gd-muted"> / night</small>
                 </span>
@@ -123,6 +124,17 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
                   Book now
                 </a>
               </div>
+              {/* Stays that can be booked in parts list each rate */}
+              {hasFrom(stay) && (
+                <ul className="fade flex flex-col divide-y divide-gd-tint rounded-[12px] bg-gd-sand px-5 text-[15px]" style={heroDelay(4)}>
+                  {stay.rates!.map((r) => (
+                    <li key={r.label} className="flex items-center justify-between gap-4 py-3">
+                      <span className="text-gd-text">{r.label}</span>
+                      <StayPrice price={r.price} className="!text-[17px]" />
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
         </section>
@@ -163,6 +175,7 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
               <BookingCard
                 stayName={stay.name}
                 price={stay.price}
+                rates={hasFrom(stay) ? stay.rates : undefined}
                 maxGuests={Math.max(stay.sleeps, 2)}
                 whatsappNumber={contact.whatsappNumber}
                 phoneHref={contact.phoneHref}
@@ -366,7 +379,7 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
                     <h3 className="text-[20px]">{o.name}</h3>
                     <StaySpecs sleeps={o.sleeps} bedrooms={o.bedrooms} baths={o.baths} className="!text-[13px]" />
                     <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-gd-tint pt-4">
-                      <StayPrice price={o.price} className="!text-[18px]" />
+                      <StayPrice price={o.price} from={hasFrom(o)} className="!text-[18px]" />
                       <span className={viewBtn}>View</span>
                     </div>
                   </div>
